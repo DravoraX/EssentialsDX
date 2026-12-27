@@ -1,0 +1,93 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: WARP TRAVEL                            |
+# +--------------------------------------------------------------------------+
+# /warp and /warps open this menu. Create real destinations with /setwarp NAME;
+# YAML below changes their appearance/access, NOT their saved coordinates.
+# Newly saved/deleted warps refresh open menus AFTER the durable save succeeds.
+# Successful bulk migrations also refresh open menus once, after the full commit.
+# Reloading these settings refreshes open warp menus on each player's owner.
+# Size: 27/36/45/54. Slots are zero-based (top-left=0). Footer stays reserved.
+# center-small-menus centers 1..3 cards. false always uses content-slots.
+# More cards automatically paginate. Controls cannot be covered by content.
+title: "<title><bold>Wʜᴇʀᴇ Tᴏ?</bold></title><title> · Wᴀʀᴘs</title>"
+size: 54
+fill-unused-slots: false
+center-small-menus: true
+content-slots: [19, 21, 23, 25, 28, 30, 32, 34]
+# true: new /setwarp names appear without adding any YAML. Recommended.
+# false: show only saved warps with a destinations.NAME section below.
+# Regular /warp tab suggestions follow this list and exclude locked/disabled warps.
+# Staff /delwarp completion still lists every saved warp for administration.
+show-unlisted: true
+# true hides locked/disabled cards. false shows grey cards explaining access.
+# Destination permissions are ALSO enforced for /warp NAME and during warm-up.
+hide-locked: true
+refresh-button: true
+header-material: COMPASS
+header-name: "<heading><bold>Yᴏᴜʀ Nᴇxᴛ Aᴅᴠᴇɴᴛᴜʀᴇ</bold></heading>"
+header-lore:
+  - "<body>Pick a place. We'll take you there.</body>"
+  - "<muted>Page <page> of <pages></muted>"
+empty-material: MAP
+empty-name: "<heading>Nᴏ Dᴇsᴛɪɴᴀᴛɪᴏɴs Yᴇᴛ</heading>"
+empty-lore:
+  - "<body>No unlocked warps are available.</body>"
+  - "<muted>Staff: stand somewhere and use /setwarp NAME.</muted>"
+  - "<aqua>New warps appear here automatically.</aqua>"
+warp-material: ENDER_PEARL
+entry-name: "<aqua><bold><destination></bold></aqua>"
+entry-lore:
+  - "<muted>Wᴏʀʟᴅ</muted> <body><world></body>"
+  - "<muted>Lᴏᴄᴀᴛɪᴏɴ</muted> <body><x> · <y> · <z></body>"
+  - ""
+  - "<lime><bold>Cʟɪᴄᴋ ᴛᴏ Tʀᴀᴠᴇʟ →</bold></lime>"
+previous-material: ARROW
+next-material: ARROW
+close-material: LIGHT_GRAY_DYE
+filler-material: GRAY_STAINED_GLASS_PANE
+previous-name: "<aqua>← Pʀᴇᴠɪᴏᴜs</aqua>"
+next-name: "<aqua>Nᴇxᴛ →</aqua>"
+close-name: "<muted>Cʟᴏsᴇ</muted>"
+refresh-material: SUNFLOWER
+refresh-name: "<aqua>Rᴇғʀᴇsʜ Dᴇsᴛɪɴᴀᴛɪᴏɴs</aqua>"
+refresh-lore: ["<body>Check the latest available warps.</body>"]
+# Optional card overrides. Use the EXACT lowercase saved warp ID, not its title.
+# Any Bukkit ITEM material works; MiniMessage colors and small caps are supported.
+# Placeholders: <destination>, <world>, <x>, <y>, <z>.
+# Lower order appears first. Permission '' means only the usual /warp node.
+# enabled: false disables that destination in BOTH the GUI and /warp NAME.
+# These settings do not grant permissions. Example (uncomment after /setwarp shop):
+# destinations:
+#   shop:
+#     enabled: true
+#     material: EMERALD
+#     name: '<lime><bold>Sᴇʀᴠᴇʀ Sʜᴏᴘ</bold></lime>'
+#     lore:
+#       - '<body>Buy supplies and sell your loot.</body>'
+#       - ''
+#       - '<lime>Click to visit →</lime>'
+#     permission: 'essentialsdx.warps.shop'
+#     order: 10
+destinations: {}
+
+# Regional shared-warp edit confirmations (standalone edits keep their workflow).
+# Placeholders: <destination>; save reviews also accept <world>, <x>, <y>, <z>.
+confirm-title: '<title>ᴄᴏɴғɪʀᴍ ᴡᴀʀᴘ ᴄʜᴀɴɢᴇ</title>'
+confirm-material: LIME_CONCRETE
+confirm-name: '<lime><bold>ᴄᴏɴғɪʀᴍ sᴀᴠᴇ</bold></lime>'
+confirm-lore: ['<body>Save the reviewed location.</body>']
+delete-confirm-material: RED_CONCRETE
+delete-confirm-name: '<red><bold>ᴅᴇʟᴇᴛᴇ ᴡᴀʀᴘ</bold></red>'
+delete-confirm-lore: ['<body>Remove only this saved destination.</body>', '<muted>Builds and inventories stay unchanged.</muted>']
+cancel-material: ARROW
+cancel-name: '<aqua>← ɢᴏ ʙᴀᴄᴋ</aqua>'
+saving-material: CLOCK
+saving-name: '<aqua>sᴀᴠɪɴɢ…</aqua>'
+saving-lore: ['<muted>Please wait for confirmation.</muted>']
+set-review-name: '<body>sᴇᴛ <destination></body>'
+set-review-lore: ['<muted>Save this exact reviewed position:</muted>', '<body><world> · <x>, <y>, <z></body>']
+delete-review-name: '<red>ᴅᴇʟᴇᴛᴇ <destination></red>'
+delete-review-lore: ['<muted>Remove this shared warp from every worker?</muted>']
+messages:
+  changed: '<red>Warp, access or settings changed. Reopen /warps and review again.</red>'
+  capacity: '<red>The shared warp library is full. Ask an owner to remove an unused warp.</red>'

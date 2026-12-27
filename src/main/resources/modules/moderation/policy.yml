@@ -1,0 +1,70 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: STAFF SAFEGUARDS                        |
+# +--------------------------------------------------------------------------+
+# BOTH the normal command permission (or /punish) AND the exact action node
+# are required. Example: essentialsdx.command.punish plus
+# essentialsdx.punish.action.temp_mute. Category/preset permissions still apply.
+#
+# Assign a role permission to each LuckPerms staff group. The highest POWER wins;
+# this is intentionally independent of group names, prefixes, and LP weights.
+# Assign roles globally. Target protection also includes contextual LP roles.
+# Staff can only punish LOWER power. Operators have power 100. Console is trusted.
+# Offline rank lookups use LuckPerms asynchronously; without it, offline staff
+# actions are refused rather than assuming the target has no staff permissions.
+# No role = power 0 and no punishment authority, even with an action permission.
+# 'unlimited' means unlimited FINITE duration; allow-permanent is separate.
+roles:
+  helper:
+    permission: essentialsdx.role.helper
+    power: 10
+    maximum-duration: 1h
+    allow-permanent: false
+  moderator:
+    permission: essentialsdx.role.moderator
+    power: 30
+    maximum-duration: 7d
+    allow-permanent: false
+  admin:
+    permission: essentialsdx.role.admin
+    power: 70
+    maximum-duration: 30d
+    allow-permanent: true
+  owner:
+    permission: essentialsdx.role.owner
+    power: 100
+    maximum-duration: unlimited
+    allow-permanent: true
+
+evidence:
+  # Preset descriptions are NOT evidence. Supply actual case notes when opening:
+  # /punish Player --evidence https://your-private-case-system/case/123
+  # Add IP_BAN to require --evidence on Regional /banip.
+  required-types: [BAN, TEMP_BAN, BLACKLIST]
+  minimum-length: 8
+
+# Players receive a full immutable record UUID for appeals. Use a real HTTPS URL.
+# The case UUID remains useful even when no appeals website is configured.
+# Optional URL placeholder: https://your-server.example/appeal?case={id}
+appeal-url: ""
+# /unban, /unmute, /unfreeze and /unjail require an audit reason after the name.
+revocation-reason-required: true
+
+escalation:
+  enabled: true
+  # Count non-revoked records for the SAME preset ID within this many days.
+  lookback-days: 30
+  # Optional per-preset ladders. 'after' is the number of PREVIOUS offences.
+  # Escalations are always displayed on the final review screen, never auto-applied.
+  # Action permissions and role limits also apply to the escalated action.
+  offences:
+    spam:
+      stages:
+        - after: 1
+          type: TEMP_MUTE
+          duration: 30m
+        - after: 2
+          type: TEMP_MUTE
+          duration: 2h
+        - after: 4
+          type: TEMP_MUTE
+          duration: 1d

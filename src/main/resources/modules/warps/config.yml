@@ -1,0 +1,35 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: WARPS                               |
+# +--------------------------------------------------------------------------+
+# Shared server destinations.
+# REGIONAL WORKERS: enable features.shared-warps in modules/multiregion/config.yml
+# on all workers. The shared fenced PostgreSQL library replaces local YAML there.
+# The module/command switches and menu/access settings still apply. Worker saves
+# and removals require a confirmation menu; no standalone warps are auto-imported.
+# Regional travel uses the common multiregion countdown and exact SDK safety,
+# not the standalone overrides below. Worker settings require a full restart.
+# The following file-write/API description concerns ordinary standalone servers.
+# /setwarp and /delwarp save on a background worker before confirming success.
+# While a home, warp or spawn save is in progress, competing edits ask you to retry.
+# A failed write keeps the old destination active. Check the console/storage space;
+# do not repeatedly submit changes or edit data/locations.yml while the server runs.
+# An accepted save continues even if its staff member disconnects.
+# Third-party plugins should use setAsync/deleteAsync. Native item/location access
+# stays on its owner; legacy synchronous writes are not tick-thread operations.
+enabled: true
+# Warm-up before teleporting with this module.
+# -1 inherits modules/teleport/config.yml (fresh default: 5 seconds); 0 = immediate; 1..300 = seconds.
+# Example: delay-seconds: 5 and countdown-display: TITLE gives a five-second screen countdown.
+# Staff may skip via essentialsdx.teleport.delay.bypass; the global allow-delay-bypass switch controls this.
+teleport:
+  delay-seconds: -1
+  # INHERIT, TITLE, ACTION_BAR, CHAT, NONE. Text/colours/sounds are in modules/teleport/config.yml.
+  countdown-display: INHERIT
+commands:
+  warp: true
+  warps: true
+  setwarp: true
+  delwarp: true
+
+# true: /warp and /warps without a name open menu.yml; false: show text/list behavior.
+open-menu-when-no-name: true

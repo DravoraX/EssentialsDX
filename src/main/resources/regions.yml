@@ -1,0 +1,10 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: REGIONS                             |
+# +--------------------------------------------------------------------------+
+# Region definitions are inert in standalone mode. A real RegionProvider adapter must
+# register through the EssentialsDX API before cross-region actions are enabled.
+# Reserved policy read by a future/registered RegionProvider. CURRENT means keep
+# destinations on the current region unless that provider explicitly routes them.
+selection-mode: CURRENT
+# Provider-specific region metadata belongs below this mapping.
+regions: {}

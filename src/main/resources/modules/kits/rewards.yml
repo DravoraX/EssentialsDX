@@ -1,0 +1,35 @@
+# +--------------------------------------------------------------------------+
+# |               ESSENTIALSDX :: TRUSTED KIT COMMAND REWARDS                 |
+# +--------------------------------------------------------------------------+
+# OFF by default. Only the server OWNER should edit this file: CONSOLE mode has
+# console power. No player, kit editor, chat input or PlaceholderAPI can add commands.
+# Commands are optional additions to a confirmed kit grant (NOT tier upgrades).
+# Requires essentialsdx.kits.command-rewards.receive in addition to kit permissions.
+enabled: false
+# Exact roots; prefer namespaced commands to avoid alias/provider replacement.
+# Example for the sample below: allowed-console-commands: ["minecraft:experience"]
+# DO NOT whitelist op/sudo/permissions/economy/admin/config commands unless you
+# independently trust every argument and accept all downstream security implications.
+allowed-console-commands: []
+allowed-player-commands: []
+# Supported placeholders ONLY: %player%, %uuid%, %tier%, %operation%.
+# UUID/tier are captured at grant; %player% uses that account's CURRENT name
+# on its owning thread at dispatch (including rewards queued across reconnects).
+# Operation is the durable grant reference. Old already-rendered rewards cannot
+# safely be rewritten automatically; inspect them before compensating a rename.
+# PLAYER mode uses the player's own permissions. No permissions are granted.
+# No leading slash; one command/mapping; max16/kit,1000 chars each.
+# Example (uncomment AND whitelist the root above):
+# kits:
+#   starter:
+#     commands:
+#       - mode: CONSOLE
+#         command: "minecraft:experience add %player% 5 points"
+kits: {}
+# Commands commit with the kit grant. Each is durably IN_FLIGHT before dispatch.
+# PENDING resumes on reconnect/next grant; IN_FLIGHT/HELD after restart or an
+# uncertain result goes to REVIEW, NEVER auto-replayed. Arbitrary external commands
+# have no exactly-once contract. Review side effects before compensating.
+# /kit review <player> displays command references; discard with an audit reason
+# archives an acknowledgement, NOT a replay/refund. True dispatch is not proof
+# of downstream success. Backlog max64/player; unresolved records count against it.

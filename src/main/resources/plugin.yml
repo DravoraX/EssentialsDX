@@ -1,0 +1,826 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: PLUGIN META                            |
+# +--------------------------------------------------------------------------+
+name: EssentialsDX
+version: ${version}
+main: com.dravorax.essentialsdx.EssentialsDxPlugin
+description: A modular, Folia-aware essentials platform engineered by DravoraX.
+author: DravoraX
+website: https://github.com/DravoraX/EssentialsDX
+api-version: '1.21'
+folia-supported: true
+load: POSTWORLD
+softdepend: [MultiRegionDX, PlaceholderAPI, Vault, VaultUnlocked, LuckPerms]
+
+commands:
+  day:
+    permission: essentialsdx.command.day
+    description: Set your world's daylight preset.
+    usage: /<command> [world]
+  night:
+    permission: essentialsdx.command.night
+    description: Set your world's night preset.
+    usage: /<command> [world]
+  afternoon:
+    permission: essentialsdx.command.afternoon
+    description: Set your world's afternoon preset.
+    usage: /<command> [world]
+  maintenance:
+    permission: essentialsdx.command.maintenance
+    description: Durable maintenance state and explicit UUID login allowlist.
+    usage: /<command> status|on|off|allow|remove [reason or UUID]
+  banip:
+    permission: essentialsdx.command.banip
+    description: Audited hashed IP ban of an online player with role/rank limits.
+    usage: /<command> <online-player> <duration|permanent> <reason>
+  unbanip:
+    permission: essentialsdx.command.unbanip
+    description: Revoke an IP ban reference without deleting accountability.
+    usage: /<command> <ban-reference-UUID> <audit reason>
+  report:
+    permission: essentialsdx.command.report
+    description: Submit a durable report for staff review; never auto-punishes.
+    usage: /<command> <player> <reason>
+  cases:
+    aliases: [reports]
+    permission: essentialsdx.command.cases
+    description: Review, assign and audit moderation cases.
+    usage: /<command> [list [page]|view|audit|assign|note|evidence|appeal|close|reopen <case-id> [text]]
+  countdown:
+    permission: essentialsdx.command.countdown
+    description: Start or cancel a configurable title countdown.
+    usage: /<command> [seconds|cancel]
+  announcement:
+    permission: essentialsdx.command.announcement
+    description: Broadcast a configured title and optional subtitle.
+    usage: /<command> <title> [| subtitle]
+  kit:
+    permission: essentialsdx.command.kit
+    description: Browse, preview, claim, create and edit kits; optional legacy upgrades.
+    usage: /<command> [name|claim|preview <name>|create <name>|upgrade <name>|save <name>|edit <name> [tier]]
+  kits:
+    permission: essentialsdx.command.kit
+    description: Open the configurable kit collection.
+  essentialsdx:
+    permission: essentialsdx.command.essentialsdx
+    description: EssentialsDX administration and diagnostics.
+    aliases: [edx, essentials]
+    usage: /<command> [help|admin|setup|storage|info|doctor|permissions|performance|modules|reload|integrations|regions|migrate]
+  home:
+    permission: essentialsdx.command.home
+    description: Browse homes, travel, or manage a named home with separate permissions.
+    usage: /<command> [name|edit <name>|icon <name> [item]|set <name>|remove <name>|rename <old> <new>]
+  sethome:
+    permission: essentialsdx.command.sethome
+    description: Set a home at your current location.
+    usage: /<command> [name]
+  delhome:
+    permission: essentialsdx.command.delhome
+    description: Delete one of your homes.
+    usage: /<command> <name>
+  homes:
+    permission: essentialsdx.command.home
+    description: Open or list your homes.
+  renamehome:
+    permission: essentialsdx.command.renamehome
+    description: Review and confirm a new name for your home.
+    usage: /<command> <old-name> <new-name>
+  warp:
+    permission: essentialsdx.command.warp
+    description: Teleport to a server warp.
+    usage: /<command> [name]
+  setwarp:
+    permission: essentialsdx.command.setwarp
+    description: Create or update a server warp.
+    usage: /<command> <name>
+  delwarp:
+    permission: essentialsdx.command.delwarp
+    description: Delete a server warp.
+    usage: /<command> <name>
+  warps:
+    permission: essentialsdx.command.warp
+    description: Open or list server warps.
+  spawn:
+    permission: essentialsdx.command.spawn
+    description: Teleport to spawn.
+  setspawn:
+    permission: essentialsdx.command.setspawn
+    description: Set the server spawn.
+  firstspawn:
+    permission: essentialsdx.command.firstspawn
+    description: Teleport to the first-join spawn.
+  setfirstspawn:
+    permission: essentialsdx.command.setfirstspawn
+    description: Set the first-join spawn.
+  tpa:
+    permission: essentialsdx.command.tpa
+    description: Request to teleport to another player.
+    usage: /<command> <player>
+  tpahere:
+    permission: essentialsdx.command.tpa
+    description: Request that another player teleport to you.
+    usage: /<command> <player>
+  tpaccept:
+    permission: essentialsdx.command.tpa
+    description: Accept a pending teleport request.
+    usage: /<command> [player]
+  tpdeny:
+    permission: essentialsdx.command.tpa
+    description: Deny a pending teleport request.
+    usage: /<command> [player]
+  tpcancel:
+    permission: essentialsdx.command.tpa
+    description: Cancel your outgoing teleport request or countdown.
+  tpaauto:
+    permission: essentialsdx.command.tpaauto
+    description: Opt into automatic incoming TPA acceptance for this session.
+    usage: /<command> [on|off|status]
+  rtp:
+    permission: essentialsdx.command.rtp
+    description: Randomly teleport to a safe location.
+    usage: /<command> [destination]
+  back:
+    permission: essentialsdx.command.back
+    description: Return to your previous location.
+  msg:
+    permission: essentialsdx.command.msg
+    description: Send a private message.
+    aliases: [tell, whisper, pm]
+    usage: /<command> <player> <message>
+  reply:
+    permission: essentialsdx.command.msg
+    description: Reply to your last private conversation.
+    aliases: [r]
+    usage: /<command> <message>
+  ignore:
+    permission: essentialsdx.command.ignore
+    description: Toggle private-message blocking for a player.
+    usage: /<command> <player>
+  balance:
+    permission: essentialsdx.command.balance
+    description: View your own or another player's balance.
+    aliases: [bal, money]
+  pay:
+    permission: essentialsdx.command.pay
+    description: Safely pay another player.
+    usage: /<command> <player> <amount>
+  eco:
+    permission: essentialsdx.command.eco
+    description: Administer economy balances.
+    usage: /<command> <give|take|set> <player> <amount>
+  baltop:
+    permission: essentialsdx.command.baltop
+    description: Browse the configured balance leaderboard or its chat alternative.
+    usage: /<command> [chat]
+  sell:
+    permission: essentialsdx.command.sell
+    description: Open the sell menu or sell the held item using configured prices.
+    usage: /<command> [hand]
+  sellall:
+    permission: essentialsdx.command.sellall
+    description: Sell all configured items in your inventory.
+  give:
+    permission: essentialsdx.command.give
+    description: Give a bounded quantity of an item to a player.
+  item:
+    permission: essentialsdx.command.item
+    description: Give yourself a bounded quantity of an item.
+  more:
+    permission: essentialsdx.command.more
+    description: Fill or resize the held stack.
+  hat:
+    permission: essentialsdx.command.hat
+    description: Wear the held item as a hat.
+  repair:
+    permission: essentialsdx.command.repair
+    description: Repair the held item or inventory.
+  enchant:
+    permission: essentialsdx.command.enchant
+    description: Apply a safe enchantment to the held item.
+  unenchant:
+    permission: essentialsdx.command.unenchant
+    description: Remove enchantments from the held item.
+  itemname:
+    permission: essentialsdx.command.itemname
+    description: Rename the held item.
+  rename:
+    permission: essentialsdx.command.itemname
+    description: Rename the held item.
+  lore:
+    permission: essentialsdx.command.lore
+    description: Edit lore on the held item.
+  book:
+    permission: essentialsdx.command.book
+    description: Edit book metadata and signing state.
+  skull:
+    permission: essentialsdx.command.skull
+    description: Create a player head.
+  punish:
+    permission: essentialsdx.command.punish
+    description: Open the configurable punishment workflow.
+    usage: /<command> <player>
+  kick:
+    permission: essentialsdx.command.kick
+    description: Remove a player and record the action.
+  ban:
+    permission: essentialsdx.command.ban
+    description: Permanently ban a player.
+  tempban:
+    permission: essentialsdx.command.tempban
+    description: Temporarily ban a player.
+  unban:
+    permission: essentialsdx.command.unban
+    description: Revoke active bans.
+  mute:
+    permission: essentialsdx.command.mute
+    description: Permanently mute a player.
+  tempmute:
+    permission: essentialsdx.command.tempmute
+    description: Temporarily mute a player.
+  unmute:
+    permission: essentialsdx.command.unmute
+    description: Revoke active mutes.
+  warn:
+    permission: essentialsdx.command.warn
+    description: Warn a player and store the record.
+  warnings:
+    permission: essentialsdx.command.warnings
+    description: Show a player's warnings.
+  history:
+    permission: essentialsdx.command.history
+    description: Show a player's moderation history.
+  clearhistory:
+    permission: essentialsdx.command.clearhistory
+    description: Review and audit the archiving of inactive punishment history.
+  freeze:
+    permission: essentialsdx.command.freeze
+    description: Freeze a player in place.
+  unfreeze:
+    permission: essentialsdx.command.freeze
+    description: Revoke a player's active freeze.
+  jail:
+    permission: essentialsdx.command.jail
+    description: Jail a player in place.
+  unjail:
+    permission: essentialsdx.command.jail
+    description: Revoke a player's active jail.
+  socialspy:
+    permission: essentialsdx.command.socialspy
+    description: Toggle private-message observation.
+  commandspy:
+    permission: essentialsdx.command.commandspy
+    description: Toggle staff command observation.
+  staffchat:
+    permission: essentialsdx.command.staffchat
+    description: Toggle staff chat or send one staff message.
+    aliases: [sc]
+  sudo:
+    permission: essentialsdx.command.sudo
+    description: Run a protected command as an online player.
+  spectate:
+    permission: essentialsdx.command.spectate
+    description: Spectate an online player.
+  inspect:
+    permission: essentialsdx.command.inspect
+    description: Inspect an online player's status.
+  seen:
+    permission: essentialsdx.command.seen
+    description: Show when a known player was last online.
+  lastseen:
+    permission: essentialsdx.command.lastseen
+    description: Show when a known player was last online.
+  firstjoin:
+    permission: essentialsdx.command.firstjoin
+    description: Show when a known player first joined.
+  playtime:
+    permission: essentialsdx.command.playtime
+    description: Show recorded playtime.
+  settings:
+    permission: essentialsdx.command.settings
+    description: Open your personal server settings.
+  leaderboards:
+    aliases: [leaderboard]
+    permission: essentialsdx.command.leaderboards
+    description: Browse the top players by category.
+    usage: /<command> [category]
+  stats:
+    permission: essentialsdx.command.stats
+    description: View your statistics or those of a visible online player.
+  list:
+    permission: essentialsdx.command.list
+    description: List visible online players.
+  help:
+    permission: essentialsdx.command.help
+    description: Show the configurable EssentialsDX help.
+  motd:
+    permission: essentialsdx.command.motd
+    description: Show the configured server message.
+  nick:
+    permission: essentialsdx.command.nick
+    description: Set or reset a nickname.
+  realname:
+    permission: essentialsdx.command.realname
+    description: Find the account behind an online nickname.
+  namecolor:
+    permission: essentialsdx.command.namecolor
+    description: Apply a named or hex color to your name.
+  glow:
+    permission: essentialsdx.command.glow
+    description: Toggle the glowing outline.
+  afk:
+    permission: essentialsdx.command.afk
+    description: Toggle your AFK state.
+  hub:
+    permission: essentialsdx.command.hub
+    description: Travel to the configured hub destination.
+  server:
+    permission: essentialsdx.command.server
+    description: Connect to an allowed proxy backend.
+    usage: /<command> <server>
+  heal:
+    permission: essentialsdx.command.heal
+    description: Restore health and clear harmful effects.
+    usage: /<command> [player]
+  feed:
+    permission: essentialsdx.command.feed
+    description: Restore hunger and saturation.
+    usage: /<command> [player]
+  fly:
+    permission: essentialsdx.command.fly
+    description: Toggle flight.
+    usage: /<command> [player]
+  god:
+    permission: essentialsdx.command.god
+    description: Toggle damage immunity.
+    usage: /<command> [player]
+  speed:
+    permission: essentialsdx.command.speed
+    description: Change walk or flight speed.
+  walkspeed:
+    permission: essentialsdx.command.walkspeed
+    description: Save walking speed independently of flight speed.
+  flyspeed:
+    permission: essentialsdx.command.flyspeed
+    description: Save flight speed without granting flight.
+    usage: /<command> <1-10> [player]
+  workbench:
+    permission: essentialsdx.command.workbench
+    description: Open a crafting table.
+    aliases: [craft, craftingtable]
+  anvil:
+    permission: essentialsdx.command.anvil
+    description: Open a portable anvil with normal repair costs.
+  grindstone:
+    permission: essentialsdx.command.grindstone
+    description: Open a portable grindstone.
+  smithingtable:
+    permission: essentialsdx.command.smithingtable
+    description: Open a portable smithing table.
+    aliases: [smithing]
+  loom:
+    permission: essentialsdx.command.loom
+    description: Open a portable loom.
+  enchantingtable:
+    permission: essentialsdx.command.enchantingtable
+    description: Open a portable enchanting table with normal costs.
+    aliases: [enchanttable]
+  enderchest:
+    permission: essentialsdx.command.enderchest
+    description: Open an ender chest.
+    aliases: [ec]
+  invsee:
+    permission: essentialsdx.command.invsee
+    description: Inspect an online player's inventory.
+    usage: /<command> <player>
+  vanish:
+    permission: essentialsdx.command.vanish
+    description: Toggle administrative vanish.
+    aliases: [v]
+  ping:
+    permission: essentialsdx.command.ping
+    description: Show connection latency.
+    usage: /<command> [player]
+  near:
+    permission: essentialsdx.command.near
+    description: List nearby players.
+  whois:
+    permission: essentialsdx.command.whois
+    description: Show safe public information about a player.
+    usage: /<command> <player>
+  rules:
+    permission: essentialsdx.command.rules
+    description: Display the server rules.
+  clearinventory:
+    permission: essentialsdx.command.clearinventory
+    description: Clear an inventory with explicit confirmation.
+    aliases: [ci, clear]
+    usage: /<command> [player] [confirm]
+  top:
+    permission: essentialsdx.command.top
+    description: Teleport to the highest safe surface above you.
+  jump:
+    permission: essentialsdx.command.jump
+    description: Teleport to the block you are looking at.
+  suicide:
+    permission: essentialsdx.command.suicide
+    description: End your current life.
+  gmc:
+    permission: essentialsdx.command.gmc
+    description: Switch to creative mode.
+  gms:
+    permission: essentialsdx.command.gms
+    description: Switch to survival mode.
+  gma:
+    permission: essentialsdx.command.gma
+    description: Switch to adventure mode.
+  gmsp:
+    permission: essentialsdx.command.gmsp
+    description: Switch to spectator mode.
+  restart:
+    permission: essentialsdx.command.restart
+    description: Safely restart the server after confirmation.
+    usage: /<command> [confirm]
+
+permissions:
+  essentialsdx.command.day: {default: op}
+  essentialsdx.command.night: {default: op}
+  essentialsdx.command.afternoon: {default: op}
+  essentialsdx.time.worlds:
+    description: Target another world with the time commands; base command permission still required.
+    default: op
+  essentialsdx.command.maintenance: {default: op}
+  essentialsdx.command.banip: {default: op}
+  essentialsdx.command.unbanip: {default: op}
+  essentialsdx.punish.action.ip_ban: {default: op}
+  essentialsdx.kits.command-rewards.receive: {default: op}
+  essentialsdx.command.report:
+    description: Submit a player report with a durable case reference.
+    default: op
+  essentialsdx.command.cases:
+    description: Read private moderation reports, evidence and audit history.
+    default: op
+  essentialsdx.cases.manage:
+    description: Assign, annotate, close or reopen cases; also needs command.cases.
+    default: op
+  essentialsdx.cases.teleport:
+    description: Visit an online reported player from the staff report inbox; also needs command.cases.
+    default: op
+  essentialsdx.admin.permissions:
+    description: Inspect online player command permissions and module restrictions without changing them.
+    default: op
+  essentialsdx.command.countdown:
+    description: Start or cancel the presentation-only countdown.
+    default: op
+  essentialsdx.command.announcement:
+    description: Send a staff announcement title to eligible online players.
+    default: op
+  essentialsdx.command.*:
+    description: Grants base commands except protected history archiving; includes powerful staff commands.
+    default: op
+    children:
+      essentialsdx.command.day: true
+      essentialsdx.command.night: true
+      essentialsdx.command.afternoon: true
+      essentialsdx.command.maintenance: true
+      essentialsdx.command.banip: true
+      essentialsdx.command.unbanip: true
+      essentialsdx.command.report: true
+      essentialsdx.command.cases: true
+      essentialsdx.command.announcement: true
+      essentialsdx.command.countdown: true
+      essentialsdx.command.kit: true
+      essentialsdx.command.essentialsdx: true
+      essentialsdx.command.anvil: true
+      essentialsdx.command.grindstone: true
+      essentialsdx.command.smithingtable: true
+      essentialsdx.command.loom: true
+      essentialsdx.command.enchantingtable: true
+      essentialsdx.command.home: true
+      essentialsdx.command.sethome: true
+      essentialsdx.command.delhome: true
+      essentialsdx.command.renamehome: true
+      essentialsdx.command.warp: true
+      essentialsdx.command.setwarp: true
+      essentialsdx.command.delwarp: true
+      essentialsdx.command.spawn: true
+      essentialsdx.command.setspawn: true
+      essentialsdx.command.firstspawn: true
+      essentialsdx.command.setfirstspawn: true
+      essentialsdx.command.tpa: true
+      essentialsdx.command.tpaauto: true
+      essentialsdx.command.rtp: true
+      essentialsdx.command.back: true
+      essentialsdx.command.msg: true
+      essentialsdx.command.ignore: true
+      essentialsdx.command.balance: true
+      essentialsdx.command.pay: true
+      essentialsdx.command.eco: true
+      essentialsdx.command.baltop: true
+      essentialsdx.command.sell: true
+      essentialsdx.command.sellall: true
+      essentialsdx.command.give: true
+      essentialsdx.command.item: true
+      essentialsdx.command.more: true
+      essentialsdx.command.hat: true
+      essentialsdx.command.repair: true
+      essentialsdx.command.enchant: true
+      essentialsdx.command.unenchant: true
+      essentialsdx.command.itemname: true
+      essentialsdx.command.lore: true
+      essentialsdx.command.book: true
+      essentialsdx.command.skull: true
+      essentialsdx.command.punish: true
+      essentialsdx.command.kick: true
+      essentialsdx.command.ban: true
+      essentialsdx.command.tempban: true
+      essentialsdx.command.unban: true
+      essentialsdx.command.mute: true
+      essentialsdx.command.tempmute: true
+      essentialsdx.command.unmute: true
+      essentialsdx.command.warn: true
+      essentialsdx.command.warnings: true
+      essentialsdx.command.history: true
+      essentialsdx.command.clearhistory: false
+      essentialsdx.command.freeze: true
+      essentialsdx.command.jail: true
+      essentialsdx.command.socialspy: true
+      essentialsdx.command.commandspy: true
+      essentialsdx.command.staffchat: true
+      essentialsdx.command.sudo: true
+      essentialsdx.command.spectate: true
+      essentialsdx.command.inspect: true
+      essentialsdx.command.seen: true
+      essentialsdx.command.lastseen: true
+      essentialsdx.command.firstjoin: true
+      essentialsdx.command.playtime: true
+      essentialsdx.command.settings: true
+      essentialsdx.command.leaderboards: true
+      essentialsdx.command.stats: true
+      essentialsdx.command.list: true
+      essentialsdx.command.help: true
+      essentialsdx.command.motd: true
+      essentialsdx.command.nick: true
+      essentialsdx.command.realname: true
+      essentialsdx.command.namecolor: true
+      essentialsdx.command.glow: true
+      essentialsdx.command.afk: true
+      essentialsdx.command.hub: true
+      essentialsdx.command.server: true
+      essentialsdx.command.heal: true
+      essentialsdx.command.feed: true
+      essentialsdx.command.fly: true
+      essentialsdx.command.god: true
+      essentialsdx.command.speed: true
+      essentialsdx.command.walkspeed: true
+      essentialsdx.command.flyspeed: true
+      essentialsdx.command.workbench: true
+      essentialsdx.command.enderchest: true
+      essentialsdx.command.invsee: true
+      essentialsdx.command.vanish: true
+      essentialsdx.command.ping: true
+      essentialsdx.command.near: true
+      essentialsdx.command.whois: true
+      essentialsdx.command.rules: true
+      essentialsdx.command.clearinventory: true
+      essentialsdx.command.top: true
+      essentialsdx.command.jump: true
+      essentialsdx.command.suicide: true
+      essentialsdx.command.gmc: true
+      essentialsdx.command.gms: true
+      essentialsdx.command.gma: true
+      essentialsdx.command.gmsp: true
+      essentialsdx.command.restart: true
+  essentialsdx.admin.*:
+    description: Grants every EssentialsDX administrative permission.
+    default: op
+    children:
+      essentialsdx.command.essentialsdx: true
+      essentialsdx.admin.info: true
+      essentialsdx.admin.admin: true
+      essentialsdx.admin.setup: true
+      essentialsdx.admin.storage: true
+      essentialsdx.admin.storage.cancel: true
+      essentialsdx.admin.doctor: true
+      essentialsdx.admin.permissions: true
+      essentialsdx.command.cases: true
+      essentialsdx.cases.manage: true
+      essentialsdx.cases.teleport: true
+      essentialsdx.admin.performance: true
+      essentialsdx.admin.modules: true
+      essentialsdx.admin.reload: true
+      essentialsdx.admin.integrations: true
+      essentialsdx.admin.regions: true
+      essentialsdx.admin.migrate: true
+      essentialsdx.command.setwarp: true
+      essentialsdx.command.delwarp: true
+      essentialsdx.command.setspawn: true
+      essentialsdx.command.setfirstspawn: true
+      essentialsdx.command.restart: true
+      essentialsdx.command.heal: true
+      essentialsdx.command.feed: true
+      essentialsdx.command.fly: true
+      essentialsdx.command.god: true
+      essentialsdx.command.speed: true
+      essentialsdx.command.walkspeed: true
+      essentialsdx.command.flyspeed: true
+      essentialsdx.command.workbench: true
+      essentialsdx.command.enderchest: true
+      essentialsdx.command.invsee: true
+      essentialsdx.command.vanish: true
+      essentialsdx.command.near: true
+      essentialsdx.command.whois: true
+      essentialsdx.command.clearinventory: true
+  essentialsdx.command.essentialsdx: {default: op}
+  essentialsdx.command.anvil: {default: op}
+  essentialsdx.command.grindstone: {default: op}
+  essentialsdx.command.smithingtable: {default: op}
+  essentialsdx.command.loom: {default: op}
+  essentialsdx.command.enchantingtable: {default: op}
+  essentialsdx.command.home: {default: op}
+  essentialsdx.command.sethome: {default: op}
+  essentialsdx.command.delhome: {default: op}
+  essentialsdx.command.renamehome: {default: op}
+  essentialsdx.command.warp: {default: op}
+  essentialsdx.command.setwarp: {default: op}
+  essentialsdx.command.delwarp: {default: op}
+  essentialsdx.command.spawn: {default: op}
+  essentialsdx.command.setspawn: {default: op}
+  essentialsdx.command.firstspawn: {default: op}
+  essentialsdx.command.setfirstspawn: {default: op}
+  essentialsdx.command.tpa: {default: op}
+  essentialsdx.command.tpaauto: {default: op}
+  essentialsdx.command.rtp: {default: op}
+  essentialsdx.rtp.nether: {default: op}
+  essentialsdx.rtp.end: {default: op}
+  essentialsdx.command.back: {default: op}
+  essentialsdx.command.msg: {default: op}
+  essentialsdx.command.ignore: {default: op}
+  essentialsdx.command.heal: {default: op}
+  essentialsdx.command.heal.others: {default: op}
+  essentialsdx.command.feed: {default: op}
+  essentialsdx.command.feed.others: {default: op}
+  essentialsdx.command.fly: {default: op}
+  essentialsdx.command.fly.others: {default: op}
+  essentialsdx.command.god: {default: op}
+  essentialsdx.command.god.others: {default: op}
+  essentialsdx.command.speed: {default: op}
+  essentialsdx.command.speed.others: {default: op}
+  essentialsdx.command.walkspeed: {default: op}
+  essentialsdx.command.walkspeed.others: {default: op}
+  essentialsdx.command.flyspeed: {default: op}
+  essentialsdx.command.flyspeed.others: {default: op}
+  essentialsdx.command.workbench: {default: op}
+  essentialsdx.command.kit: {default: op}
+  essentialsdx.kits.claim: {default: op, description: Collect already-purchased queued kit items.}
+  essentialsdx.kits.edit: {default: op, description: Copy arbitrary items and change kit definitions. Trusted administrators only.}
+  essentialsdx.kits.upgrade: {default: op, description: Purchase the next tier of an accessible kit.}
+  essentialsdx.kits.review: {default: op, description: Read uncertain kit transaction records for a player UUID.}
+  essentialsdx.kits.starter: {default: op, description: Access the bundled starter kit.}
+  essentialsdx.kits.boost.vip: {default: false, description: Optional rank boost; configure modules/kits/config.yml.}
+  essentialsdx.discord.relay: {default: false, description: Allow configured public-chat Discord relay; join/quit use module event switches.}
+  essentialsdx.signs.create: {default: op}
+  essentialsdx.signs.use: {default: op}
+  essentialsdx.signs.break: {default: op}
+  essentialsdx.signs.create.kit: {default: op}
+  essentialsdx.signs.create.warp: {default: op}
+  essentialsdx.signs.create.spawn: {default: op}
+  essentialsdx.signs.create.workbench: {default: op}
+  essentialsdx.signs.create.balance: {default: op}
+  essentialsdx.signs.use.kit: {default: op}
+  essentialsdx.signs.use.warp: {default: op}
+  essentialsdx.signs.use.spawn: {default: op}
+  essentialsdx.signs.use.workbench: {default: op}
+  essentialsdx.signs.use.balance: {default: op}
+  essentialsdx.signs.break.kit: {default: op}
+  essentialsdx.signs.break.warp: {default: op}
+  essentialsdx.signs.break.spawn: {default: op}
+  essentialsdx.signs.break.workbench: {default: op}
+  essentialsdx.signs.break.balance: {default: op}
+  essentialsdx.command.enderchest: {default: op}
+  essentialsdx.command.enderchest.others: {default: op}
+  essentialsdx.command.invsee: {default: op}
+  essentialsdx.command.vanish: {default: op}
+  essentialsdx.command.ping: {default: op}
+  essentialsdx.command.ping.others: {default: op}
+  essentialsdx.command.near: {default: op}
+  essentialsdx.command.whois: {default: op}
+  essentialsdx.command.rules: {default: op}
+  essentialsdx.command.clearinventory: {default: op}
+  essentialsdx.command.clearinventory.others: {default: op}
+  essentialsdx.command.balance: {default: op}
+  essentialsdx.command.balance.others: {default: op}
+  essentialsdx.command.pay: {default: op}
+  essentialsdx.command.eco: {default: op}
+  essentialsdx.command.baltop: {default: op}
+  essentialsdx.command.sell: {default: op}
+  essentialsdx.command.sellall: {default: op}
+  essentialsdx.command.give: {default: op}
+  essentialsdx.command.item: {default: op}
+  essentialsdx.command.more: {default: op}
+  essentialsdx.command.hat: {default: op}
+  essentialsdx.command.repair: {default: op}
+  essentialsdx.command.repair.all: {default: op}
+  essentialsdx.command.enchant: {default: op}
+  essentialsdx.command.enchant.unsafe: {default: op}
+  essentialsdx.command.unenchant: {default: op}
+  essentialsdx.command.itemname: {default: op}
+  essentialsdx.command.lore: {default: op}
+  essentialsdx.command.book: {default: op}
+  essentialsdx.command.skull: {default: op}
+  essentialsdx.command.punish: {default: op}
+  essentialsdx.command.kick: {default: op}
+  essentialsdx.command.ban: {default: op}
+  essentialsdx.command.tempban: {default: op}
+  essentialsdx.command.unban: {default: op}
+  essentialsdx.command.mute: {default: op}
+  essentialsdx.command.tempmute: {default: op}
+  essentialsdx.command.unmute: {default: op}
+  essentialsdx.command.warn: {default: op}
+  essentialsdx.command.warnings: {default: op}
+  essentialsdx.command.history: {default: op}
+  essentialsdx.command.clearhistory: {default: false}
+  essentialsdx.punish.action.archive: {default: false}
+  essentialsdx.history.archived: {default: false}
+  essentialsdx.command.freeze: {default: op}
+  essentialsdx.command.jail: {default: op}
+  essentialsdx.command.socialspy: {default: op}
+  essentialsdx.command.commandspy: {default: op}
+  essentialsdx.command.staffchat: {default: op}
+  essentialsdx.command.sudo: {default: op}
+  essentialsdx.command.spectate: {default: op}
+  essentialsdx.command.inspect: {default: op}
+  essentialsdx.command.seen: {default: op}
+  essentialsdx.command.lastseen: {default: op}
+  essentialsdx.command.firstjoin: {default: op}
+  essentialsdx.command.playtime: {default: op}
+  essentialsdx.command.settings: {default: op}
+  essentialsdx.settings.mob-spawns: {default: op}
+  essentialsdx.command.leaderboards: {default: op}
+  essentialsdx.command.stats: {default: op}
+  essentialsdx.command.stats.others: {default: op}
+  essentialsdx.command.list: {default: op}
+  essentialsdx.command.help: {default: op}
+  essentialsdx.command.motd: {default: op}
+  essentialsdx.command.nick: {default: op}
+  essentialsdx.command.nick.others: {default: op}
+  essentialsdx.command.realname: {default: op}
+  essentialsdx.command.namecolor: {default: op}
+  essentialsdx.command.glow: {default: op}
+  essentialsdx.command.glow.others: {default: op}
+  essentialsdx.command.afk: {default: op}
+  essentialsdx.command.hub: {default: op}
+  essentialsdx.command.server: {default: op}
+  essentialsdx.command.top: {default: op}
+  essentialsdx.command.jump: {default: op}
+  essentialsdx.command.suicide: {default: op}
+  essentialsdx.command.gmc: {default: op}
+  essentialsdx.command.gmc.others: {default: op}
+  essentialsdx.command.gms: {default: op}
+  essentialsdx.command.gms.others: {default: op}
+  essentialsdx.command.gma: {default: op}
+  essentialsdx.command.gma.others: {default: op}
+  essentialsdx.command.gmsp: {default: op}
+  essentialsdx.command.gmsp.others: {default: op}
+  essentialsdx.command.restart: {default: op}
+  essentialsdx.admin.info: {default: op}
+  essentialsdx.admin.doctor: {default: op}
+  essentialsdx.admin.performance: {default: op}
+  essentialsdx.admin.modules: {default: op}
+  essentialsdx.admin.reload: {default: op}
+  essentialsdx.admin.integrations: {default: op}
+  essentialsdx.admin.regions: {default: op}
+  essentialsdx.admin.migrate: {default: op}
+  essentialsdx.admin.admin: {default: op}
+  essentialsdx.admin.setup: {default: op}
+  essentialsdx.admin.storage: {default: op}
+  essentialsdx.admin.storage.cancel: {default: op}
+  essentialsdx.punish.admin: {default: op}
+  essentialsdx.moderation.notify: {default: op}
+  essentialsdx.staffchat.receive: {default: op}
+  essentialsdx.vanish.see: {default: op}
+  essentialsdx.format.items: {default: op}
+  essentialsdx.format.nick: {default: op}
+  essentialsdx.format.nick.placeholders: {default: op}
+  essentialsdx.antiabuse.bypass: {default: op}
+  essentialsdx.antiabuse.advertising.bypass: {default: op}
+  essentialsdx.joinquit.silent: {default: false}
+  essentialsdx.homes.unlimited: {default: op}
+  essentialsdx.homes.icon: {default: op}
+  essentialsdx.teleport.delay.bypass: {default: op}
+  essentialsdx.teleport.move.bypass: {default: op}
+  essentialsdx.teleport.combat.bypass: {default: false}
+  essentialsdx.rtp.cooldown.bypass: {default: op}
+  essentialsdx.punish.action.warn: {default: op}
+  essentialsdx.punish.action.kick: {default: op}
+  essentialsdx.punish.action.mute: {default: op}
+  essentialsdx.punish.action.temp_mute: {default: op}
+  essentialsdx.punish.action.ban: {default: op}
+  essentialsdx.punish.action.temp_ban: {default: op}
+  essentialsdx.punish.action.blacklist: {default: op}
+  essentialsdx.punish.action.freeze: {default: op}
+  essentialsdx.punish.action.jail: {default: op}
+  essentialsdx.punish.action.revoke: {default: op}
+  essentialsdx.role.helper: {default: false}
+  essentialsdx.role.moderator: {default: false}
+  essentialsdx.role.admin: {default: false}
+  essentialsdx.role.owner: {default: false}

@@ -1,0 +1,181 @@
+# +--------------------------------------------------------------------------+
+# |                  ESSENTIALSDX :: MULTIREGION WORKERS                      |
+# +--------------------------------------------------------------------------+
+# OFF on ordinary servers. The standalone JAR keeps its normal RTP/spawn menus.
+# A MultiRegionDX worker needs EssentialsDX's REGIONAL JAR, private API 1.2,
+# and this module enabled. Install ONE EssentialsDX JAR, never both variants.
+# Regional workers support travel/time, player settings and selected worker commands.
+# Settings use the shared PostgreSQL database. Match the Settings config across workers.
+# Optional shared homes and warps use the same store. See docs/MULTIREGION.md.
+# Existing standalone stores stay separate from these shared tables.
+# Regional settings are startup-only: stop/restart all workers after changes.
+enabled: false
+network-travel:
+  # Enable on every participating worker after staging the API 1.5 runtime.
+  # Requires network.travel-api: true in MultiRegionDX on those workers.
+  # EssentialsDX should be the only network TPA command/listener integration.
+  # When enabled, cross-worker TPA and RTP use the SDK. An unavailable SDK is
+  # reported as unavailable. It does not silently switch back to the SQL queue.
+  # Leave false for older runtimes. This setting requires a worker restart.
+  enabled: false
+features:
+  # Opt in on ALL workers after a database backup. Requires modules/homes enabled.
+  # /home, /homes, /sethome, /delhome and /renamehome share the PostgreSQL database
+  # below. No existing YAML homes are imported or overwritten. The homes GUI uses
+  # modules/homes/menu.yml (beds, dyes, confirmations, renames, paging and icons).
+  # Allowance uses config.yml -> homes.* and essentialsdx.homes.limit.N / unlimited.
+  # Regional storage has a hard safety ceiling of 1000 homes/player. Unlimited
+  # shows five slots initially, then grows; it does not allocate 1000 GUI items.
+  # Shared edits are fenced, reviewed and idempotent. The 'homes' capability is
+  # registered ONLY when this option and the Homes module are enabled. You may
+  # then require 'homes' in MultiRegionDX's required-provider-capabilities.
+  # Home travel uses this module's common countdown and the SDK's final safety
+  # check. Whole-number feet heights remain required. Nearby home recovery from
+  # modules/homes/config.yml is standalone-only; regional homes use the exact point.
+  shared-homes: false
+  # Opt in on ALL workers after a shared database backup. Requires the Warps
+  # module enabled. /warp, /warps, /setwarp and /delwarp use one global library.
+  # Register/require the real 'warps' capability only after enabling this feature.
+  # No local YAML warps are imported. Edits require confirmation and commit their
+  # actor fence, reviewed revision, change sequence and retry receipt together.
+  # modules/warps/menu.yml controls appearance, ordering and destination access.
+  # Each worker polls one shared revision once/second; open menus refresh only
+  # after a committed change, on their respective player owners. No player scan.
+  # Hard capacity: 1000 shared warps. Travel uses the common countdown and exact
+  # SDK safety; whole-number feet heights remain required. Restart after changes.
+  shared-warps: false
+  # Enable only after every worker is upgraded. Sales use shared PostgreSQL
+  # balances and wait for proof that this worker saved the inventory debit.
+  # When false, new sales are disabled. Pending sales remain available for review.
+  # List them with /edx storage pending. Unresolved sales block worker transfers.
+  shared-sales: false
+  # Upgrade every worker before enabling. Kits share PostgreSQL cooldowns,
+  # claim limits, tiers and overflow. Paid claims and money upgrades use the
+  # built-in economy. Pending inventory delivery stays protected when disabled.
+  shared-kits: false
+  # Automatic supplies (15 steak and all five wooden tools) on the first shared
+  # survival profile only; existing profiles never receive a retroactive grant.
+  # Upgrade every worker first, then enable everywhere and restart together.
+  # Uses protected item escrow; no kit command, catalog or permission is needed.
+  first-join-supplies: false
+  # Opt in after all workers are upgraded. XP tiers use upgrade-levels in
+  # modules/kits/definitions.yml; use upgrade-money: 0 for these tiers.
+  # An interrupted XP debit stays pending until its origin verifies the save
+  # or the owner completes an audited console review, even after disabling this.
+  shared-kit-xp: false
+  # /vanish hides staff on their current worker. Configure local appearance in
+  # modules/vanish/config.yml. Managed handoffs require turning vanish off.
+  # Requires legacy travel mode (network-travel.enabled: false). Reconnecting
+  # starts visible. Proxy and third-party visibility still depend on their own
+  # support for the worker's vanish metadata. Restart after changing this.
+  worker-vanish: false
+  # Use durable vanish across managed workers. Enable on every worker only after
+  # configuring the visibility filter on every Velocity instance. A hidden
+  # transfer waits until each listed proxy has applied the saved visibility.
+  network-vanish: false
+  network-vanish-proxies: []
+  # Keep the same Minecraft version, kit settings, definitions and economy
+  # prices on every worker. Before changing shared definitions or policies,
+  # stop kit traffic, copy the updated files everywhere and increase this
+  # number on all workers. Restart workers to activate the reviewed catalog.
+  kit-catalog-epoch: 1
+  # Enable on every worker after a shared PostgreSQL backup and verification of
+  # Velocity MODERN forwarding. Use private workers reachable from the proxy.
+  # Keep modules/ipbans/config.yml enabled and require the 'player-data' provider
+  # in MultiRegionDX so workers without EssentialsDX stop taking new players.
+  # PostgreSQL creates one private address-fingerprint key for the network.
+  # Preserve that key with the audit tables in backups. Restart after changing.
+  shared-ip-bans: false
+# Exact worker ID from MultiRegionDX, not a display name or backend address.
+server-id: eu-survival
+# Which region IDs this worker may answer terrain searches for. Ownership is
+# checked through the API for EVERY candidate; listing an ID grants no ownership.
+served-regions: [eu]
+# Logical managed-world ID -> the local Bukkit world folder on THIS worker.
+# Use identical logical IDs on all workers. Never put an IP/backend name here.
+# A Bukkit Nether/End folder alone is NOT a managed regional world. Extra
+# dimensions need real MultiRegionDX managed topology/ownership and appropriate
+# workers first; listing them here grants no ownership or world replication.
+worlds:
+  survival: world
+  nether: world_nether
+  end: world_the_end
+
+database:
+  # One shared EssentialsDX PostgreSQL database for ALL regional workers.
+  # These are EssentialsDX-owned tables, separate from MultiRegionDX's database.
+  # No local SQLite/YAML fallback. Use a dedicated database role; never a superuser.
+  host: localhost
+  port: 5432
+  name: essentialsdx_regions
+  username: essentialsdx
+  # A non-blank environment value takes priority. For panels without environment
+  # variables, opt in below and put the password alone on one UTF-8 line in
+  # modules/multiregion/database-password.txt (relative to the plugin folder).
+  # Restrict file access to the server account. Exclude it from support exports
+  # and protect any backups containing it. Restart after credential changes.
+  password-environment: ESSENTIALSDX_REGION_SQL_PASSWORD
+  password-file: false
+  ssl-mode: verify-full
+
+teleport:
+  # Stand still before RTP, spawn, home, warp or accepted TPA. 0..60 seconds; default 5.
+  delay-seconds: 5
+  # TITLE, ACTION_BAR, CHAT or NONE. All variants still wait the delay above.
+  countdown-display: TITLE
+rtp:
+  # Each destination worker scans its OWN terrain. The legacy SQL queue admits
+  # one search per worker. The SDK sets its own bounded worker admission limit
+  # in network mode. The source never loads or generates another region's chunks.
+  maximum-attempts: 24
+  timeout-seconds: 30
+  # Shared cooldown is reserved BEFORE submitting travel. A failed/ambiguous
+  # handoff retains it; there are no money/item charges or automatic teleport
+  # retries. This avoids reconnect/repeated-click bypasses across workers.
+  cooldown-seconds: 60
+  # false uses pregenerated terrain only (recommended for large networks).
+  # true permits bounded async generation on the owning worker; pregen is faster.
+  generate-chunks: false
+
+# Examples ONLY: enable after replacing region IDs, logical worlds, coordinates
+# and ranges with YOUR network's owned chunks. Copy a card for each region/world
+# combination (eu-overworld, sa-overworld, eu-nether, etc.). Labels/icons are free
+# to change; ID/region/world are identifiers. Permission '' adds no extra gate.
+# Every enabled card needs spawn coordinates, even when rtp.enabled is false.
+# RTP min/max x/z is a rectangle WITHIN that region; y is the feet-height range.
+# If network-travel is enabled, rtp.dimension accepts OVERWORLD (default),
+# NETHER or END. Set it explicitly for Nether/End RTP under shared topology,
+# with its actual logical world and coordinates in that dimension. This key
+# controls RTP only. Spawn cards in this integration use the existing world mapping.
+# Spawn Y must be a whole-number feet height (65, not 64.5). The supplied
+# MultiRegionDX runtime uses a stricter final block-based safety check. This
+# preview skips fractional RTP surfaces BEFORE handoff, rather than starting
+# a transfer that the destination would reject. Ordinary standalone homes/RTP
+# retain their existing fractional collision support. Thin snow/lower slabs
+# may leave no compatible candidate in a regional search area; use solid terrain.
+# Keep ranges inside owned boundaries. Unknown/offline/full workers are refused.
+destinations:
+  eu-overworld:
+    enabled: false
+    region: eu
+    label: Europe
+    material: LIME_CONCRETE
+    permission: ''
+    world: survival
+    spawn: {x: 0.5, y: 65, z: 0.5, yaw: 0, pitch: 0}
+    rtp: {enabled: true, min-x: -2000, max-x: -100, min-z: -1000, max-z: 1000, min-y: 32, max-y: 250}
+  sa-overworld:
+    enabled: false
+    region: sa
+    label: South Africa
+    material: LIGHT_BLUE_CONCRETE
+    permission: ''
+    world: survival
+    spawn: {x: 2000.5, y: 65, z: 0.5, yaw: 0, pitch: 0}
+    rtp: {enabled: true, min-x: 100, max-x: 2000, min-z: -1000, max-z: 1000, min-y: 32, max-y: 250}
+# /tpa is SAME BACKEND ONLY in this API-1.2 integration. It shows authoritative
+# sender/recipient region labels. Requests clear on disconnect and transfer.
+# A region lookup is not a remote TPA delivery bus. Cross-backend targets fail
+# closed; neither proxy commands nor control-plane/Redis APIs are used.
+# /spawn is explicit. No automatic join/first-spawn teleport is installed here,
+# so REGION_TRANSFER and UNKNOWN arrivals can never be overwritten by this build.

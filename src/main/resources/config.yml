@@ -1,0 +1,41 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: CORE                                |
+# +--------------------------------------------------------------------------+
+# EssentialsDX core configuration. Feature-specific settings live in modules/.
+schema-version: 1
+
+branding:
+  # Keep this concise; it appears in help and diagnostic output.
+  server-name: "Your Network"
+
+gui:
+  # INVENTORY keeps the chest menus. DIALOG uses native button pages where
+  # the server supports Minecraft dialogs, with chest menus as the fallback.
+  # The owner chooses one style for the server. Item-moving menus still open their real slots.
+  style: INVENTORY
+  dialog:
+    # Smaller pages make long lists easier to use at higher client GUI scales.
+    rows-per-page: 8
+    # Button columns, from 1 to 2.
+    columns: 1
+  # Optional independent overrides. Keep empty to use each module's normal menu
+  # YAML. Example: gui.menus.rtp.dialog.title and gui.menus.rtp.dialog.slots.20.label.
+  # Slots are zero-based. label is visible text; hover is a list of tooltip lines.
+  # See docs/VISUAL_STYLE.md for examples and screen IDs.
+  menus: {}
+
+startup:
+  # The banner is printed once and includes only useful health information.
+  console-banner: true
+  # Red/orange/lime ASCII banner. Disable colours for log processors that prefer
+  # plain text; no terminal escape sequences are written into stored player data.
+  console-colors: true
+
+homes:
+  # Players can override this with essentialsdx.homes.limit.<number>.
+  default-limit: 5
+  maximum-configurable-limit: 100
+
+near:
+  # Maximum radius scanned by /near; the implementation also applies a hard safety cap.
+  radius-blocks: 100

@@ -1,0 +1,16 @@
+# ============================================================================
+# ESSENTIALSDX :: DISPOSABLE LOOKUP TEST ADDON — NEVER SHIP OR INSTALL LIVE
+# ============================================================================
+name: NativeLookupFixture
+version: 1.0
+main: NativeLookupFixture
+api-version: '1.21'
+folia-supported: true
+depend: [EssentialsDX]
+commands:
+  edxlookupfixture:
+    description: Restricted local lookup test permission attachment
+    permission: edx.local.lookup-fixture
+permissions:
+  edx.local.lookup-fixture:
+    default: op

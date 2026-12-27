@@ -1,0 +1,179 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: HOMES DASHBOARD                         |
+# +--------------------------------------------------------------------------+
+# /home and /homes open this dashboard even when no homes are saved.
+# /home <name> travels directly. /home set <name>, /home delete <name>,
+# /home remove <name>, /home rename <old> <new> also work.
+# /home edit <name> opens the editor. /home icon <name> [item] opens the picker
+# and searches for the optional item name. The player chooses a result to save.
+# Existing /sethome, /delhome and /renamehome remain available.
+# In the inventory style, right-click a saved home or its dye for options.
+# In dialog style, select the saved home button to travel.
+# Choose Edit Homes once, then select a home to rename it, change its icon or remove it.
+# Save and removal still use confirmation screens.
+# Every action requires its own essentialsdx.command.* permission.
+
+# ALLOWANCE: config.yml -> homes.default-limit is 5 for new installations.
+# Set 6 or 7 there, or grant e.g. essentialsdx.homes.limit.7 in LuckPerms.
+# The centered row expands automatically, up to seven columns per page.
+# Reducing the allowance NEVER hides/deletes existing homes; they paginate.
+# Unlimited players start with this many slots; one spare appears when full.
+# Unlimited players see at least the server default or this many total slots, whichever is higher.
+unlimited-visible-slots: 5
+
+# Sizes: 36, 45, 54. Four rows match the supplied reference.
+# Slots are zero-based, left-to-right. A management dye uses home slot + 9.
+# [] centers automatically. [11, 12, 13, 14, 15] fixes five homes per page
+# instead of expanding to seven. Avoid the header/footer and overlapping pairs.
+size: 36
+home-slots: []
+title: "<title><bold>Hᴏᴍᴇs</bold></title>"
+info-slot: 4
+previous-slot: 27
+close-slot: 31
+next-slot: 35
+info-material: LIGHT_BLUE_BANNER
+info-name: "<heading><bold>Yᴏᴜʀ Hᴏᴍᴇs</bold></heading>"
+info-lore:
+  - "<muted>Saved <body><count></body> / <body><limit></body></muted>"
+  - ""
+  - "<body>Home icon</body><muted> · Travel or view options</muted>"
+  - "<body>Dye</body><muted> · Set or remove a home</muted>"
+  - "<muted>Page <page>/<pages></muted>"
+
+# Change any icon to an item Material (BLUE_BED, CHEST, COMPASS, etc.).
+# For a custom head add '<key>-texture' with a Mojang texture hash or
+# https://textures.minecraft.net/texture/HASH. A texture overrides material.
+# Keys include entry-texture, empty-texture, previous-texture, close-texture.
+# Blank = selected material. No remote profile lookup is performed by this
+# plugin; Minecraft clients may fetch an assigned texture from Mojang.
+entry-material: CYAN_BED
+entry-texture: ""
+# Grant essentialsdx.homes.icon to let players choose a display item for a home.
+# The icon uses the item type alone. Players never need to own or give up a copy.
+# Browse the full catalog before searching. Searches filter by item-name prefix.
+# The choices below apply when allow-any-item is false. Use at most 28 distinct materials.
+# Set allow-any-item: false to limit the picker and saved display to these choices.
+# Set enabled: false to hide overrides and the picker. Saved values are kept.
+# Icons survive restarts and renames. Reset restores entry-material/entry-texture.
+home-icons:
+  enabled: true
+  allow-any-item: true
+  # Classic chests show up to 28 item slots per page. Dialogs scroll.
+  inventory-page-size: 28
+  choices: [CYAN_BED, GRASS_BLOCK, OAK_SAPLING, BARREL, COMPASS, CAMPFIRE, AMETHYST_SHARD, SEA_LANTERN, COPPER_INGOT, EMERALD]
+  dialog-grid:
+    # Use fewer columns or narrower buttons at a large Minecraft GUI scale.
+    # Columns 1–4, button width 64–220, input width 128–360 (GUI pixels).
+    columns: 4
+    button-width: 92
+    input-width: 250
+    field: "Iᴛᴇᴍ ɴᴀᴍᴇ sᴛᴀʀᴛs ᴡɪᴛʜ"
+    no-results: "Nᴏ ᴍᴀᴛᴄʜᴇs. Tʀʏ ᴀ sʜᴏʀᴛᴇʀ ɴᴀᴍᴇ ᴏʀ ᴄʜᴏᴏsᴇ Sʜᴏᴡ Aʟʟ."
+    item-hover: "<aqua>Usᴇ ғᴏʀ ᴛʜɪs ʜᴏᴍᴇ.</aqua>"
+    find:
+      label: "Fɪɴᴅ Iᴛᴇᴍs"
+      hover: "<aqua>Sᴇᴀʀᴄʜ ʙʏ ᴛʜᴇ sᴛᴀʀᴛ ᴏғ ᴛʜᴇ ɪᴛᴇᴍ ɴᴀᴍᴇ.</aqua>"
+    show-all:
+      label: "Sʜᴏᴡ Aʟʟ"
+      hover: "<aqua>Cʟᴇᴀʀ ᴛʜᴇ sᴇᴀʀᴄʜ.</aqua>"
+    default:
+      label: "Dᴇғᴀᴜʟᴛ Iᴄᴏɴ"
+      hover: "<aqua>Usᴇ ᴛʜᴇ sᴇʀᴠᴇʀ's ᴅᴇғᴀᴜʟᴛ ʜᴏᴍᴇ ɪᴄᴏɴ.</aqua>"
+    back:
+      label: "Bᴀᴄᴋ ᴛᴏ Hᴏᴍᴇ"
+# Chest icons support separate left and right clicks. The dialog has one
+# travel button per home and a single Edit Homes button for the whole list.
+entry-name: "<heading><bold><destination></bold></heading>"
+entry-lore:
+  - "<action>Left click to travel</action>"
+  - "<aqua>Right click to edit</aqua>"
+dialog-entry-lore:
+  - "<action>Travel to this home</action>"
+  - "<muted>Use Edit Homes to rename it, change its icon or remove it.</muted>"
+edit-homes-title: "<title>Eᴅɪᴛ Hᴏᴍᴇs</title>"
+edit-homes-name: "<body>Eᴅɪᴛ Hᴏᴍᴇs</body>"
+edit-homes-material: NAME_TAG
+edit-homes-back-name: "<body>Bᴀᴄᴋ ᴛᴏ Hᴏᴍᴇs</body>"
+edit-entry-lore: ["<muted>Open this home's options.</muted>"]
+empty-material: GRAY_BED
+empty-name: "<muted>Hᴏᴍᴇ <slot></muted>"
+empty-lore:
+  - "<muted>No location saved.</muted>"
+  - "<muted>Use the dye below to set this home.</muted>"
+create-material: LIME_DYE
+create-name: "<action>Sᴇᴛ Hᴏᴍᴇ <slot></action>"
+create-lore:
+  - "<muted>Save your current position as <body><destination></body>.</muted>"
+  - "<muted>Review before confirming.</muted>"
+remove-material: RED_DYE
+remove-name: "<red>Rᴇᴍᴏᴠᴇ <destination></red>"
+remove-lore:
+  - "<muted>Left click to review removal.</muted>"
+  - "<muted>Right click for rename options.</muted>"
+rename-material: NAME_TAG
+rename-name: "<body>Rᴇɴᴀᴍᴇ</body>"
+rename-lore:
+  - "<muted>Choose a name without moving the home.</muted>"
+# Dialog mode opens a text field. Chest mode uses the clickable chat prompt.
+rename-dialog-title: "<title>Rᴇɴᴀᴍᴇ · <destination></title>"
+rename-dialog-field: "New home name"
+rename-dialog-submit: "Review name"
+change-icon-material: ITEM_FRAME
+change-icon-name: "<aqua>Cʜᴀɴɢᴇ Iᴄᴏɴ</aqua>"
+change-icon-lore: ["<muted>Choose the item shown for this home.</muted>"]
+icon-picker-title: "<title>Hᴏᴍᴇ Iᴄᴏɴ · <destination> · <page>/<pages></title>"
+icon-grid-title: "<title>Cʜᴏᴏsᴇ ᴀ Hᴏᴍᴇ Iᴄᴏɴ · <destination></title>"
+icon-search-material: SPYGLASS
+icon-search-name: "<body>Sᴇᴀʀᴄʜ Iᴛᴇᴍs</body>"
+icon-no-results-name: "<muted>Nᴏ ᴍᴀᴛᴄʜɪɴɢ ɪᴛᴇᴍs</muted>"
+travel-material: CYAN_BED
+travel-name: "<action>Tʀᴀᴠᴇʟ</action>"
+icon-choice-name: "<body><item></body>"
+reset-icon-material: LIGHT_GRAY_DYE
+reset-icon-name: "<body>Rᴇsᴇᴛ Iᴄᴏɴ</body>"
+reset-icon-lore: ["<muted>Use the server's default home icon.</muted>"]
+previous-material: ARROW
+previous-name: "<aqua>← Pʀᴇᴠɪᴏᴜs</aqua>"
+next-material: ARROW
+next-name: "<aqua>Nᴇxᴛ →</aqua>"
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted>Cʟᴏsᴇ</muted>"
+back-material: ARROW
+back-name: "<aqua>← Bᴀᴄᴋ</aqua>"
+
+manage-title: "<title>Hᴏᴍᴇ Oᴘᴛɪᴏɴs · <destination></title>"
+confirm-title: "<title>Cᴏɴғɪʀᴍ Hᴏᴍᴇ Cʜᴀɴɢᴇ</title>"
+cancel-material: ARROW
+cancel-name: "<aqua>← Gᴏ ʙᴀᴄᴋ</aqua>"
+confirm-material: LIME_DYE
+confirm-name: "<action>Cᴏɴғɪʀᴍ</action>"
+# Regional shared saves keep the reviewed menu locked until SQL commits.
+saving-material: CLOCK
+saving-name: "<aqua>Sᴀᴠɪɴɢ…</aqua>"
+saving-lore: ["<muted>Please wait for confirmation.</muted>"]
+# Deletion is deliberately red, separate from safe save/rename confirmations.
+delete-confirm-material: RED_DYE
+delete-confirm-name: "<red><bold>Dᴇʟᴇᴛᴇ ᴛʜɪs ʜᴏᴍᴇ</bold></red>"
+delete-confirm-lore: ["<body>Remove only this saved destination.</body>", "<muted>Your builds and items are not affected.</muted>"]
+# Review placeholders: destination, replacement (rename), world/x/y/z (set).
+set-review-name: "<body>Sᴇᴛ <destination></body>"
+set-review-lore:
+  - "<muted>Save this exact reviewed position:</muted>"
+  - "<body><world> · <x>, <y>, <z></body>"
+delete-review-name: "<red>Dᴇʟᴇᴛᴇ <destination></red>"
+delete-review-lore:
+  - "<muted>Remove this saved home?</muted>"
+  - "<muted>Your builds and inventory are untouched.</muted>"
+rename-review-name: "<body>Rᴇɴᴀᴍᴇ <destination></body>"
+rename-review-lore:
+  - "<muted>New name: <body><replacement></body></muted>"
+  - "<muted>The saved position stays unchanged.</muted>"
+messages:
+  changed: "<red>Home, access or settings changed. Reopen /homes and review again.</red>"
+  rename-conflict: "<red>Home missing or new name already in use. Nothing changed.</red>"
+  renamed: "<action>Home renamed to <body><replacement></body>.</action>"
+  icon-saved: "<action>Icon updated for <body><destination></body>.</action>"
+  rename-hint: "<click:suggest_command:'/renamehome <destination> '><aqua>[Type a new name]</aqua></click> <muted>A confirmation follows.</muted>"
+  icon-search-hint: "<click:suggest_command:'/home icon <destination> '><aqua>[Search Minecraft items]</aqua></click> <muted>Type a name, such as Cherry Sapling.</muted>"
+  layout-error: "<red>No usable home slots. Ask an owner to check home-slots in modules/homes/menu.yml.</red>"

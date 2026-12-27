@@ -1,0 +1,21 @@
+# +--------------------------------------------------------------------------+
+# |                 ESSENTIALSDX :: SELL PRICES                              |
+# +--------------------------------------------------------------------------+
+# This file answers one question: how many economy units is ONE item worth?
+# The money itself is paid through the active built-in, Vault, or VaultUnlocked
+# provider. Set enabled to false to disable all EssentialsDX item-price sales.
+enabled: true
+
+# Use exact Bukkit material names. Unlisted materials and prices <= 0 cannot be
+# sold. Add as many rows as needed; decimals are supported.
+# Material reference: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html
+prices:
+  DIAMOND: 100.00
+  EMERALD: 75.00
+  GOLD_INGOT: 20.00
+  IRON_INGOT: 8.00
+  COPPER_INGOT: 3.00
+
+# Example (remove the leading # characters to enable):
+#  COAL: 1.50
+#  WHEAT: 0.80

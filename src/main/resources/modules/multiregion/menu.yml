@@ -1,0 +1,74 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: CHOOSE YOUR REGION                    |
+# +--------------------------------------------------------------------------+
+# Native chest menus, no resource pack. Nine spaced cards per page; more pages are
+# added automatically. Icons/labels/permissions come from config.yml destinations.
+# <label>, <region>, <world> are literal placeholders; cannot inject MiniMessage.
+rtp-title: '<title>ʀᴀɴᴅᴏᴍ ᴛᴇʟᴇᴘᴏʀᴛ · ʀᴇɢɪᴏɴs</title>'
+spawn-title: '<title>sᴘᴀᴡɴ · ʀᴇɢɪᴏɴs</title>'
+heading: '<aqua><bold>ᴡʜᴇʀᴇ ᴡᴏᴜʟᴅ ʏᴏᴜ ʟɪᴋᴇ ᴛᴏ ɢᴏ?</bold></aqua>'
+card-name: '<lime><bold><label></bold></lime>'
+card-lore:
+  - '<muted>Region</muted> <body><region></body>'
+  - '<muted>World</muted> <body><world></body>'
+  - ''
+  - '<aqua>Click to choose this destination.</aqua>'
+  - '<muted>Stand still during the countdown.</muted>'
+empty: '<muted>No permitted destinations configured.</muted>'
+previous: '<aqua>← Previous page</aqua>'
+next: '<aqua>Next page →</aqua>'
+close: '<red>Close</red>'
+filler-material: BLACK_STAINED_GLASS_PANE
+# A calm header/footer frame, with empty space around the destination cards.
+frame-enabled: true
+fill-unused-slots: false
+
+# All travel feedback is editable here. Keep MiniMessage tags balanced.
+# tpa-sent and tpa-received receive literal <player>/<region> values, and
+# tpa-received also receives <direction>. Network accept, decline and withdrawal
+# notices can include the literal <player> name. Other lines use authored text.
+# "Transfer starting" is deliberately different from "You arrived".
+messages:
+  spawn-reading: "<muted>A spawn destination is already loading.</muted>"
+  spawn-unavailable: "<orange>The configured spawn is unavailable. Try the command again shortly.</orange>"
+  spawn-destination-changed: "<orange>This spawn changed during the countdown. Choose it again.</orange>"
+  firstspawn-missing: "<orange>A first-join spawn has not been saved for this destination.</orange>"
+  hub-destination-changed: "<orange>The hub destination changed. Run /hub again.</orange>"
+  warp-changed: "<red>This warp changed. Reopen /warps and choose it again.</red>"
+  hub-warp-changed: "<red>The hub warp changed during your countdown. Run /hub again.</red>"
+  hub-spawn-missing: "<orange>The regional hub is not set. Ask staff to choose an enabled destination in the Hub module.</orange>"
+  hub-proxy-unavailable: "<orange>Regional hub travel requires a managed location. Ask staff to set hub mode to SPAWN or WARP.</orange>"
+  server-alias-unavailable: "<orange>That managed destination is unavailable. Use tab completion to see the available aliases.</orange>"
+  home-changed: "<red>This home changed. Reopen /homes and choose it again.</red>"
+  unsupported-surface: "<red>That surface is not supported yet. Choose another destination or stand on a solid block.</red>"
+  unavailable: "<red>That destination is unavailable. Please try again later.</red>"
+  busy: "<muted>A journey is already in progress. Please wait.</muted>"
+  cooldown: "<muted>Your RTP is cooling down. Please wait before trying again.</muted>"
+  searching: "<aqua>Finding a safe place in your chosen region…</aqua>"
+  no-location: "<red>No safe place was found in this region. Please try another destination.</red>"
+  storage: "<red>Travel is temporarily unavailable. Please try again later.</red>"
+  audit-pending: "<orange>We couldn't confirm your journey. Ask a staff member before trying again.</orange>"
+  handoff: "<aqua>Your regional transfer is starting…</aqua>"
+  complete: "<lime>You arrived. Enjoy your journey!</lime>"
+  rejected: "<red>This journey could not finish safely. Please try again later.</red>"
+  cancelled: "<muted>Journey cancelled. Stand still during the countdown.</muted>"
+  unknown: "<muted>Choose a destination from the region menu.</muted>"
+  tpa-local: "<muted>Choose another visible player on this server. Requests across servers are not available yet.</muted>"
+  tpa-rate: "<muted>Please wait before sending another request.</muted>"
+  tpa-unavailable: "<red>This player's region is unavailable right now.</red>"
+  tpa-sent: "<lime>Request sent to <player>.</lime> <muted>Region:</muted> <aqua><region></aqua>"
+  tpa-received: "<aqua><player></aqua> <muted>in</muted> <aqua><region></aqua> <body>requests <direction>.</body> <lime>Use /tpaccept <player></lime>"
+  tpa-select: "<muted>Use /tpaccept name or /tpdeny name for one unexpired request.</muted>"
+  tpa-denied: "<muted>Request declined.</muted>"
+  tpa-not-visible: "<muted>Choose another visible player who is online.</muted>"
+  tpa-network-unavailable: "<red>Network teleport requests are unavailable right now.</red>"
+  tpa-accepted-target: "<lime>Request accepted.</lime>"
+  tpa-accepted: "<lime><player> accepted your teleport request.</lime>"
+  tpa-declined: "<muted><player> declined your teleport request.</muted>"
+  tpa-withdrawn: "<muted><player> withdrew the teleport request.</muted>"
+  tpa-cancel-pending: "<muted>Cancellation is queued while the request is being confirmed.</muted>"
+  tpa-no-outgoing: "<muted>You have no pending outgoing request.</muted>"
+  tpa-cancelled: "<muted>Request withdrawn.</muted>"
+  tpa-command-pending: "<muted>Your previous request is still being confirmed.</muted>"
+  tpa-unconfirmed: "<orange>Request outcome could not be confirmed. Wait before trying again.</orange>"
+  tpa-none-pending: "<muted>No matching teleport request is waiting for you.</muted>"

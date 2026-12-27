@@ -1,0 +1,508 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: HELP MENU                             |
+# +--------------------------------------------------------------------------+
+# This is a read-only guide: clicks navigate categories but never run commands.
+# That prevents accidental teleports or staff actions. Hide a category/entry with
+# enabled: false, or set permission so only eligible players see it.
+title: "<title><bold>EssentialsDX Hᴇʟᴘ</bold></title>"
+category-title: "<title><bold>Hᴇʟᴘ</bold></title> <title>·</title> <title><category></title>"
+size: 54
+fill-unused-slots: false
+content-slots: [10, 12, 14, 16, 28, 30, 32, 34]
+
+filler-material: GRAY_STAINED_GLASS_PANE
+filler-name: " "
+header-slot: 4
+header-material: NETHER_STAR
+header-name: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold><server></bold></gradient>"
+header-lore:
+  - "<muted><instruction></muted>"
+  - "<body>Click a topic to find useful commands.</body>"
+  - "<muted>This guide never runs a command for you.</muted>"
+empty-slot: 22
+empty-material: PAPER
+empty-name: "<heading><bold>Nᴏ ᴄᴏᴍᴍᴀɴᴅs ʜᴇʀᴇ ʏᴇᴛ</bold></heading>"
+empty-lore: ["<body>There are no commands available in this topic.</body>", "<muted>Use the arrow to choose another topic.</muted>"]
+back-slot: 48
+back-material: ARROW
+back-name: "<aqua><bold>← Cᴀᴛᴇɢᴏʀɪᴇs</bold></aqua>"
+back-lore: ["<muted>Return to the help categories.</muted>"]
+close-slot: 49
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted><bold>Cʟᴏsᴇ</bold></muted>"
+close-lore: ["<muted>Close the command guide.</muted>"]
+
+categories:
+  kits:
+    enabled: true
+    permission: essentialsdx.command.kit
+    slot: 38
+    material: CHEST
+    name: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Kɪᴛ Cᴏʟʟᴇᴄᴛɪᴏɴ</bold></gradient>"
+    lore: ["<muted>Choose, preview and claim your loadout.</muted>", "<action>Private overflow. No floor drops.</action>"]
+    entries:
+      collection:
+        enabled: true
+        permission: essentialsdx.command.kit
+        material: CHEST
+        name: "<lime>Bʀᴏᴡsᴇ & Pʀᴇᴠɪᴇᴡ</lime>"
+        lore: ["<body>/kits</body>", "<body>/kit preview <name></body>", "<muted>Right-click a kit for exact item stats.</muted>"]
+      claim:
+        enabled: true
+        permission: essentialsdx.kits.claim
+        material: ENDER_CHEST
+        name: "<green>Cʟᴀɪᴍ & Oᴠᴇʀғʟᴏᴡ</green>"
+        lore: ["<body>/kit <name></body>", "<body>/kit claim</body>", "<muted>Confirm a claim or collect stored overflow.</muted>"]
+      progression:
+        enabled: false
+        permission: essentialsdx.kits.upgrade
+        material: EXPERIENCE_BOTTLE
+        name: "<aqua>Uᴘɢʀᴀᴅᴇ Pᴀᴛʜ</aqua>"
+        lore: ["<body>/kit upgrade <name></body>", "<muted>Review and purchase the next tier.</muted>"]
+      studio:
+        enabled: true
+        permission: essentialsdx.kits.edit
+        material: WRITABLE_BOOK
+        name: "<red>Kɪᴛ Sᴛᴜᴅɪᴏ</red>"
+        lore: ["<body>/kit create <name></body>", "<body>/kit save <name></body>", "<body>/kit edit <name></body>", "<muted>Create new or review a replacement.</muted>", "<muted>Inventory, armor and offhand included.</muted>"]
+      recovery:
+        enabled: true
+        permission: essentialsdx.kits.review
+        material: RECOVERY_COMPASS
+        name: "<aqua>Rᴇᴄᴏᴠᴇʀʏ Rᴇᴠɪᴇᴡ</aqua>"
+        lore: ["<body>/kit review <uuid></body>", "<muted>Read held delivery and payment references.</muted>"]
+  workstations:
+    enabled: true
+    permission: ""
+    slot: 42
+    material: CRAFTING_TABLE
+    name: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Wᴏʀᴋsᴛᴀᴛɪᴏɴs</bold></gradient>"
+    lore:
+      - "<muted>Craft, repair, upgrade, and decorate anywhere.</muted>"
+      - "<muted>Native menus with normal Minecraft costs.</muted>"
+      - ""
+      - "<lime>Click to browse your unlocked stations.</lime>"
+    entries:
+      crafting:
+        enabled: true
+        permission: "essentialsdx.command.workbench"
+        material: CRAFTING_TABLE
+        name: "<aqua><bold>Cʀᴀғᴛɪɴɢ</bold></aqua>"
+        lore: ["<body>/craft</body> <muted>·</muted> <body>/workbench</body>", "<muted>Your portable 3×3 recipe grid.</muted>"]
+      anvil:
+        enabled: true
+        permission: "essentialsdx.command.anvil"
+        material: ANVIL
+        name: "<red><bold>Aɴᴠɪʟ</bold></red>"
+        lore: ["<body>/anvil</body>", "<muted>Repair, combine, and rename. XP costs apply.</muted>"]
+      grindstone:
+        enabled: true
+        permission: "essentialsdx.command.grindstone"
+        material: GRINDSTONE
+        name: "<lime><bold>Gʀɪɴᴅsᴛᴏɴᴇ</bold></lime>"
+        lore: ["<body>/grindstone</body>", "<muted>Repair items or remove eligible enchantments.</muted>"]
+      smithing:
+        enabled: true
+        permission: "essentialsdx.command.smithingtable"
+        material: SMITHING_TABLE
+        name: "<red><bold>Sᴍɪᴛʜɪɴɢ</bold></red>"
+        lore: ["<body>/smithingtable</body> <muted>·</muted> <body>/smithing</body>", "<muted>Use templates to upgrade or trim equipment.</muted>"]
+      loom:
+        enabled: true
+        permission: "essentialsdx.command.loom"
+        material: LOOM
+        name: "<aqua><bold>Lᴏᴏᴍ</bold></aqua>"
+        lore: ["<body>/loom</body>", "<muted>Combine banners, dyes, and banner patterns.</muted>"]
+      enchanting:
+        enabled: true
+        permission: "essentialsdx.command.enchantingtable"
+        material: ENCHANTING_TABLE
+        name: "<lime><bold>Eɴᴄʜᴀɴᴛɪɴɢ</bold></lime>"
+        lore: ["<body>/enchantingtable</body> <muted>·</muted> <body>/enchanttable</body>", "<muted>Enchant through the native XP/lapis interface.</muted>"]
+  travel:
+    enabled: true
+    permission: ""
+    slot: 19
+    material: ENDER_PEARL
+    name: "<lime><bold>Tʀᴀᴠᴇʟ</bold></lime>"
+    lore:
+      - "<muted>Homes, warps, spawn, RTP, requests,</muted>"
+      - "<muted>backtracking, hub, top, and jump.</muted>"
+      - ""
+      - "<lime>Click to browse.</lime>"
+    entries:
+      homes:
+        enabled: true
+        material: RED_BED
+        name: "<lime><bold>Hᴏᴍᴇs</bold></lime>"
+        lore:
+          - "<body>/home [name]</body> <muted>·</muted> <body>/homes</body>"
+          - "<body>/sethome [name]</body> <muted>·</muted> <body>/delhome (name)</body>"
+          - "<body>/home set <name></body> <muted>·</muted> <body>/home remove <name></body>"
+          - "<body>/renamehome <old> <new></body>"
+          - "<body>/home edit <name></body> <muted>·</muted> <body>/home icon <name></body>"
+          - "<muted>Open a saved home's options to rename it or pick an icon.</muted>"
+      warps:
+        enabled: true
+        material: END_PORTAL_FRAME
+        name: "<aqua><bold>Wᴀʀᴘs & Sᴘᴀᴡɴ</bold></aqua>"
+        lore:
+          - "<body>/warp [name]</body> <muted>·</muted> <body>/warps</body>"
+          - "<body>/spawn</body> <muted>·</muted> <body>/firstspawn</body>"
+          - "<muted>Browse public server destinations.</muted>"
+      requests:
+        enabled: true
+        material: ENDER_EYE
+        name: "<lime><bold>Tᴇʟᴇᴘᴏʀᴛ Rᴇǫᴜᴇsᴛs</bold></lime>"
+        lore:
+          - "<body>/tpa (player)</body> <muted>·</muted> <body>/tpahere (player)</body>"
+          - "<body>/tpaccept</body> <muted>·</muted> <body>/tpdeny</body> <muted>·</muted> <body>/tpcancel</body>"
+          - "<muted>Consent-based player teleports.</muted>"
+      automatic-requests:
+        enabled: true
+        permission: essentialsdx.command.tpaauto
+        material: LIME_DYE
+        name: "<lime><bold>Aᴜᴛᴏ TPA</bold></lime>"
+        lore:
+          - "<body>/tpaauto [on|off|status]</body>"
+          - "<muted>Opt into incoming /tpa until disconnect.</muted>"
+          - "<orange>/tpahere always needs manual approval.</orange>"
+          - "<muted>Also requires the normal TPA permission.</muted>"
+      exploration:
+        enabled: true
+        material: COMPASS
+        name: "<aqua><bold>Exᴘʟᴏʀᴀᴛɪᴏɴ</bold></aqua>"
+        lore:
+          - "<body>/rtp [world]</body> <muted>·</muted> <body>/back</body> <muted>·</muted> <body>/hub</body>"
+          - "<body>/top</body> <muted>·</muted> <body>/jump</body>"
+          - "<muted>Explore, return, or travel to the configured hub.</muted>"
+  economy:
+    enabled: true
+    permission: ""
+    slot: 21
+    material: GOLD_INGOT
+    name: "<aqua><bold>Eᴄᴏɴᴏᴍʏ</bold></aqua>"
+    lore: ["<muted>Balances, payments, leaderboards, and sales.</muted>", "", "<lime>Click to browse.</lime>"]
+    entries:
+      money:
+        enabled: true
+        material: GOLD_NUGGET
+        name: "<aqua><bold>Mᴏɴᴇʏ</bold></aqua>"
+        lore:
+          - "<body>/balance [player]</body> <muted>·</muted> <body>/bal</body> <muted>·</muted> <body>/money</body>"
+          - "<body>/pay (player) (amount)</body> <muted>·</muted> <body>/baltop</body>"
+      selling:
+        enabled: true
+        material: CHEST
+        name: "<lime><bold>Sᴇʟʟɪɴɢ</bold></lime>"
+        lore:
+          - "<body>/sell</body> <muted>·</muted> <body>/sell hand</body> <muted>·</muted> <body>/sellall</body>"
+          - "<muted>Use the deposit menu or sell inventory items.</muted>"
+  items:
+    enabled: true
+    permission: ""
+    slot: 23
+    material: DIAMOND
+    name: "<lime><bold>Iᴛᴇᴍs</bold></lime>"
+    lore: ["<muted>Create, repair, customize, and enchant items.</muted>", "", "<lime>Click to browse.</lime>"]
+    entries:
+      create:
+        enabled: true
+        permission: "essentialsdx.command.item"
+        material: CHEST
+        name: "<lime><bold>Cʀᴇᴀᴛᴇ & Sᴛᴀᴄᴋ</bold></lime>"
+        lore:
+          - "<body>/give</body> <muted>·</muted> <body>/item</body> <muted>·</muted> <body>/more</body>"
+          - "<body>/skull</body> <muted>·</muted> <body>/hat</body>"
+      edit:
+        enabled: true
+        permission: "essentialsdx.command.repair"
+        material: ANVIL
+        name: "<aqua><bold>Eᴅɪᴛ & Rᴇᴘᴀɪʀ</bold></aqua>"
+        lore:
+          - "<body>/repair</body> <muted>·</muted> <body>/enchant</body> <muted>·</muted> <body>/unenchant</body>"
+          - "<body>/itemname</body> <muted>·</muted> <body>/rename</body> <muted>·</muted> <body>/lore</body> <muted>·</muted> <body>/book</body>"
+      appearance:
+        enabled: true
+        permission: "essentialsdx.command.hat"
+        material: LEATHER_HELMET
+        name: "<lime><bold>Aᴘᴘᴇᴀʀᴀɴᴄᴇ</bold></lime>"
+        lore: ["<body>/hat</body> <muted>·</muted> <muted>Wear the held item as a helmet.</muted>"]
+  social:
+    enabled: true
+    permission: ""
+    slot: 25
+    material: WRITABLE_BOOK
+    name: "<aqua><bold>Sᴏᴄɪᴀʟ & Pʟᴀʏᴇʀ</bold></aqua>"
+    lore: ["<muted>Messages, identity, status, rules, and info.</muted>", "", "<lime>Click to browse.</lime>"]
+    entries:
+      messages:
+        enabled: true
+        material: PAPER
+        name: "<lime><bold>Pʀɪᴠᴀᴛᴇ Mᴇssᴀɢᴇs</bold></lime>"
+        lore:
+          - "<body>/msg (player) (message)</body> <muted>·</muted> <body>/reply</body> <muted>·</muted> <body>/r</body>"
+          - "<body>/ignore (player)</body>"
+      identity:
+        enabled: true
+        material: NAME_TAG
+        name: "<aqua><bold>Iᴅᴇɴᴛɪᴛʏ</bold></aqua>"
+        lore:
+          - "<body>/nick</body> <muted>·</muted> <body>/realname</body> <muted>·</muted> <body>/namecolor</body> <muted>·</muted> <body>/glow</body>"
+      information:
+        enabled: true
+        material: CLOCK
+        name: "<lime><bold>Pʟᴀʏᴇʀ Iɴғᴏ</bold></lime>"
+        lore:
+          - "<body>/seen</body> <muted>·</muted> <body>/lastseen</body> <muted>·</muted> <body>/firstjoin</body>"
+          - "<body>/playtime</body> <muted>·</muted> <body>/ping</body> <muted>·</muted> <body>/list</body> <muted>·</muted> <body>/afk</body>"
+      settings:
+        enabled: true
+        permission: "essentialsdx.command.settings"
+        material: COMPARATOR
+        name: "<aqua>Settings</aqua>"
+        lore: ["<body>/settings</body> <muted>· Chat, privacy, alerts and visuals.</muted>"]
+      stats:
+        enabled: true
+        permission: "essentialsdx.command.stats"
+        material: COMPASS
+        name: "<aqua><bold>ʏᴏᴜʀ sᴛᴀᴛs</bold></aqua>"
+        lore: ["<body>/stats</body> <muted>·</muted> <muted>See your balance, kills, deaths, and playtime.</muted>"]
+      leaderboards:
+        enabled: true
+        permission: "essentialsdx.command.leaderboards"
+        material: GOLD_INGOT
+        name: "<lime>Lᴇᴀᴅᴇʀʙᴏᴀʀᴅs</lime>"
+        lore: ["<body>/leaderboards</body> <muted>· Browse top players by category.</muted>"]
+      stats-others:
+        enabled: true
+        permission: "essentialsdx.command.stats.others"
+        material: SPYGLASS
+        name: "<aqua><bold>Pʟᴀʏᴇʀ Sᴛᴀᴛs</bold></aqua>"
+        lore: ["<body>/stats [player]</body> <muted>·</muted> <muted>View statistics for a visible online player.</muted>"]
+      server-info:
+        enabled: true
+        material: BOOK
+        name: "<aqua><bold>Sᴇʀᴠᴇʀ Iɴғᴏ</bold></aqua>"
+        lore: ["<body>/help [category]</body> <muted>·</muted> <body>/rules</body> <muted>·</muted> <body>/motd</body>"]
+      report:
+        enabled: true
+        permission: essentialsdx.command.report
+        material: WRITABLE_BOOK
+        name: "<aqua><bold>Rᴇᴘᴏʀᴛ ᴀ ᴄᴏɴᴄᴇʀɴ</bold></aqua>"
+        lore:
+          - "<body>/report (player) (reason)</body>"
+          - "<muted>Creates a durable reference for staff review.</muted>"
+          - "<muted>Reports do not automatically punish anyone.</muted>"
+  utilities:
+    enabled: true
+    permission: ""
+    slot: 29
+    material: BEACON
+    name: "<lime><bold>Uᴛɪʟɪᴛɪᴇs</bold></lime>"
+    lore: ["<muted>Movement, survival, inventory, and modes.</muted>", "", "<lime>Click to browse.</lime>"]
+    entries:
+      time:
+        enabled: true
+        permission: ""
+        material: CLOCK
+        name: "<aqua><bold>Wᴏʀʟᴅ Tɪᴍᴇ</bold></aqua>"
+        lore:
+          - "<body>/day</body> <muted>·</muted> <body>/afternoon</body> <muted>·</muted> <body>/night</body>"
+          - "<muted>Changes the world's clock. Each needs its own permission.</muted>"
+      status:
+        enabled: true
+        material: GOLDEN_APPLE
+        name: "<lime><bold>Sᴛᴀᴛᴜs</bold></lime>"
+        lore:
+          - "<body>/heal</body> <muted>·</muted> <body>/feed</body> <muted>·</muted> <body>/fly</body> <muted>·</muted> <body>/god</body> <muted>·</muted> <body>/speed</body>"
+          - "<body>/suicide</body>"
+      inventory:
+        enabled: true
+        material: CRAFTING_TABLE
+        name: "<aqua><bold>Iɴᴠᴇɴᴛᴏʀʏ</bold></aqua>"
+        lore:
+          - "<body>/workbench</body> <muted>·</muted> <body>/enderchest</body> <muted>·</muted> <body>/clear</body>"
+      gamemodes:
+        enabled: true
+        material: GRASS_BLOCK
+        name: "<lime><bold>Gᴀᴍᴇ Mᴏᴅᴇs</bold></lime>"
+        lore: ["<body>/gmc</body> <muted>·</muted> <body>/gms</body> <muted>·</muted> <body>/gma</body> <muted>·</muted> <body>/gmsp</body>"]
+      walkspeed:
+        enabled: true
+        permission: essentialsdx.command.walkspeed
+        material: RABBIT_FOOT
+        name: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Wᴀʟᴋ Sᴘᴇᴇᴅ</bold></gradient>"
+        lore:
+          - "<body>/walkspeed (1-10|reset) [player]</body>"
+          - "<muted>Walking only. Saved across reconnects.</muted>"
+          - "<body>Reset restores the default within the server cap.</body>"
+          - "<orange>Other players need the separate .others permission.</orange>"
+      flyspeed:
+        enabled: true
+        permission: essentialsdx.command.flyspeed
+        material: FEATHER
+        name: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Fʟʏ Sᴘᴇᴇᴅ</bold></gradient>"
+        lore:
+          - "<body>/flyspeed (1-10|reset) [player]</body>"
+          - "<muted>Flight only. Independent of walking speed.</muted>"
+          - "<body>Does not grant flight; use /fly if permitted.</body>"
+      speed:
+        enabled: true
+        permission: essentialsdx.command.speed
+        material: COMPASS
+        name: "<lime><bold>Aᴜᴛᴏ Sᴘᴇᴇᴅ</bold></lime>"
+        lore:
+          - "<body>/speed (1-10|reset) [player]</body>"
+          - "<body>Flying target: flight speed. Otherwise: walking.</body>"
+  moderation:
+    enabled: true
+    slot: 31
+    material: IRON_BARS
+    name: "<red><bold>Mᴏᴅᴇʀᴀᴛɪᴏɴ</bold></red>"
+    lore: ["<muted>Punishments, evidence, and audit history.</muted>", "", "<red>Staff permissions required.</red>"]
+    entries:
+      punish:
+        enabled: true
+        permission: essentialsdx.command.punish
+        material: RED_CONCRETE
+        name: "<red><bold>Pᴜɴɪsʜ</bold></red>"
+        lore:
+          - "<body>/punish (player)</body> <muted>·</muted> <body>/history (player)</body>"
+          - "<body>/warnings (player)</body> <muted>·</muted> <body>/warn</body>"
+      bans:
+        enabled: true
+        permission: essentialsdx.command.ban
+        material: BARRIER
+        name: "<red><bold>Bᴀɴs & Mᴜᴛᴇs</bold></red>"
+        lore:
+          - "<body>/kick</body> <muted>·</muted> <body>/ban</body> <muted>·</muted> <body>/tempban</body> <muted>·</muted> <body>/unban</body>"
+          - "<body>/mute</body> <muted>·</muted> <body>/tempmute</body> <muted>·</muted> <body>/unmute</body>"
+      ip-bans:
+        enabled: true
+        permission: essentialsdx.punish.action.ip_ban
+        material: IRON_DOOR
+        name: "<aqua><bold>IP Bʟᴏᴄᴋs</bold></aqua>"
+        lore:
+          - "<body>/banip (online player) (duration) (reason)</body>"
+          - "<muted>Restricts the shared connection. Save the audit reference.</muted>"
+      archive:
+        enabled: true
+        permission: essentialsdx.punish.action.archive
+        material: CHISELED_BOOKSHELF
+        name: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Aᴜᴅɪᴛ Aʀᴄʜɪᴠᴇ</bold></gradient>"
+        lore:
+          - "<body>/clearhistory (player) (audit reason)</body>"
+          - "<muted>Review, then confirm with the supplied token.</muted>"
+          - "<muted>Only inactive records leave the ordinary view.</muted>"
+          - "<muted>Restrictions and escalation are preserved.</muted>"
+          - "<body>/history (player) all</body> <muted>requires archive-view permission.</muted>"
+      control:
+        enabled: true
+        permission: essentialsdx.command.freeze
+        material: IRON_CHAIN
+        name: "<aqua><bold>Cᴏɴᴛʀᴏʟ</bold></aqua>"
+        lore:
+          - "<body>/freeze (player) [reason]</body> <muted>·</muted> <body>/unfreeze (player) (audit reason)</body>"
+      jail:
+        enabled: true
+        permission: essentialsdx.command.jail
+        material: IRON_BARS
+        name: "<aqua><bold>Jᴀɪʟ</bold></aqua>"
+        lore:
+          - "<body>/jail (player) [reason]</body> <muted>·</muted> <body>/unjail (player) (audit reason)</body>"
+          - "<muted>Confines a player in place. Saves the original reason and release audit.</muted>"
+  staff:
+    enabled: true
+    permission: "essentialsdx.command.staffchat"
+    slot: 33
+    material: SPYGLASS
+    name: "<aqua><bold>Sᴛᴀғғ Tᴏᴏʟs</bold></aqua>"
+    lore: ["<muted>Inspection, private channels, and oversight.</muted>", "", "<red>Staff permissions required.</red>"]
+    entries:
+      observe:
+        enabled: true
+        material: SPYGLASS
+        name: "<aqua><bold>Oʙsᴇʀᴠᴇ</bold></aqua>"
+        lore:
+          - "<body>/vanish</body> <muted>·</muted> <body>/spectate</body> <muted>·</muted> <body>/near</body> <muted>·</muted> <body>/whois</body>"
+          - "<body>/inspect</body> <muted>·</muted> <body>/invsee</body> <muted>·</muted> <body>/enderchest</body>"
+      channels:
+        enabled: true
+        material: ECHO_SHARD
+        name: "<lime><bold>Sᴛᴀғғ Cʜᴀɴɴᴇʟs</bold></lime>"
+        lore:
+          - "<body>/staffchat</body> <muted>·</muted> <body>/socialspy</body> <muted>·</muted> <body>/commandspy</body>"
+      announcement:
+        enabled: true
+        permission: essentialsdx.command.announcement
+        material: BELL
+        name: "<aqua><bold>Aɴɴᴏᴜɴᴄᴇᴍᴇɴᴛs</bold></aqua>"
+        lore: ["<body>/announcement Event | Join at spawn</body>", "<muted>Send a title and optional subtitle.</muted>", "<muted>Announcements module must be enabled.</muted>"]
+      countdown:
+        enabled: true
+        permission: essentialsdx.command.countdown
+        material: CLOCK
+        name: "<lime><bold>Cᴏᴜɴᴛᴅᴏᴡɴ</bold></lime>"
+        lore: ["<body>/countdown 20</body>", "<body>/countdown cancel</body>", "<muted>Visual timer only · never restarts the server.</muted>"]
+      actions:
+        enabled: true
+        material: COMMAND_BLOCK
+        name: "<red><bold>Sᴛᴀғғ Aᴄᴛɪᴏɴs</bold></red>"
+        lore: ["<body>/sudo</body> <muted>·</muted> <body>/restart</body> <muted>·</muted> <body>/setspawn</body> <muted>·</muted> <body>/setfirstspawn</body> <muted>·</muted> <body>/setwarp</body> <muted>·</muted> <body>/delwarp</body>"]
+  network:
+    enabled: true
+    permission: "essentialsdx.command.server"
+    slot: 35
+    material: END_CRYSTAL
+    name: "<lime><bold>Nᴇᴛᴡᴏʀᴋ</bold></lime>"
+    lore: ["<muted>Travel to configured network destinations.</muted>", "", "<lime>Click to browse.</lime>"]
+    entries:
+      routing:
+        enabled: true
+        material: COMPASS
+        name: "<lime><bold>Sᴇʀᴠᴇʀ Rᴏᴜᴛɪɴɢ</bold></lime>"
+        lore:
+          - "<body>/server (name)</body>"
+          - "<muted>Use tab completion to see configured names.</muted>"
+  admin:
+    enabled: true
+    permission: "essentialsdx.admin.info"
+    slot: 40
+    material: REDSTONE_TORCH
+    name: "<red><bold>Aᴅᴍɪɴ</bold></red>"
+    lore: ["<muted>Health, modules, configuration, and migration.</muted>", "", "<red>Administrator permissions required.</red>"]
+    entries:
+      essentials:
+        enabled: true
+        material: REDSTONE_TORCH
+        name: "<red><bold>EssentialsDX Aᴅᴍɪɴ</bold></red>"
+        lore:
+          - "<body>/essentialsdx info|doctor|performance</body>"
+          - "<body>/essentialsdx modules|integrations|admin</body>"
+          - "<body>/essentialsdx reload</body>"
+      migration:
+        enabled: true
+        material: CHEST_MINECART
+        name: "<aqua><bold>Mɪɢʀᴀᴛɪᴏɴ</bold></aqua>"
+        lore: ["<body>/essentialsdx migrate essentialsx [confirm]</body>"]
+      access:
+        enabled: true
+        permission: essentialsdx.admin.permissions
+        material: TRIPWIRE_HOOK
+        name: "<lime><bold>Pᴇʀᴍɪssɪᴏɴ ɪɴsᴘᴇᴄᴛᴏʀ</bold></lime>"
+        lore:
+          - "<body>/edx permissions check (player) (command)</body>"
+          - "<muted>Add others to check other-player targeting.</muted>"
+          - "<muted>Explains access; never changes permissions.</muted>"
+      case-desk:
+        enabled: true
+        permission: essentialsdx.command.cases
+        material: WRITABLE_BOOK
+        name: "<aqua><bold>Cᴀsᴇ ᴅᴇsᴋ</bold></aqua>"
+        lore:
+          - "<body>/cases</body> <muted>Open the modern staff desk</muted>"
+          - "<muted>Read full evidence, review edits, then confirm.</muted>"
+          - "<body>/cases list</body> <muted>Open reports</muted>"
+          - "<body>/cases view (id)</body> <muted>Evidence and assignment</muted>"
+          - "<body>/cases audit (id)</body> <muted>Audited corrections</muted>"

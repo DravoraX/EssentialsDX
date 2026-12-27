@@ -1,0 +1,69 @@
+# +--------------------------------------------------------------------------+
+# |                     ESSENTIALSDX :: SIGNS                                |
+# +--------------------------------------------------------------------------+
+# Turn a real Minecraft sign into a permission-checked EssentialsDX button.
+# Enable this module, grant the permissions below, and write on the FRONT:
+#   Line 1: [edx]
+#   Line 2: kit              (or warp, spawn, workbench, balance)
+#   Line 3: starter          (kit/warp ID only; otherwise leave blank)
+#   Line 4:                  (leave blank; appearance below replaces it)
+# The sign is automatically formatted and waxed. To change its action, break
+# and recreate it. Sign text alone is NOT authorization: a private block marker
+# identifies real buttons and persists with Minecraft's world save.
+enabled: false
+creation-header: "[edx]"
+
+# One accepted activation per player across ALL signs per this interval.
+# Valid effective range: 100..60000 milliseconds. There is no repeating task.
+use-cooldown-milliseconds: 750
+# Blank disables the sound. Global appearance sound controls also apply.
+use-sound: "ui.button.click"
+audit-creation: true
+
+# Prevent explosions directly destroying button signs. This is not a land-claim
+# system: protect their supporting blocks with WorldGuard/a protection plugin.
+# Other plugins' cancelled interactions/edits/breaks are respected. Turning the
+# module off makes marked signs ordinary waxed signs until it is enabled again.
+protect-from-explosions: true
+
+# Every operation needs BOTH a base permission and the matching type permission:
+# Create: essentialsdx.signs.create + essentialsdx.signs.create.kit
+# Use:    essentialsdx.signs.use    + essentialsdx.signs.use.kit
+# Break:  essentialsdx.signs.break  + essentialsdx.signs.break.kit
+# Replace .kit with .warp/.spawn/.workbench/.balance for the other types.
+# Clicking also requires the normal command permission and all its normal kit,
+# warp, price, cooldown, world, module, etc. checks. A sign is NEVER an OP/console
+# command, never grants a command permission, and cannot execute arbitrary text.
+# Example LuckPerms grants for a starter kit button:
+# /lp group default permission set essentialsdx.signs.use true
+# /lp group default permission set essentialsdx.signs.use.kit true
+# /lp group default permission set essentialsdx.command.kit true
+# Also grant that kit's individual claim permission from modules/kits/definitions.yml.
+
+# These are the only supported actions. Disable any type independently.
+# Four short lines fit a sign best. Templates support MiniMessage and brand tags
+# <red>, <orange>, <lime>, <green>, <muted>. <target> is inserted as plain text;
+# names/IDs are not changed into small caps. Long lines may clip in Minecraft.
+# Existing signs keep their rendered lines when you reload appearance; recreate
+# them to apply the new design. Their action enable switches update immediately.
+types:
+  kit:
+    enabled: true
+    lines: ["<orange><bold>Kɪᴛ</bold></orange>", "<body><target></body>", "<muted>Yᴏᴜʀ ʟᴏᴀᴅᴏᴜᴛ</muted>", "<lime>Rɪɢʜᴛ ᴄʟɪᴄᴋ</lime>"]
+  warp:
+    enabled: true
+    lines: ["<orange><bold>Wᴀʀᴘ</bold></orange>", "<body><target></body>", "<muted>A ɴᴇᴡ ᴘʟᴀᴄᴇ</muted>", "<lime>Rɪɢʜᴛ ᴄʟɪᴄᴋ</lime>"]
+  spawn:
+    enabled: true
+    lines: ["<orange><bold>Sᴘᴀᴡɴ</bold></orange>", "<muted>Bᴀᴄᴋ ᴛᴏ</muted>", "<body>ᴛʜᴇ ʙᴇɢɪɴɴɪɴɢ</body>", "<lime>Rɪɢʜᴛ ᴄʟɪᴄᴋ</lime>"]
+  workbench:
+    enabled: true
+    lines: ["<orange><bold>Cʀᴀғᴛ</bold></orange>", "<muted>Yᴏᴜʀ ᴘᴏᴄᴋᴇᴛ</muted>", "<body>ᴡᴏʀᴋʙᴇɴᴄʜ</body>", "<lime>Rɪɢʜᴛ ᴄʟɪᴄᴋ</lime>"]
+  balance:
+    enabled: true
+    lines: ["<orange><bold>Bᴀʟᴀɴᴄᴇ</bold></orange>", "<muted>Cʜᴇᴄᴋ ʏᴏᴜʀ</muted>", "<body>ᴡᴀʟʟᴇᴛ</body>", "<lime>Rɪɢʜᴛ ᴄʟɪᴄᴋ</lime>"]
+
+messages:
+  invalid: "<red>Invalid button.</red> <muted>Line 2: kit, warp, spawn, workbench, or balance. Line 3: kit/warp ID only.</muted>"
+  front-only: "<orange>Create the button on the front of the sign.</orange>"
+  unavailable: "<red>This sign action is currently unavailable.</red>"

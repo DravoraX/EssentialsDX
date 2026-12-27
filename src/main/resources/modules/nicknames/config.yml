@@ -1,0 +1,28 @@
+# +--------------------------------------------------------------------------+
+# |                     ESSENTIALSDX :: NICKNAMES                             |
+# +--------------------------------------------------------------------------+
+# Nicknames use MiniMessage when the sender has the matching format permission.
+# /realname accepts the complete visible nickname, including spaces. It searches
+# online players' committed EssentialsDX nicknames (or their account name), not
+# display names assigned only by another plugin. Hidden players are not revealed:
+# EssentialsDX vanish state and the viewer's native visibility rules both apply.
+enabled: true
+commands:
+  nick: true
+  realname: true
+  namecolor: true
+  glow: true
+
+# Formatting tags do not count toward this visible-character limit.
+maximum-visible-length: 32
+# Each format family can be disabled independently. Permissions are still required.
+allow-minimessage: true
+allow-rgb: true
+# RGB policy also checks legacy &x&f&f&0&0&0&0 / &#ff0000 input and expansions.
+# Named colours remain available. This switch controls gradient, rainbow and
+# transition tags, including their default forms without explicit colors.
+allow-gradients: true
+allow-legacy-colors: true
+# Placeholder expansion requires the installed plugin and the switch in
+# integrations.yml. Expanded text must obey the same formatting rules as input.
+allow-placeholderapi: true

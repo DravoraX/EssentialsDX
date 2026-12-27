@@ -1,0 +1,32 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: PLAYER SETTINGS                       |
+# +--------------------------------------------------------------------------+
+schema-version: 1
+enabled: true
+commands:
+  settings: true
+
+# enabled exposes the option and applies it. default applies to players with
+# no saved choice. Existing choices persist in data/preferences.sqlite.
+options:
+  chat: {enabled: true, default: true}
+  announcements: {enabled: true, default: true}
+  payment-notices: {enabled: true, default: true}
+  payments: {enabled: true, default: true}
+  messages: {enabled: true, default: true}
+  requests: {enabled: true, default: true}
+  sounds: {enabled: true, default: true}
+  action-bars: {enabled: true, default: true}
+  # Opt-in server rule. Natural hostile spawns are suppressed only when all nearby
+  # participating players have opted out. Spawners, existing mobs and other
+  # spawn reasons are unaffected. Folia requires ownership of the search area.
+  mob-spawns: {enabled: false, default: true}
+  # Available on Bukkit platforms with a supported scoreboard manager.
+  # EssentialsDX leaves scoreboards supplied by other plugins alone.
+  scoreboard: {enabled: true, default: false}
+mob-spawn-radius: 64
+sidebar:
+  title: "<aqua>EssentialsDX</aqua>"
+  lines:
+    - "<body><player></body>"
+    - "<muted>World · <world></muted>"

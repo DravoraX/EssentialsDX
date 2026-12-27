@@ -1,0 +1,67 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: KIT SHOWCASE                          |
+# +--------------------------------------------------------------------------+
+# /kits opens this collection directly. Sizes: 27/36/45/54. Controls use the
+# bottom row, remapped when size shrinks. More kits automatically paginate.
+# [] centers short collections; explicit content-slots choose a fixed layout.
+# Change an individual kit's icon/name in definitions.yml -> kits.<id>.icon/name.
+# Navigation keys support -material, -name, -lore and -texture (Mojang hash or
+# https://textures.minecraft.net/texture/HASH). No HTTP fetch is made by us.
+# By default a click opens the exact preview. Claiming always requires review
+# and confirmation. Preview never changes the actual item's lore.
+# Colors are MiniMessage; <red>, <orange>, <green>, <lime> use appearance.yml.
+title: "<title><bold>Kɪᴛs</bold></title>"
+preview-title: "<title>Kɪᴛ Pʀᴇᴠɪᴇᴡ</title> <muted>·</muted> <title><kit></title>"
+confirm-title: "<title>Rᴇᴠɪᴇᴡ & Cᴏɴғɪʀᴍ</title>"
+size: 54
+hide-locked: false
+# PREVIEW: ordinary clicks show the items first, then a clear Claim button.
+# CLAIM restores the older left-click review / right-click preview behaviour.
+# When changing this, update card-lore click instructions too.
+primary-action: PREVIEW
+content-slots: []
+header-slot: 4
+previous-slot: 45
+close-slot: 49
+vault-slot: 51
+next-slot: 53
+# Empty space is intentional; true restores the old glass-filled backdrop.
+fill-unused-slots: false
+# Advanced old progression commands/data are preserved, but not advertised in
+# the ordinary menu. true restores the upgrade button for permitted players.
+show-progression: false
+show-empty-vault: false
+filler-material: GRAY_STAINED_GLASS_PANE
+card-lore:
+  - "<muted>Price <body><price></body></muted>"
+  - "<muted>Available <body><cooldown></body></muted>"
+  - "<muted>Access <body><access></body></muted>"
+  - ""
+  - "<action>Click to see what's inside</action>"
+  - "<muted>Look first. Choose Claim on the next screen.</muted>"
+locked-card-lore:
+  - "<muted>This kit is locked for your role.</muted>"
+  - "<body>Ask staff how to unlock it.</body>"
+  - ""
+  - "<muted>No items or money will be taken.</muted>"
+back-material: ARROW
+back-name: "<aqua>← Bᴀᴄᴋ</aqua>"
+back-lore: ["<muted>Return without claiming or paying.</muted>"]
+previous-name: "<aqua>← Pʀᴇᴠɪᴏᴜs</aqua>"
+next-name: "<aqua>Nᴇxᴛ →</aqua>"
+previous-material: ARROW
+next-material: ARROW
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted>Cʟᴏsᴇ</muted>"
+header-material: LIGHT_BLUE_BUNDLE
+header-name: "<heading><bold>Cʜᴏᴏsᴇ ʏᴏᴜʀ ᴋɪᴛ</bold></heading>"
+header-lore: ["<body>Pick a loadout to see its items.</body>", "<muted>Nothing is claimed until you confirm.</muted>", "", "<muted>Page <page>/<pages></muted>"]
+claim-material: LIME_DYE
+claim-name: "<lime><bold>Cʟᴀɪᴍ ᴛʜɪs ᴋɪᴛ</bold></lime>"
+claim-lore: ["<body>Ready for these items?</body>", "<action>Click to review the price before claiming.</action>"]
+upgrade-name: "<aqua>Uᴘɢʀᴀᴅᴇ Pᴀᴛʜ</aqua>"
+confirm-material: LIME_DYE
+confirm-name: "<lime><bold>Cᴏɴғɪʀᴍ & ᴄʟᴀɪᴍ</bold></lime>"
+confirm-lore: ["<body>Claim the reviewed kit at the shown price.</body>", "<muted>Extra items stay in your private overflow.</muted>"]
+vault-name: "<green>Pʀɪᴠᴀᴛᴇ Oᴠᴇʀғʟᴏᴡ</green>"
+empty-name: "<orange>Nᴏ Vɪsɪʙʟᴇ Kɪᴛs</orange>"

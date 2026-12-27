@@ -1,0 +1,22 @@
+# +--------------------------------------------------------------------------+
+# |                ESSENTIALSDX :: STAFF ANNOUNCEMENT                         |
+# +--------------------------------------------------------------------------+
+# Enable the announcements module in config.yml. Automatic adverts can stay off
+# independently. Permission: essentialsdx.command.announcement (default: op).
+# /announcement Weekend Event | Visit /warp event to join
+# Without |, all words are the title. | separates a multiword subtitle.
+# Input is plain text, not executable MiniMessage. Style the templates below;
+# player-supplied tags cannot inject formatting/click events into them.
+title: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold><text></bold></gradient>"
+subtitle: "<lime><subtext></lime>"
+# Empty = all online players. Otherwise recipients need this permission too.
+audience-permission: ""
+# Minecraft ticks: 20 = one second. Allowed: 0..1200 each.
+fade-in: 10
+stay: 70
+fade-out: 15
+# NONE disables audio; volume 0..2, pitch 0.5..2.
+sound: "minecraft:block.note_block.chime"
+volume: 0.5
+pitch: 1.1
+sent-message: "<green>Aɴɴᴏᴜɴᴄᴇᴍᴇɴᴛ Qᴜᴇᴜᴇᴅ</green> <muted>for eligible online players.</muted>"

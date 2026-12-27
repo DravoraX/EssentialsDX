@@ -1,0 +1,53 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: WORKSTATIONS                            |
+# +--------------------------------------------------------------------------+
+# Portable, real Minecraft workstation screens. No physical block is required.
+# Recipes, input consumption, XP/lapis costs, and closing behavior are handled
+# by the server. These are not chest menus with simulated crafting recipes.
+# Requires Minecraft 1.21.11's MenuType API (Paper, Folia, or Spigot).
+# Enchanting uses the server's virtual-menu power rules, not a placed bookshelf
+# setup. This plugin does not grant free levels, lapis, templates, or materials.
+enabled: true
+
+# All aliases share the canonical command switch and permission:
+# /craft and /craftingtable -> workbench
+# /smithing -> smithingtable; /enchanttable -> enchantingtable
+# /enchant remains the separate held-item enchantment command.
+commands:
+  workbench: true
+  anvil: true
+  grindstone: true
+  smithingtable: true
+  loom: true
+  enchantingtable: true
+
+# Exact Bukkit world names, e.g. ["minigames", "creative_builds"].
+disabled-worlds: []
+# Optional chat feedback. Opening sound is messages.yml/sounds/workstation-open.
+show-opening-message: true
+
+# Each title supports MiniMessage/RGB/gradients and the global appearance.yml
+# typography settings. A workstation cannot contain extra decorative slots:
+# preserving the native input/result layout is essential for safe item handling.
+# Permissions are opt-in for non-operators. Example LuckPerms grants:
+# /lp group default permission set essentialsdx.command.workbench true
+# /lp group vip permission set essentialsdx.command.anvil true
+stations:
+  workbench:
+    enabled: true
+    title: "<title><bold>Cʀᴀғᴛɪɴɢ Tᴀʙʟᴇ</bold></title>"
+  anvil:
+    enabled: true
+    title: "<title><bold>Aɴᴠɪʟ</bold></title>"
+  grindstone:
+    enabled: true
+    title: "<title><bold>Gʀɪɴᴅsᴛᴏɴᴇ</bold></title>"
+  smithingtable:
+    enabled: true
+    title: "<title><bold>Sᴍɪᴛʜɪɴɢ Tᴀʙʟᴇ</bold></title>"
+  loom:
+    enabled: true
+    title: "<title><bold>Lᴏᴏᴍ</bold></title>"
+  enchantingtable:
+    enabled: true
+    title: "<title><bold>Eɴᴄʜᴀɴᴛɪɴɢ Tᴀʙʟᴇ</bold></title>"

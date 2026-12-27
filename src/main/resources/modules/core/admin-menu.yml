@@ -1,0 +1,120 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: ADMIN MENU                             |
+# +--------------------------------------------------------------------------+
+# /essentialsdx admin — preview a module switch, then confirm to save.
+# Inventory sizes are 27/36/45/54; <module>, <status>, and <file> are safe placeholders.
+title: "<title><bold>EssentialsDX Aᴅᴍɪɴ</bold></title>"
+size: 54
+fill-unused-slots: false
+# Three spacious rows, one feature per block. Keep size 54 for this layout.
+# Smaller menus safely relocate controls and paginate so no module disappears.
+# previous-slot/next-slot are native slots (0-based); the footer is relocated when shrunk.
+previous-slot: 45
+next-slot: 53
+module-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 39, 41, 43]
+header-name: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Mᴏᴅᴜʟᴇ Cᴏɴᴛʀᴏʟ</bold></gradient>"
+header-lore:
+  - "<muted>Active modules:</muted> <lime><enabled></lime><muted>/</muted><body><total></body>"
+  - "<muted>Every feature has its own configuration folder.</muted>"
+  - "<muted>Toggle only the systems your server needs.</muted>"
+module-materials:
+  multiregion: RECOVERY_COMPASS
+  time: CLOCK
+  countdown: CLOCK
+  teleport: ENDER_PEARL
+  rtp: GRASS_BLOCK
+  homes: CYAN_BED
+  warps: END_PORTAL_FRAME
+  spawn: COMPASS
+  messaging: WRITABLE_BOOK
+  utility: BEACON
+  workstations: CRAFTING_TABLE
+  items: DIAMOND_PICKAXE
+  kits: LIGHT_BLUE_SHULKER_BOX
+  signs: OAK_SIGN
+  discord: AMETHYST_SHARD
+  economy: GOLD_INGOT
+  moderation: IRON_BARS
+  staff: SPYGLASS
+  vanish: GLASS
+  player: PLAYER_HEAD
+  stats: COMPASS
+  settings: COMPARATOR
+  nicknames: NAME_TAG
+  afk: CLOCK
+  join_quit: OAK_DOOR
+  announcements: BELL
+  hub: NETHER_STAR
+  network: END_CRYSTAL
+  anti_abuse: SHIELD
+filler-material: GRAY_STAINED_GLASS_PANE
+enabled-material: LIME_DYE
+disabled-material: RED_DYE
+enabled-name: "<lime><bold><module></bold></lime>"
+disabled-name: "<red><bold><module></bold></red>"
+module-lore:
+  - "<body><description></body>"
+  - ""
+  - "<muted>Status:</muted> <status>"
+  - ""
+  - "<action>Click to review enabling or disabling.</action>"
+  - "<muted>File: <file></muted>"
+# Slots are zero-based Bukkit inventory indexes.
+close-slot: 49
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted><bold>Cʟᴏsᴇ</bold></muted>"
+close-lore:
+  - "<muted>Return to the game.</muted>"
+
+# Changes are validated against ALL managed files and backed up before saving.
+# A red error screen is not a disabled-module bug: read the exact file/problem in chat.
+# If you edited YAML externally, /edx reload preview then /edx reload confirm reviews it
+# before the GUI may save. Invalid YAML keeps the previous working configuration active.
+# Only enabled is toggled here. Storage/provider changes require a full server restart.
+saving-message: "<orange>Validating files</orange> <muted>• Creating a verified backup…</muted>"
+review:
+  title: "<title><bold>ʀᴇᴠɪᴇᴡ ᴍᴏᴅᴜʟᴇ ᴄʜᴀɴɢᴇ</bold></title>"
+  apply-name: "<lime><bold>Apply reviewed change</bold></lime>"
+  cancel-name: "<aqua>← Bᴀᴄᴋ ᴛᴏ ᴍᴏᴅᴜʟᴇs</aqua>"
+failure:
+  title: "<title><bold>ᴄʜᴀɴɢᴇ ɴᴏᴛ ᴀᴘᴘʟɪᴇᴅ</bold></title>"
+  back-name: "<lime>Back to module control</lime>"
+
+# Friendly explanations, not executable commands. No access rights are changed.
+module-labels:
+  multiregion: MultiRegion Workers (restart)
+  join_quit: Welcome & Goodbyes
+  anti_abuse: Safety Checks
+  ip_bans: IP Restrictions
+module-descriptions:
+  multiregion: Requires the regional JAR, shared SQL and a full restart.
+  time: Set the local world clock to day, night or afternoon.
+  countdown: Show a shared on-screen timer.
+  teleport: Ask other players before travelling to them.
+  rtp: Find a safe random place to explore.
+  homes: Save personal places and return to them.
+  warps: Visit destinations created by staff.
+  spawn: Send players to the server starting point.
+  messaging: Private messages, replies and ignoring.
+  utility: Healing, flight, speeds and game modes.
+  workstations: Open crafting and repair stations anywhere.
+  items: Give, repair, enchant and customise items.
+  kits: Preview and claim equipment bundles.
+  signs: Safe clickable signs for useful actions.
+  discord: Deliver configured Discord notifications.
+  economy: Balances, payments, selling and rankings.
+  moderation: Punishments, evidence, reports and case records.
+  staff: Inspection tools and staff-only channels.
+  vanish: Hide authorised staff from ordinary players.
+  player: Help, rules and player information.
+  stats: Show balance, kills, deaths and playtime. Inspecting others requires extra permissions.
+  settings: Personal chat, privacy, notification, and visual preferences.
+  nicknames: Player nicknames, colours and glow.
+  afk: Show when players are away from the keyboard.
+  join_quit: Welcome arriving players and say goodbye.
+  announcements: Scheduled chat messages and screen titles.
+  hub: Connect players to the configured lobby server.
+  network: Travel between configured proxy servers.
+  anti_abuse: Reduce chat, command and teleport spam.
+  maintenance: Restrict joining during server maintenance.
+  ip_bans: Manage staff-approved IP restrictions.

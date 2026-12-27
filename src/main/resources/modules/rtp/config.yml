@@ -1,0 +1,60 @@
+# +--------------------------------------------------------------------------+
+# |                         ESSENTIALSDX :: RTP                               |
+# +--------------------------------------------------------------------------+
+# Random teleport is bounded: it never scans forever and never accepts water or hazards.
+enabled: true
+# Warm-up before teleporting with this module.
+# -1 inherits modules/teleport/config.yml (fresh default: 5 seconds); 0 = immediate; 1..300 = seconds.
+# Example: delay-seconds: 5 and countdown-display: TITLE gives a five-second screen countdown.
+# Staff may skip via essentialsdx.teleport.delay.bypass; the global allow-delay-bypass switch controls this.
+teleport:
+  delay-seconds: -1
+  # INHERIT, TITLE, ACTION_BAR, CHAT, NONE. Text/colours/sounds are in modules/teleport/config.yml.
+  countdown-display: INHERIT
+commands:
+  rtp: true
+
+# Global fallbacks used when a destination in worlds.yml omits an override.
+minimum-radius: 500
+# Maximum must be greater than minimum; both are measured from the world-border center.
+# Search uses a circle inside that border, leaving a 16-block safety margin.
+# If the remaining radius is smaller than the minimum, RTP refuses the destination;
+# it never silently moves players closer. Enlarge the border or lower the profile minimum.
+maximum-radius: 5000
+# Each attempt selects one X/Z column and searches downward within its Y range.
+# Tall columns yield after 16 collision checks per scheduled callback; cancellation
+# and chunk ownership are rechecked between slices. No whole-world scan is used.
+# If all attempts fail, the player stays put and no success cooldown is charged.
+maximum-attempts: 24
+# Server-wide budget, shared by all players and all three dimensions.
+# Each search loads at most one candidate footprint at a time (up to nine chunks).
+# A timed-out/cancelled native chunk load keeps its slot until it really finishes:
+# repeatedly cancelling cannot bypass the generation budget. No background RTP queue.
+search:
+  # Temporary troubleshooting: one summary per search in console; no player IDs or coordinates.
+  log-diagnostics: false
+  maximum-concurrent: 8 # 1..128. Start with 2..8; increase only after profiling.
+  timeout-seconds: 30 # 5..120 wall-clock seconds; does not include the teleport countdown.
+# Slabs, carpets, snow layers and stair surfaces are tested at their exact collision height.
+# The full player still needs safe headroom and support. Liquids/portals/hazards are rejected.
+# Stored against a monotonic clock and reset when the plugin restarts.
+cooldown-seconds: 60
+
+# CURRENT selects the profile in worlds.yml matching the player's current world.
+# You may instead set this to a profile id such as overworld, nether, or end.
+default-destination: CURRENT
+
+# /rtp opens the world selector when true. Players can always use /rtp <profile>.
+world-selection-menu: true
+# A world-card click starts searching immediately. Old confirmation-menu settings are ignored.
+
+# Spigot has NO safe asynchronous native generation API. Never generate Bukkit chunks on a worker.
+# Default true checks the whole destination view-distance neighborhood (one row/tick),
+# rejects ungenerated candidates and loads generated chunks with generate=false.
+# Pre-generate ALL RTP destination worlds/radii before enabling RTP on Spigot, using
+# your chosen world pregenerator while the server is otherwise idle. This also helps large networks.
+# Paper/Purpur/Folia retain their asynchronous generation path; this switch does not restrict them.
+# Setting false restores synchronous Spigot generation and its stall/timeout risk: NOT recommended.
+# Disk loading of already generated chunks can still consume tick time; profile your hardware.
+spigot:
+  require-pre-generated-neighborhood: true

@@ -1,0 +1,57 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: HOMES                               |
+# +--------------------------------------------------------------------------+
+# Personal home destinations.
+# REGIONAL WORKERS: opt into features.shared-homes in modules/multiregion/config.yml.
+# Homes then use the shared fenced PostgreSQL store, never this server's YAML data.
+# The enabled/commands/menu/world restrictions below still apply. Regional homes
+# use the common multiregion countdown and exact SDK safety; safe-recovery below
+# and the standalone teleport overrides are not applied on workers. Restart after
+# worker configuration changes. No YAML homes are automatically imported.
+# The file-write description below describes the ordinary standalone variant.
+# /sethome, /delhome and confirmed GUI create/delete/rename save on a background
+# worker. The success message is sent ONLY after the atomic file write completes.
+# During a save, reads still see the previous home and competing location changes
+# ask you to retry. Disconnecting does not cancel an already accepted save.
+# A storage error never sends success. Reopen /homes and check the console; do not
+# repeatedly click or edit data/locations.yml while the server is running.
+# Third-party plugins using the legacy synchronous HomeService API still use
+# write-behind saves. Ordinary player profile saves are also a separate system.
+enabled: true
+# Warm-up before teleporting with this module.
+# -1 inherits modules/teleport/config.yml (fresh default: 5 seconds); 0 = immediate; 1..300 = seconds.
+# Example: delay-seconds: 5 and countdown-display: TITLE gives a five-second screen countdown.
+# Staff may skip via essentialsdx.teleport.delay.bypass; the global allow-delay-bypass switch controls this.
+teleport:
+  delay-seconds: -1
+  # INHERIT, TITLE, ACTION_BAR, CHAT, NONE. Text/colours/sounds are in modules/teleport/config.yml.
+  countdown-display: INHERIT
+commands:
+  home: true
+  homes: true
+  sethome: true
+  delhome: true
+  renamehome: true
+
+# true: /home and /homes without a name open menu.yml; false: show text/list behavior.
+open-menu-when-no-name: true
+# Empty means homes can be created in every world.
+disabled-worlds: []
+
+# If a saved home becomes obstructed, try nearby safe ground for THIS teleport.
+# The saved coordinates are never moved or overwritten. Disable for exact-only homes.
+# Requires modules/teleport/config.yml -> safety-checks: true.
+# Original coordinates are considered first, then nearby columns (nearest first).
+# Fractional surfaces such as slabs, stairs and carpet use their collision height.
+safe-recovery:
+  enabled: true
+  # Square search radius in blocks on X/Z: 0..4 (2 = at most 25 columns).
+  horizontal-radius: 2
+  # Maximum distance above/below the saved feet position: 0..4 blocks.
+  vertical-radius: 2
+  # Total collision checks across all columns, 1..128. Stop safely when exhausted.
+  # Each column runs in a separate scheduled callback, not a whole-area scan.
+  maximum-checks: 64
+# Safety preloads a bounded player footprint with neighbouring collision context.
+# Unloaded/unowned Folia chunks are not read. If ownership cannot be established,
+# another candidate is tried, or the teleport fails without moving the player.

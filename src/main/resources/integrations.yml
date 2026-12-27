@@ -1,0 +1,13 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: INTEGRATIONS                            |
+# +--------------------------------------------------------------------------+
+# Optional integrations are discovered without hard dependencies.
+multiregiondx:
+  # AUTO uses a registered EssentialsDX RegionProvider when one is available.
+  # STANDALONE always keeps all operations local.
+  mode: AUTO
+
+placeholderapi:
+  # Enables the built-in essentialsdx expansion when PlaceholderAPI is installed.
+  # This also permits nickname placeholder expansion when that module allows it.
+  enabled: true

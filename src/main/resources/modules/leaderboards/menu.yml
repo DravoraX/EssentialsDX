@@ -1,0 +1,50 @@
+# ┌─────────────────────────────────────┐
+# │  ESSENTIALSDX  /  RANKING MENUS      │
+# └─────────────────────────────────────┘
+# Use gui.style in config.yml for the server default, or set a style per screen:
+# gui.menus.leaderboards.style and gui.menus.leaderboard-ranks.style.
+# Both accept INVENTORY or DIALOG. Names, materials and lore apply to both
+# where shown. Use MiniMessage for styling and dialog hover colours.
+title: "<title>Lᴇᴀᴅᴇʀʙᴏᴀʀᴅs</title>"
+rank-title: "<title>Rᴀɴᴋɪɴɢs · <page>/<pages></title>"
+loading-title: "<title>Lᴏᴀᴅɪɴɢ Rᴀɴᴋɪɴɢs</title>"
+dialog-page-size: 8
+
+categories:
+  kills-material: DIAMOND_SWORD
+  kills-name: "<aqua>Pʟᴀʏᴇʀ Kɪʟʟs</aqua>"
+  kills-lore: ["<muted>Players defeated in combat.</muted>"]
+  deaths-material: SKELETON_SKULL
+  deaths-name: "<aqua>Dᴇᴀᴛʜs</aqua>"
+  deaths-lore: ["<muted>Deaths from any cause.</muted>"]
+  money-material: GOLD_INGOT
+  money-name: "<lime>Mᴏɴᴇʏ</lime>"
+  money-lore: ["<muted>Highest balances in the active economy.</muted>"]
+  playtime-material: CLOCK
+  playtime-name: "<aqua>Pʟᴀʏᴛɪᴍᴇ</aqua>"
+  playtime-lore: ["<muted>Time spent online.</muted>"]
+  mob-kills-material: BOW
+  mob-kills-name: "<aqua>Mᴏʙ Kɪʟʟs</aqua>"
+  mob-kills-lore: ["<muted>Mobs defeated.</muted>"]
+  fish-caught-material: FISHING_ROD
+  fish-caught-name: "<aqua>Fɪsʜ Cᴀᴜɢʜᴛ</aqua>"
+  fish-caught-lore: ["<muted>Fish caught with a rod.</muted>"]
+  animals-bred-material: WHEAT
+  animals-bred-name: "<aqua>Aɴɪᴍᴀʟs Bʀᴇᴅ</aqua>"
+  animals-bred-lore: ["<muted>Animals bred successfully.</muted>"]
+
+# Templates receive <position>, <player>, and <value>.
+entry-name: "<muted>#<position></muted> <body><player></body>"
+entry-lore: ["<lime><value></lime>"]
+dialog-row: "<muted>#<position></muted>  <body><player></body>  ·  <body><value></body>"
+empty-name: "<muted>Nᴏ ʀᴀɴᴋᴇᴅ ᴘʟᴀʏᴇʀs ʏᴇᴛ</muted>"
+loading-name: "<muted>Lᴏᴀᴅɪɴɢ…</muted>"
+back-name: "<aqua>Bᴀᴄᴋ ᴛᴏ Cᴀᴛᴇɢᴏʀɪᴇs</aqua>"
+previous-name: "<aqua>Pʀᴇᴠɪᴏᴜs</aqua>"
+next-name: "<lime>Nᴇxᴛ</lime>"
+close-name: "<body>Cʟᴏsᴇ</body>"
+messages:
+  unavailable: "<body>That leaderboard is unavailable.</body>"
+  usage: "<body>Use <aqua>/leaderboards [category]</aqua>.</body>"
+  refreshing: "<body>Rankings are refreshing. Try again shortly.</body>"
+  failed: "<body>Rankings could not be loaded. Try again shortly.</body>"

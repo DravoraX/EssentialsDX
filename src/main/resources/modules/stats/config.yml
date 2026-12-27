@@ -1,0 +1,29 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: PLAYER STATISTICS                      |
+# +--------------------------------------------------------------------------+
+# /stats shows your statistics. Grant essentialsdx.command.stats to each role
+# that may use the command. Grant essentialsdx.command.stats.others for
+# /stats <online-player>. The viewer must be able to see that player.
+enabled: true
+commands:
+  stats: true
+
+# Maximum simultaneous pending statistics reads on each server/worker.
+# Each viewer can request only one read at a time. The default allows ordinary
+# multiplayer bursts; a full queue asks new viewers to try again. Range: 1-256.
+# Lower this on a small server with slow storage. Changes apply on safe reload.
+maximum-pending-reads: 128
+
+# Entries appear in this order. Remove any entry to hide it. An empty list
+# displays the player's name only. The supported entries are:
+# money            Balance from your active economy provider. Viewing another
+#                  player's balance also requires essentialsdx.command.balance.others.
+# kills            Players killed, as counted by Minecraft.
+# deaths           Deaths counted by Minecraft.
+# playtime         Time played in this server's Minecraft statistics.
+# mob-kills        Mobs killed, as counted by Minecraft.
+# distance-walked  Walking distance recorded by Minecraft.
+# These Minecraft statistics are local to this server. A read-only snapshot is
+# taken each time /stats is opened. Disabled economy or a failed balance query
+# shows Unavailable while still showing the other configured values.
+fields: [money, kills, deaths, playtime]

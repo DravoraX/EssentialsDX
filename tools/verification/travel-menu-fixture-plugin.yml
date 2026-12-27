@@ -1,0 +1,16 @@
+# ============================================================================
+# ESSENTIALSDX :: DISPOSABLE TRAVEL MENU ADDON — NEVER SHIP OR INSTALL LIVE
+# ============================================================================
+name: NativeTravelMenuFixture
+version: 1.0
+main: NativeTravelMenuFixture
+api-version: '1.21'
+folia-supported: true
+depend: [EssentialsDX]
+commands:
+  edxtravelfixture:
+    description: Restricted local menu permission attachment
+    permission: edx.local.travel-fixture
+permissions:
+  edx.local.travel-fixture:
+    default: op

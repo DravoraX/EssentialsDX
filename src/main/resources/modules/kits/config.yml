@@ -1,0 +1,30 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: KITS                                  |
+# +--------------------------------------------------------------------------+
+# /kits opens the browser. /kit create starter copies inventory, armor and offhand
+# into a NEW kit after review. Existing names are refused, never overwritten.
+# /kit save starter reviews a replacement; /kit edit starter edits its contents.
+# /kit edit starter opens the copy canvas; your originals are never consumed.
+# definitions.yml = kit content/costs; menu.yml = player UI; editor.yml = editor;
+# messages.yml = feedback. State is in modules/kits/data/kits.sqlite (not YAML).
+# No player permissions are granted automatically. See docs/KITS.md.
+enabled: true
+commands:
+  kit: true
+  kits: true
+overflow:
+  # Maximum stored STACKS per player, including pending/review records: 41..2000.
+  # When full, a new grant is refused BEFORE payment. Nothing drops on the floor.
+  max-stacks: 216
+  # Armor/offhand copies equip only into EMPTY corresponding slots.
+  auto-equip: true
+# Optional LuckPerms/rank boosts use permissions, never a hard-coded rank name.
+# Grant the configured permission to a LuckPerms group to activate that boost.
+# Highest bonuses win; bonuses do not add together. Existing enchantments only,
+# capped at the enchantment's vanilla maximum. Repair changes existing damage.
+# Example: /lp group vip permission set essentialsdx.kits.boost.vip true
+rank-boosts:
+  vip:
+    permission: essentialsdx.kits.boost.vip
+    enchantment-bonus: 0
+    repair-percent: 0

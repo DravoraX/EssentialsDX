@@ -1,0 +1,17 @@
+# +--------------------------------------------------------------------------+
+# |                 ESSENTIALSDX :: ANNOUNCEMENTS                            |
+# +--------------------------------------------------------------------------+
+# This file controls the scheduler. The actual announcement groups and their
+# layouts live in content.yml so timing and content do not become one long file.
+enabled: false
+commands:
+  announcement: true
+# false disables only automatic adverts; staff /announcement remains available
+# when this module is enabled. A reload starts a fresh interval for each group.
+automatic-enabled: true
+
+# Default interval inherited by groups without their own interval-seconds.
+# 60 = 1 minute; 300 = 5 minutes; 1800 = 30 minutes; 3600 = 1 hour.
+# Each due group sends ONE enabled entry. Set different intervals in content.yml.
+# Range 15..86400 seconds. Reload applies changes without a server restart.
+interval-seconds: 300

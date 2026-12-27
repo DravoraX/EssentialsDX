@@ -1,0 +1,27 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: RELOAD REVIEW                         |
+# +--------------------------------------------------------------------------+
+# /edx reload opens this review for players. No text confirmation is needed.
+# Green block = validate the SAME reviewed files again, back up, apply safe keys.
+# Red block = cancel; Escape also cancels. Nothing applies just by opening.
+# Bad YAML keeps the last working configuration and opens a readable error menu.
+# Values/secrets are never shown: cards contain file/key paths only.
+# Reviews expire after 60 seconds. Changes after review require a fresh review.
+# Console keeps /edx reload preview and /edx reload confirm for automation.
+# Size: 54 only for the spacious fixed controls below; do not move slot numbers.
+# Labels/lore/colors are configurable. MiniMessage and global small caps apply.
+size: 54
+title: "<title><bold>Rᴇʟᴏᴀᴅ Cᴏɴғɪɢ</bold></title>"
+header-name: "<heading><bold>Rᴇᴠɪᴇᴡ ᴛʜᴇ Cʜᴀɴɢᴇs</bold></heading>"
+header-lore: ["<body><count> changed settings · Page <page>/<pages></body>", "<muted>No settings change until you click Apply.</muted>"]
+apply-name: "<lime><bold>Aᴘᴘʟʏ Rᴇʟᴏᴀᴅ</bold></lime>"
+apply-lore: ["<body>Back up and apply the reviewed configuration.</body>", "<muted>Orange settings wait for a full restart.</muted>"]
+cancel-name: "<red><bold>Cᴀɴᴄᴇʟ</bold></red>"
+cancel-lore: ["<body>Keep the current working settings.</body>"]
+unchanged-name: "<aqua>Nᴏ Cʜᴀɴɢᴇᴅ Sᴇᴛᴛɪɴɢs</aqua>"
+unchanged-lore: ["<body>Your files already match the active settings.</body>", "<muted>Apply can still refresh safe runtime snapshots.</muted>"]
+error-title: "<title><bold>Cᴏɴғɪɢ Nᴇᴇᴅs Aᴛᴛᴇɴᴛɪᴏɴ</bold></title>"
+error-name: "<red><bold>Nᴏ Cʜᴀɴɢᴇs Aᴘᴘʟɪᴇᴅ</bold></red>"
+retry-name: "<lime><bold>Cʜᴇᴄᴋ Aɢᴀɪɴ</bold></lime>"
+success-title: "<title><bold>Rᴇʟᴏᴀᴅ Cᴏᴍᴘʟᴇᴛᴇ</bold></title>"
+success-name: "<lime><bold>Sᴀғᴇ Sᴇᴛᴛɪɴɢs Aᴘᴘʟɪᴇᴅ</bold></lime>"

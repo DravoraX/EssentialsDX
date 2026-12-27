@@ -1,0 +1,400 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: MODERATION                             |
+# +--------------------------------------------------------------------------+
+# Persistent moderation, live enforcement, and an auditable punishment history.
+# false pauses ban, mute, freeze and jail enforcement without deleting records.
+# Regional account bans apply across workers sharing PostgreSQL. Staff issue bans
+# to visible online players on their current worker. Server console can revoke
+# offline account bans by known name or UUID. Maintenance allowlists do not bypass bans.
+# Re-enabling resumes unexpired restrictions. Enable this module to revoke them
+# through the audited moderation commands. Maintenance and IP bans are separate.
+enabled: true
+commands:
+  report: true
+  cases: true
+  # Opens the preset menu. The action switches below govern the direct commands.
+  # Preset availability and its required permissions are configured below.
+  punish: true
+  kick: true
+  ban: true
+  tempban: true
+  unban: true
+  mute: true
+  tempmute: true
+  unmute: true
+  warn: true
+  warnings: true
+  history: true
+  # /clearhistory archives INACTIVE records only, after a 60-second confirmation.
+  # It NEVER deletes audit data, cancels an active punishment, or resets escalation.
+  # Explicitly grant BOTH essentialsdx.command.clearhistory and
+  # essentialsdx.punish.action.archive to trusted owners; neither defaults to OP.
+  # /history <player> all also requires essentialsdx.history.archived.
+  # Higher/equal ranks and self-archiving are blocked. Offline rank checks for
+  # player staff require LuckPerms. At most 1000 visible records per review.
+  clearhistory: true
+  freeze: true
+  unfreeze: true
+  jail: true
+  unjail: true
+
+# SHA-256 hashes protect raw addresses from being written to disk. Change this
+# before production and keep it private; changing it prevents comparing old hashes.
+ip-hash-salt: "CHANGE-ME-before-production"
+default-reason: "No reason provided"
+# Broadcast new records only to players with essentialsdx.moderation.notify.
+notify-staff: true
+# Enforcement gates retain history while selectively disabling live effects.
+# The mute gate blocks public chat and staff chat entered as ordinary chat.
+# Private-message commands and direct staff-chat commands are separate channels.
+# Regional mutes use the shared database. Staff actions target an online player
+# on the same worker so permissions and rank can be checked safely.
+prevent-muted-chat: true
+# Blocks walking, EssentialsDX travel and cancellable platform teleport events.
+# Regional shares freezes and their audit in PostgreSQL. Staff issue and revoke
+# against an online player on their current worker. Respawn and reconnect retain
+# the saved freeze, and MultiRegionDX completes any already-routed player restore.
+# Folia may move a player via privileged vanilla or third-party async teleports
+# without publishing that event. Unfreeze before moving a player with EssentialsDX.
+prevent-frozen-movement: true
+# Jail confines the player where they are. It blocks walking while this module
+# is enabled. Set false to allow EssentialsDX travel and supported teleports
+# while jailed. A separately active freeze can still block this travel.
+# Regional jail and its audit are shared in PostgreSQL. Use /unjail with an
+# audit reason on the worker with the online subject.
+prevent-jailed-teleports: true
+
+# Each punishment ID is independently editable or removable. Prefer setting
+# enabled: false instead of deleting one, so it is easy to restore later.
+# `category` controls
+# its menu page. Use WARN or KICK for immediate actions. MUTE, BAN and BLACKLIST
+# are permanent; TEMP_MUTE and TEMP_BAN require a finite duration. FREEZE and
+# JAIL accept either. Durations accept compounds such as 30m, 2h, 7d, or permanent.
+# Set `duration: permanent` for WARN or KICK; the menu displays them as immediate.
+# Materials use Bukkit enum names; name/description support MiniMessage.
+punishments:
+  spam:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 10m
+    material: PAPER
+    name: "<orange><bold>Sᴘᴀᴍᴍɪɴɢ</bold></orange>"
+    reason: "Repeated or rapid chat spam"
+    description:
+      - "<muted>Repeated or excessively rapid messages</muted>"
+      - "<muted>that disrupt normal conversation.</muted>"
+  character-spam:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 15m
+    material: WRITABLE_BOOK
+    name: "<orange><bold>Cʜᴀʀᴀᴄᴛᴇʀ Sᴘᴀᴍ</bold></orange>"
+    reason: "Excessive repeated characters or symbols"
+    description:
+      - "<muted>Messages containing excessive repeated</muted>"
+      - "<muted>characters, symbols, or formatting.</muted>"
+  inappropriate-language:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 30m
+    material: OAK_SIGN
+    name: "<red><bold>Iɴᴀᴘᴘʀᴏᴘʀɪᴀᴛᴇ Lᴀɴɢᴜᴀɢᴇ</bold></red>"
+    reason: "Inappropriate or prohibited language"
+    description:
+      - "<muted>Abusive, hateful, sexual, or otherwise</muted>"
+      - "<muted>prohibited language under server rules.</muted>"
+  advertising:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 1h
+    material: NAME_TAG
+    name: "<red><bold>Aᴅᴠᴇʀᴛɪsɪɴɢ</bold></red>"
+    reason: "Unapproved advertising or promotion"
+    description:
+      - "<muted>Unapproved promotion of another server,</muted>"
+      - "<muted>service, link, or community.</muted>"
+  chat-flooding:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 30m
+    material: WATER_BUCKET
+    name: "<orange><bold>Cʜᴀᴛ Fʟᴏᴏᴅɪɴɢ</bold></orange>"
+    reason: "Chat flooding that prevented normal conversation"
+    description:
+      - "<muted>Many messages, lines, or pasted blocks that</muted>"
+      - "<muted>push normal conversation off screen.</muted>"
+  excessive-caps:
+    enabled: true
+    category: CHAT
+    type: WARN
+    duration: permanent
+    material: BELL
+    name: "<orange><bold>Exᴄᴇssɪᴠᴇ Cᴀᴘs</bold></orange>"
+    reason: "Excessive capital letters after a staff reminder"
+    description:
+      - "<muted>Repeated shouting in all caps after being</muted>"
+      - "<muted>asked to stop by staff.</muted>"
+  toxicity:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 1h
+    material: ROTTEN_FLESH
+    name: "<red><bold>Tᴏxɪᴄɪᴛʏ</bold></red>"
+    reason: "Hostile or disruptive toxic behavior"
+    description:
+      - "<muted>Sustained hostile behavior intended to make</muted>"
+      - "<muted>the community unpleasant or unsafe.</muted>"
+  harassment:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 6h
+    material: IRON_BARS
+    name: "<red><bold>Hᴀʀᴀssᴍᴇɴᴛ</bold></red>"
+    reason: "Targeted harassment of another player"
+    description:
+      - "<muted>Repeatedly targeting, intimidating, or</muted>"
+      - "<muted>humiliating another community member.</muted>"
+  discrimination:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 1d
+    material: RED_BANNER
+    name: "<dark_red><bold>Dɪsᴄʀɪᴍɪɴᴀᴛɪᴏɴ</bold></dark_red>"
+    reason: "Hateful or discriminatory language"
+    description:
+      - "<muted>Slurs or hateful content targeting a protected</muted>"
+      - "<muted>identity or vulnerable group.</muted>"
+  filter-bypass:
+    enabled: true
+    category: CHAT
+    type: TEMP_MUTE
+    duration: 2h
+    material: TRIPWIRE_HOOK
+    name: "<red><bold>Fɪʟᴛᴇʀ Bʏᴘᴀss</bold></red>"
+    reason: "Deliberately bypassing the chat filter"
+    description:
+      - "<muted>Obscuring prohibited terms with symbols,</muted>"
+      - "<muted>spacing, or alternate spellings.</muted>"
+  minor-cheating:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 7d
+    material: IRON_SWORD
+    name: "<orange><bold>Uɴғᴀɪʀ Aᴅᴠᴀɴᴛᴀɢᴇ</bold></orange>"
+    reason: "Unauthorized gameplay advantage"
+    description:
+      - "<muted>Using unauthorized tools or exploits</muted>"
+      - "<muted>that create an unfair gameplay advantage.</muted>"
+  severe-cheating:
+    enabled: true
+    category: BAN
+    type: BAN
+    duration: permanent
+    material: NETHERITE_SWORD
+    name: "<red><bold>Sᴇᴠᴇʀᴇ Cʜᴇᴀᴛɪɴɢ</bold></red>"
+    reason: "Severe or repeated cheating"
+    description:
+      - "<muted>Deliberate, serious, or repeated cheating</muted>"
+      - "<muted>after prior enforcement.</muted>"
+  threat:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 30d
+    material: TNT
+    name: "<red><bold>Tʜʀᴇᴀᴛs & Hᴀʀᴍ</bold></red>"
+    reason: "Credible threats or attempts to cause harm"
+    description:
+      - "<muted>Credible threats, doxxing, or attempts</muted>"
+      - "<muted>to harm players or server infrastructure.</muted>"
+  xray:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 14d
+    material: DIAMOND_ORE
+    name: "<red><bold>X-Rᴀʏ</bold></red>"
+    reason: "Use of X-ray or hidden-resource detection"
+    description:
+      - "<muted>Using resource packs, clients, or exploits to</muted>"
+      - "<muted>locate blocks that should not be visible.</muted>"
+  combat-cheats:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 30d
+    material: CROSSBOW
+    name: "<red><bold>Cᴏᴍʙᴀᴛ Cʜᴇᴀᴛs</bold></red>"
+    reason: "Unauthorized combat automation or assistance"
+    description:
+      - "<muted>Aimbot, reach, autoclicking, velocity changes,</muted>"
+      - "<muted>or similar combat modifications.</muted>"
+  movement-cheats:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 14d
+    material: FEATHER
+    name: "<red><bold>Mᴏᴠᴇᴍᴇɴᴛ Cʜᴇᴀᴛs</bold></red>"
+    reason: "Unauthorized movement modifications"
+    description:
+      - "<muted>Flight, speed, phase, or movement behavior</muted>"
+      - "<muted>not available through normal gameplay.</muted>"
+  griefing:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 7d
+    material: TNT
+    name: "<red><bold>Gʀɪᴇғɪɴɢ</bold></red>"
+    reason: "Deliberate destruction of another player's work"
+    description:
+      - "<muted>Damaging builds, terrain, or protected areas</muted>"
+      - "<muted>with the intent to disrupt others.</muted>"
+  scamming:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 14d
+    material: GOLD_INGOT
+    name: "<red><bold>Sᴄᴀᴍᴍɪɴɢ</bold></red>"
+    reason: "Intentional player-to-player scam"
+    description:
+      - "<muted>Deliberately deceptive trades, payments, or</muted>"
+      - "<muted>agreements that caused player loss.</muted>"
+  bug-abuse:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 30d
+    material: COMMAND_BLOCK
+    name: "<dark_red><bold>Bᴜɢ Aʙᴜsᴇ</bold></dark_red>"
+    reason: "Knowingly abusing a server bug for advantage"
+    description:
+      - "<muted>Repeatedly exploiting a known bug instead of</muted>"
+      - "<muted>reporting it, causing gain or disruption.</muted>"
+  exploit-distribution:
+    enabled: true
+    category: BAN
+    type: BAN
+    duration: permanent
+    material: KNOWLEDGE_BOOK
+    name: "<dark_red><bold>Exᴘʟᴏɪᴛ Dɪsᴛʀɪʙᴜᴛɪᴏɴ</bold></dark_red>"
+    reason: "Distributing instructions or tools for an exploit"
+    description:
+      - "<muted>Sharing active exploit methods or tools in a</muted>"
+      - "<muted>way that creates an immediate server risk.</muted>"
+  ban-evasion:
+    enabled: true
+    category: BAN
+    type: BAN
+    duration: permanent
+    material: ENDER_EYE
+    name: "<dark_red><bold>Bᴀɴ Eᴠᴀsɪᴏɴ</bold></dark_red>"
+    reason: "Evading an active punishment with another account"
+    description:
+      - "<muted>Using alternate accounts or identities to avoid</muted>"
+      - "<muted>an active ban or staff restriction.</muted>"
+  repeated-misconduct:
+    enabled: true
+    category: BAN
+    type: TEMP_BAN
+    duration: 30d
+    material: REDSTONE
+    name: "<red><bold>Rᴇᴘᴇᴀᴛᴇᴅ Mɪsᴄᴏɴᴅᴜᴄᴛ</bold></red>"
+    reason: "Repeated violations after prior punishments"
+    description:
+      - "<muted>A pattern of violations continued after clear</muted>"
+      - "<muted>warnings and previous enforcement.</muted>"
+  network-blacklist:
+    enabled: true
+    category: BLACKLIST
+    type: BLACKLIST
+    duration: permanent
+    material: WITHER_SKELETON_SKULL
+    name: "<dark_red><bold>Nᴇᴛᴡᴏʀᴋ Bʟᴀᴄᴋʟɪsᴛ</bold></dark_red>"
+    reason: "Severe abuse requiring network-wide exclusion"
+    description:
+      - "<muted>Network-wide exclusion for severe abuse.</muted>"
+      - "<red>Requires essentialsdx.punish.admin.</red>"
+  doxxing:
+    enabled: true
+    permission: "essentialsdx.punish.admin"
+    category: BLACKLIST
+    type: BLACKLIST
+    duration: permanent
+    material: PLAYER_HEAD
+    name: "<dark_red><bold>Dᴏxxɪɴɢ</bold></dark_red>"
+    reason: "Sharing or threatening to share private personal information"
+    description:
+      - "<muted>Publishing, soliciting, or threatening to expose</muted>"
+      - "<muted>another person's private information.</muted>"
+  infrastructure-attack:
+    enabled: true
+    permission: "essentialsdx.punish.admin"
+    category: BLACKLIST
+    type: BLACKLIST
+    duration: permanent
+    material: REDSTONE_BLOCK
+    name: "<dark_red><bold>Iɴғʀᴀsᴛʀᴜᴄᴛᴜʀᴇ Aᴛᴛᴀᴄᴋ</bold></dark_red>"
+    reason: "Malicious attack against server infrastructure"
+    description:
+      - "<muted>DDoS threats, crash attempts, credential abuse,</muted>"
+      - "<muted>or deliberate service disruption.</muted>"
+  botting:
+    enabled: true
+    permission: "essentialsdx.punish.admin"
+    category: BLACKLIST
+    type: BLACKLIST
+    duration: permanent
+    material: DISPENSER
+    name: "<dark_red><bold>Bᴏᴛᴛɪɴɢ</bold></dark_red>"
+    reason: "Coordinated bot or automated account attack"
+    description:
+      - "<muted>Operating automated accounts to attack, spam,</muted>"
+      - "<muted>inflate, scrape, or destabilize the network.</muted>"
+  staff-abuse:
+    enabled: true
+    permission: "essentialsdx.punish.admin"
+    category: ADMIN
+    type: TEMP_BAN
+    duration: 30d
+    material: COMMAND_BLOCK
+    name: "<dark_red><bold>Sᴛᴀғғ Aʙᴜsᴇ</bold></dark_red>"
+    reason: "Misuse of staff permissions or confidential access"
+    description:
+      - "<muted>Misuse of privileged commands, access,</muted>"
+      - "<muted>or confidential player information.</muted>"
+  staff-impersonation:
+    enabled: true
+    permission: "essentialsdx.punish.admin"
+    category: ADMIN
+    type: TEMP_BAN
+    duration: 7d
+    material: NAME_TAG
+    name: "<red><bold>Sᴛᴀғғ Iᴍᴘᴇʀsᴏɴᴀᴛɪᴏɴ</bold></red>"
+    reason: "Impersonating staff to deceive or intimidate players"
+    description:
+      - "<muted>Falsely claiming staff authority or using a</muted>"
+      - "<muted>confusing identity to manipulate players.</muted>"
+  privacy-abuse:
+    enabled: true
+    permission: "essentialsdx.punish.admin"
+    category: ADMIN
+    type: BAN
+    duration: permanent
+    material: WRITABLE_BOOK
+    name: "<dark_red><bold>Pʀɪᴠᴀᴄʏ Aʙᴜsᴇ</bold></dark_red>"
+    reason: "Unauthorized access to or disclosure of private data"
+    description:
+      - "<muted>Accessing, exporting, or sharing protected</muted>"
+      - "<muted>player or server data without authorization.</muted>"

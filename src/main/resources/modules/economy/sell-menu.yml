@@ -1,0 +1,48 @@
+# +--------------------------------------------------------------------------+
+# |                  ESSENTIALSDX :: SELL MENU                               |
+# +--------------------------------------------------------------------------+
+# Click a stack in your own inventory to select it. Click its preview to deselect.
+# Real items NEVER move into this GUI: previews are display-only copies.
+# Confirm rechecks the selected slots, checkpoints item removal with a native sale
+# receipt, then commits the SQL credit. Cancel/logout before removal keeps the items.
+# Reloading settings invalidates any open quote. Reopen /sell to review the new quote.
+# This removes the crash window of physical chest deposits. Existing deposit-slots
+# settings now choose PREVIEW slots, not storage. Drag/shift/cursor transfers are blocked.
+title: "<title><bold>Sᴇʟʟ Iᴛᴇᴍs</bold></title>"
+size: 54
+fill-unused-slots: false
+
+# Slot numbers start at 0. These three open rows keep the menu spacious.
+# Buttons are always reserved: overlapping deposit slots are ignored safely.
+# Invalid/out-of-range slots are removed. An empty result uses safe inner slots.
+# Shift-click, double-click, number keys, and creative cloning are blocked;
+# players click their own inventory to select stacks instead of placing/dragging them.
+deposit-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+
+filler-material: GRAY_STAINED_GLASS_PANE
+filler-name: " "
+
+summary-slot: 4
+summary-material: GOLD_INGOT
+summary-name: "<aqua><bold>Sᴀʟᴇ Pʀᴇᴠɪᴇᴡ</bold></aqua>"
+summary-lore:
+  - "<body>1. Click items in your inventory below.</body>"
+  - "<body>2. Check your selection and total here.</body>"
+  - "<body>3. Click the lime dye to sell.</body>"
+  - ""
+  - "<muted>Selected:</muted> <body><items> items · <stacks> stacks</body>"
+  - "<muted>You receive:</muted> <lime><bold><value></bold></lime>"
+  - "<muted>Click a preview above to remove it.</muted>"
+
+confirm-slot: 48
+confirm-material: LIME_DYE
+confirm-name: "<lime><bold>Cᴏɴғɪʀᴍ Sᴀʟᴇ</bold></lime>"
+confirm-lore:
+  - "<muted>Sell the selected stacks after a final recheck.</muted>"
+  - "<lime>Click to complete the transaction.</lime>"
+
+cancel-slot: 50
+cancel-material: ARROW
+cancel-name: "<aqua><bold>← Lᴇᴀᴠᴇ ᴡɪᴛʜᴏᴜᴛ sᴇʟʟɪɴɢ</bold></aqua>"
+cancel-lore:
+  - "<muted>Close without moving or selling your items.</muted>"

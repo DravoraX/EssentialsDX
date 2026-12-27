@@ -1,0 +1,14 @@
+# +--------------------------------------------------------------------------+
+# |                     ESSENTIALSDX :: MESSAGING                             |
+# +--------------------------------------------------------------------------+
+# Private messaging. Rate limits are configured in modules/antiabuse/config.yml.
+enabled: true
+commands:
+  msg: true
+  reply: true
+  ignore: true
+
+# Behavior gates are separate from command registration so an owner can retain
+# aliases while temporarily refusing message delivery or ignore-list changes.
+private-messages: true
+ignore: true

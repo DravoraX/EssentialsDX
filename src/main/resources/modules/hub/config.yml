@@ -1,0 +1,46 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: HUB                                 |
+# +--------------------------------------------------------------------------+
+# /hub can work on one server or send players through a proxy. Disable this
+# module to block EssentialsDX /hub. It does not unregister the command; use your
+# command-alias configuration if another plugin must own the unqualified /hub.
+enabled: true
+# Warm-up before teleporting with this module.
+# -1 inherits modules/teleport/config.yml on standalone and
+# modules/multiregion/config.yml on Regional (fresh default: 5 seconds).
+# 0 = immediate; 1..300 = seconds.
+# Example: delay-seconds: 5 and countdown-display: TITLE gives a five-second screen countdown.
+# On standalone, allow-delay-bypass controls whether staff can skip the wait.
+teleport:
+  delay-seconds: -1
+  # INHERIT, TITLE, ACTION_BAR, CHAT, NONE. Standalone text and sound options
+  # are in modules/teleport/config.yml. Regional uses its common travel display.
+  countdown-display: INHERIT
+commands:
+  hub: true
+
+# Choose exactly one mode:
+#   SPAWN - use /setspawn on standalone or an enabled regional destination card
+#   WARP  - teleport to the EssentialsDX warp named by warp-name
+#   PROXY - connect to a Velocity/Bungee backend named by proxy-server
+mode: SPAWN
+
+# Regional SPAWN only. Copy the exact ID of an enabled destinations entry in
+# modules/multiregion/config.yml, for example eu-overworld. Its spawn coordinates
+# and card permission apply. Blank leaves the Regional hub unconfigured.
+regional-spawn-destination: ''
+
+# Used only by WARP. Example setup: stand in the hub, run /setwarp hub, then set
+# mode to WARP. The warps module and its commands.warp switch must remain enabled.
+# The destination's enabled/permission settings in modules/warps/menu.yml apply,
+# including during the countdown. /hub permission replaces the base /warp
+# permission; unlisted destinations are allowed when their exact name is
+# configured. Regional WARP requires features.shared-warps: true and uses the
+# shared warp named here.
+warp-name: hub
+
+# Standalone PROXY only. Regional players use an SDK-authorized SPAWN or WARP
+# destination. A direct proxy connection would skip the managed player handoff.
+# This must exactly match the server name in your proxy
+# configuration. Velocity also needs BungeeCord plugin-message compatibility.
+proxy-server: lobby

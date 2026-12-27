@@ -1,0 +1,16 @@
+# ============================================================================
+# ESSENTIALSDX :: DISPOSABLE REAL-PERMISSION TEST ADDON — NEVER SHIP OR INSTALL LIVE
+# ============================================================================
+name: NativePermissionFixture
+version: 1.0
+main: NativePermissionFixture
+api-version: '1.21'
+folia-supported: true
+depend: [LuckPerms, EssentialsDX]
+commands:
+  edxpermfixture:
+    description: Restricted local acceptance fixture controller
+    permission: edx.local.permission-fixture
+permissions:
+  edx.local.permission-fixture:
+    default: op

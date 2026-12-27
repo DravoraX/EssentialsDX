@@ -1,0 +1,36 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: SETTINGS MENU                         |
+# +--------------------------------------------------------------------------+
+# For each button you can configure <key>-name, <key>-material and <key>-lore.
+# Use <state> in option names/lore. These names apply to both menu styles.
+# Optional independent overrides live under config.yml gui.menus.settings-*.
+main-title: "<title>Settings</title>"
+chat-title: "<title>Chat</title>"
+notifications-title: "<title>Notifications</title>"
+privacy-title: "<title>Privacy</title>"
+visuals-title: "<title>Visuals</title>"
+world-title: "<title>World</title>"
+scoreboard-title: "<title>Scoreboard</title>"
+fill-unused-slots: false
+"on": "Oɴ"
+"off": "Oғғ"
+sidebar-unavailable: "<muted>Sidebar settings are unavailable on this server or another plugin manages your scoreboard.</muted>"
+option-unavailable: "<muted>The server has not enabled this setting for you.</muted>"
+save-unavailable: "<muted>Setting could not be saved. Try again.</muted>"
+chat-name: "<heading>Chat</heading>"
+notifications-name: "<heading>Notifications</heading>"
+privacy-name: "<heading>Privacy</heading>"
+visuals-name: "<heading>Visuals</heading>"
+world-name: "<heading>World</heading>"
+scoreboard-name: "<heading>Scoreboard</heading>"
+back-name: "<body>Back</body>"
+option-chat-name: "<body>Public chat</body> <muted>· <state></muted>"
+option-announcements-name: "<body>Announcements</body> <muted>· <state></muted>"
+option-payment-notices-name: "<body>Payment alerts</body> <muted>· <state></muted>"
+option-payments-name: "<body>Incoming payments</body> <muted>· <state></muted>"
+option-messages-name: "<body>Private messages</body> <muted>· <state></muted>"
+option-requests-name: "<body>Teleport requests</body> <muted>· <state></muted>"
+option-sounds-name: "<body>Plugin sounds</body> <muted>· <state></muted>"
+option-action-bars-name: "<body>Action bars</body> <muted>· <state></muted>"
+option-mob-spawns-name: "<body>Nearby hostile spawns</body> <muted>· <state></muted>"
+option-scoreboard-name: "<body>Show sidebar</body> <muted>· <state></muted>"

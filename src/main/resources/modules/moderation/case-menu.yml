@@ -1,0 +1,132 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: STAFF REPORT INBOX                    |
+# |                READ -> REVIEW -> CONFIRM -> DURABLE AUDIT                 |
+# +--------------------------------------------------------------------------+
+# /reports (also /cases) opens this menu for authorized staff. Use the filter
+# button to see Open, Closed or All reports. /cases gui [page] [open|closed|all]
+# also opens it; /cases list/view/audit remain available in chat.
+# Needs moderation/config.yml -> enabled, commands.cases and cases.yml -> enabled.
+# Reading: essentialsdx.command.cases. Editing ALSO: essentialsdx.cases.manage.
+# Disable this GUI to keep chat commands; it never grants command permissions.
+enabled: true
+# Show the reported player's head when their cached online skin is available.
+# Offline reports use a generic head. An explicit case-open/closed texture wins.
+# Set false to use case-open-material and case-closed-material for the cards.
+player-heads: true
+# Left-click a report to visit the subject's current location if they are
+# visible, online on this server and can be reached safely. Staff also need
+# essentialsdx.cases.teleport. Right-click always reads report details. Staff
+# without visit permission can use either mouse button to read the report.
+# On a Regional worker, a visit requires the subject to be on the same worker
+# in the managed Overworld and to remain at a safe position while it is checked.
+# Regional text changes open a private form in Dialog mode where available.
+# Inventory mode shows the specific case command to enter. Commands can be
+# logged by the server or proxy. Use private reference IDs for sensitive details.
+visit-enabled: true
+# 36, 45 or 54 native inventory slots. Indices start at 0, end at size - 1.
+# Controls and detail slots are safely relocated if they overlap or exceed size.
+# At most 20 case/audit cards are loaded per SQL page; the total is not truncated.
+size: 54
+fill-unused-slots: false
+title: "<title><bold>Rᴇᴘᴏʀᴛ Iɴʙᴏx</bold></title> <aqua>· <filter></aqua>"
+detail-title: "<title>Cᴀsᴇ #<short_id></title> <title>· <status></title>"
+audit-title: "<title>Cᴀsᴇ Aᴜᴅɪᴛ</title> <title>· <page>/<pages></title>"
+text-title: "<title><label></title> <title>· <page>/<pages></title>"
+review-title: "<title>Rᴇᴠɪᴇᴡ Cᴀsᴇ Cʜᴀɴɢᴇ</title>"
+input-title: "<title>Cᴀsᴇ Iɴᴘᴜᴛ</title>" # Regional private Dialog form.
+loading-title: "<title>Lᴏᴀᴅɪɴɢ Cᴀsᴇ Dᴇsᴋ…</title>"
+# Spacious three-column case/audit cards, separate from the footer controls.
+content-slots: [11, 13, 15, 20, 22, 24, 29, 31, 33]
+overview-slot: 4
+previous-slot: 45
+filter-slot: 47
+back-slot: 48
+close-slot: 49
+next-slot: 53
+identity-slot: 10
+reason-slot: 12
+evidence-slot: 14
+appeal-slot: 16
+audit-slot: 22
+edit-assign-slot: 28
+edit-note-slot: 29
+edit-evidence-slot: 30
+edit-appeal-slot: 32
+resolve-slot: 34
+text-slot: 22
+review-slot: 22
+confirm-slot: 51
+cancel-slot: 47
+
+# These switches hide GUI editing options, NOT their explicit chat commands.
+# Assignment claims the case for the clicking staff UUID. To assign another UUID,
+# use /cases assign <case UUID> <staff UUID>. Other edits use a 60-second chat
+# prompt, then a final confirmation. Type cancel to stop; quitting also cancels.
+# Never enter passwords/secrets: other plugins, proxies or Minecraft can log chat.
+# Notes/evidence/appeals remain text; no URL is fetched or opened by the menu.
+# Close/reopen needs an audit reason of at least 8 characters. Other notes/references
+# must be nonempty: up to 1000 characters, or 2000 for evidence. No control characters.
+actions:
+  assign: true
+  note: true
+  evidence: true
+  appeal: true
+  close: true
+  reopen: true
+
+# Every icon accepts <key>-material, <key>-name, <key>-lore (a text list) and optional
+# <key>-texture (Mojang texture hash only). Built-in materials are vanilla items.
+# Other keys: identity, reason, evidence, appeal, audit, full-text, empty, event,
+# action-assign/note/evidence/appeal/close/reopen, review, confirm, cancel.
+# Removing an override uses the built-in label/lore; setting an empty lore list
+# hides that lore. Keep control descriptions so staff know what each button does.
+# Case placeholders: <id>, <short_id>, <status>, <subject> (UUID),
+# <subject_name>, <reporter>, <assignee>, <summary>, <date>, <updated>, <revision>.
+# The left-click action label in a report preview uses <left_click>. Dates use UTC.
+# List/audit overview: <filter>, <page>, <pages>, <total>.
+# Dynamic report/evidence/player values are escaped text, not MiniMessage actions.
+filler-material: GRAY_STAINED_GLASS_PANE
+filler-name: " "
+case-open-material: LIME_CONCRETE
+case-open-name: "<lime><bold><subject_name></bold></lime> <muted>#<short_id></muted>"
+case-closed-material: GRAY_CONCRETE
+case-closed-name: "<muted><bold><subject_name></bold></muted> <body>#<short_id></body>"
+previous-name: "<aqua>← Pʀᴇᴠɪᴏᴜs Pᴀɢᴇ</aqua>"
+previous-lore: ["<muted>Return to the previous page.</muted>"]
+next-material: ARROW
+previous-material: ARROW
+back-material: ARROW
+close-material: LIGHT_GRAY_DYE
+filter-material: HOPPER
+next-name: "<aqua>Nᴇxᴛ Pᴀɢᴇ →</aqua>"
+next-lore: ["<muted>Continue through the records.</muted>"]
+filter-name: "<aqua>Cʜᴀɴɢᴇ Fɪʟᴛᴇʀ</aqua>"
+filter-lore: ["<muted>Cycle Open → Closed → All.</muted>", "<muted>Changing filter starts at page one.</muted>"]
+back-name: "<aqua>← Bᴀᴄᴋ</aqua>"
+back-lore: ["<muted>Return to the previous view.</muted>"]
+close-name: "<muted>Cʟᴏsᴇ Dᴇsᴋ</muted>"
+close-lore: ["<muted>Leave without another action.</muted>"]
+action-assign-name: "<lime>Cʟᴀɪᴍ Cᴀsᴇ</lime>"
+action-assign-material: LIME_DYE
+action-note-material: LIGHT_BLUE_DYE
+action-evidence-material: SPYGLASS
+action-appeal-material: PAPER
+action-close-material: RED_DYE
+action-reopen-material: LIME_DYE
+action-note-name: "<aqua>Aᴅᴅ Aᴜᴅɪᴛ Nᴏᴛᴇ</aqua>"
+action-evidence-name: "<aqua>Uᴘᴅᴀᴛᴇ Eᴠɪᴅᴇɴᴄᴇ</aqua>"
+action-appeal-name: "<aqua>Uᴘᴅᴀᴛᴇ Aᴘᴘᴇᴀʟ</aqua>"
+action-close-name: "<red>Cʟᴏsᴇ Cᴀsᴇ</red>"
+action-reopen-name: "<lime>Rᴇᴏᴘᴇɴ Cᴀsᴇ</lime>"
+
+# Full text is wrapped into eight-line reader pages instead of an oversized lore
+# tooltip. Click a report/evidence/appeal/audit card to read every page. Preview
+# cards are abbreviated, but the stored data and complete reader are not truncated.
+# Clicking the Review card shows the entire proposed change before confirmation.
+# Rapid/shortcut/drag clicks cannot move menu items or replay a confirmation.
+# Saving compares the exact reviewed case revision. If another staff member edits
+# it, nothing is overwritten: reopen and review. Current state + immutable audit
+# and eligible Discord notice commit together before any success message.
+# Closing a case NEVER automatically punishes/unpunishes its subject.
+# Permission checks run on the viewer owner; storage uses the bounded async worker.
+# Revocation after admission can prevent the reply without undoing a committed edit.

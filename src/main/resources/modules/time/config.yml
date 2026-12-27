@@ -1,0 +1,28 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: WORLD TIME                          |
+# +--------------------------------------------------------------------------+
+# /day, /night and /afternoon change the WORLD clock, not a private player clock.
+# Players: omit the world to affect your current world. Console: name a world.
+# Other-world targeting also needs essentialsdx.time.worlds for players.
+# Every command still requires its own essentialsdx.command.COMMAND permission.
+enabled: true
+commands:
+  day: true
+  night: true
+  afternoon: true
+
+# Empty means all loaded worlds. Otherwise use exact Bukkit world-folder names.
+# Example: allowed-worlds: [world, building_world]
+# Nether/End may not visually display a changing sun even though their clock changes.
+allowed-worlds: []
+
+# Vanilla time is 0..23999 ticks per day: 0=sunrise, 6000=noon, 12000=sunset.
+# These presets do not freeze time or change gamerules. Normal daylight continues.
+presets:
+  day: 1000
+  afternoon: 9000
+  night: 13000
+
+# Paper/Spigot use their main scheduler; Folia uses its GLOBAL region scheduler.
+# No chunks are generated and no repeating task is created.
+# MultiRegionDX: this changes this worker's world only, not every backend's clock.

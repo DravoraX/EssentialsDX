@@ -1,0 +1,9 @@
+{
+  "name": "essentialsdx-region-acceptance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loopback-only functional Folia fixture, not a capacity benchmark",
+  "dependencies": {
+    "minecraft-protocol": "1.68.0"
+  }
+}

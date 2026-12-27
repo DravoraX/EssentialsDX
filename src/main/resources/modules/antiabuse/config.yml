@@ -1,0 +1,80 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: ANTI-ABUSE                            |
+# +--------------------------------------------------------------------------+
+# Plain-language overview:
+#   A "window" is a short period of time. If maximum is 12 and window-seconds
+#   is 5, a player may run up to 12 commands during any rolling five seconds;
+#   command 13 is rejected. Limits are kept only in memory and removed on quit.
+# Staff can bypass every rule with essentialsdx.antiabuse.bypass.
+enabled: true
+
+command-rate:
+  enabled: true
+  # Recommended starting point: 12 commands per 5 seconds. Lower values are
+  # stricter but may inconvenience players using menus or command macros.
+  window-seconds: 5
+  maximum: 12
+
+chat-rate:
+  enabled: true
+  # Example: the eighth message inside five seconds is stopped.
+  window-seconds: 5
+  maximum: 7
+
+repeat-message:
+  enabled: true
+  # With 3, the third consecutive normalized copy is blocked. Capital letters
+  # and repeated spaces do not make a message look different to this check.
+  maximum-repeats: 3
+
+advertising:
+  enabled: true
+  # Detects web links, Discord invites, and common domains. It intentionally
+  # avoids blocking ordinary words or version numbers. Trusted advertisers need
+  # essentialsdx.antiabuse.advertising.bypass.
+
+tpa-rate:
+  enabled: true
+  # Stops request notification spam independently from the general command cap.
+  window-seconds: 30
+  maximum: 5
+
+msg-rate:
+  enabled: true
+  # Stops private-message spam independently from public chat.
+  window-seconds: 10
+  maximum: 8
+
+login-command-protection:
+  enabled: true
+  # During the first few seconds after join, only the prefixes below are blocked.
+  # Authentication commands are NOT blocked. This reduces automated server-info
+  # probing while login plugins finish without locking legitimate users out.
+  grace-seconds: 3
+  blocked-prefixes:
+    - "/plugins"
+    - "/pl"
+    - "/version"
+    - "/about"
+
+tab-completion:
+  # Removes namespaced commands (plugin:command) and blocked roots from client
+  # suggestions. Bukkit still performs the real permission check on execution.
+  hide-unauthorized: true
+
+blocked-commands:
+  # These prefixes are always rejected before Bukkit executes them. Keep the
+  # leading slash and lowercase is optional. Be specific: "/example" also matches
+  # "/example something". This is crash/exploit hardening, not an anticheat.
+  - "//calc"
+  - "//eval"
+  - "/bukkit:reload"
+  - "/minecraft:execute run stop"
+
+# Writes privileged EssentialsDX command use to the server console/log with the
+# actor and full command. This is an audit trail; it never silently punishes staff.
+staff-abuse-log: true
+
+# Important scope: this module limits Bukkit chat/commands. Raw network-packet
+# exploits belong in a maintained proxy/firewall/ProtocolLib security plugin;
+# EssentialsDX does not claim packet inspection it cannot safely perform alone.

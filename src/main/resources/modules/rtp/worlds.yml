@@ -1,0 +1,84 @@
+# ============================================================================
+#   _____                         _   _       _     ______  __
+#  | ____|___ ___  ___ _ __  ___| |_(_) __ _| |___|  _ \\ \ /
+#  |  _| / __/ __|/ _ \ '_ \/ __| __| |/ _` | / __| | | | \ V /
+#  | |___\__ \__ \  __/ | | \__ \ |_| | (_| | \__ \ |_| |  | |
+#  |_____|___/___/\___|_| |_|___/\__|_|\__,_|_|___/____/   |_|
+#               ESSENTIALSDX :: RTP WORLD PROFILES
+# ============================================================================
+# Each key below `destinations` is used by /rtp <key>. To add another world:
+# 1. Copy one complete profile.
+# 2. Give it a unique lowercase key, for example resource_world.
+# 3. Set `world` to the exact folder/Bukkit world name loaded by the server.
+# 4. Choose a free menu slot from 0 to 53 and a valid Bukkit Material.
+# 5. Adjust its radius and vertical search range, then run /edx reload.
+# Disabled or missing worlds are hidden from the GUI and rejected by command.
+# Menu capacity is `size` in modules/rtp/menu.yml minus one slot reserved for Close:
+# size 27 allows 26 enabled profiles; size 54 allows 53. Disabled profiles do not count.
+# Enabled profiles count even when their worlds are unloaded or permission-locked.
+# Overlapping requested slots move to a free slot; choose distinct slots for a fixed layout.
+
+destinations:
+  overworld:
+    enabled: true
+    world: world
+    display-name: Overworld
+    permission: ""
+    slot: 20
+    material: GRASS_BLOCK
+    name: "<lime><bold>Oᴠᴇʀᴡᴏʀʟᴅ</bold></lime>"
+    lore:
+      - "<muted>Forests, plains, mountains, and oceans.</muted>"
+      - "<muted>World: <body><world></body></muted>"
+      - "<muted>Radius: <body><minimum>–<maximum> blocks</body></muted>"
+      - ""
+      - "<action>Click to find a safe place to explore</action>"
+    minimum-radius: 500
+    maximum-radius: 5000
+    minimum-y: -63
+    maximum-y: 319
+    maximum-attempts: 24
+    cooldown-seconds: 60
+
+  nether:
+    enabled: true
+    world: world_nether
+    display-name: Nether
+    permission: "essentialsdx.rtp.nether"
+    slot: 22
+    material: NETHERRACK
+    name: "<heading><bold>Nᴇᴛʜᴇʀ</bold></heading>"
+    lore:
+      - "<muted>Searches below the bedrock roof.</muted>"
+      - "<muted>World: <body><world></body></muted>"
+      - "<muted>Radius: <body><minimum>–<maximum> blocks</body></muted>"
+      - ""
+      - "<action>Click to find a safe landing spot</action>"
+      - "<warning>Bring supplies. This world is dangerous.</warning>"
+    minimum-radius: 250
+    maximum-radius: 2500
+    minimum-y: 8
+    maximum-y: 120
+    maximum-attempts: 40
+    cooldown-seconds: 90
+
+  end:
+    enabled: true
+    world: world_the_end
+    display-name: The End
+    permission: "essentialsdx.rtp.end"
+    slot: 24
+    material: END_STONE
+    name: "<aqua><bold>Tʜᴇ Eɴᴅ</bold></aqua>"
+    lore:
+      - "<muted>Finds a safe End island surface.</muted>"
+      - "<muted>World: <body><world></body></muted>"
+      - "<muted>Radius: <body><minimum>–<maximum> blocks</body></muted>"
+      - ""
+      - "<action>Click to explore a safe island</action>"
+    minimum-radius: 500
+    maximum-radius: 5000
+    minimum-y: 1
+    maximum-y: 255
+    maximum-attempts: 64
+    cooldown-seconds: 120

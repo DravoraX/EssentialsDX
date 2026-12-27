@@ -1,0 +1,16 @@
+# +--------------------------------------------------------------------------+
+# |              ESSENTIALSDX :: PRIVATE SPIGOT ACCEPTANCE ADDON              |
+# +--------------------------------------------------------------------------+
+# Test-only; never install on live servers or include in the public plugin.
+name: SpigotRtpAcceptanceFixture
+version: '1.0'
+main: SpigotRtpAcceptanceFixture
+api-version: '1.21'
+depend: [EssentialsDX]
+commands:
+  edxrtpfixture:
+    description: Private fixed-loopback generated-world acceptance control.
+    permission: edxrtpfixture.private
+permissions:
+  edxrtpfixture.private:
+    default: op

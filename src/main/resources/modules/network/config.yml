@@ -1,0 +1,28 @@
+# +--------------------------------------------------------------------------+
+# |                      ESSENTIALSDX :: NETWORK                              |
+# +--------------------------------------------------------------------------+
+# On standalone, route through BungeeCord or Velocity's BungeeCord-compatible
+# plugin messaging. Regional uses only the managed destination map below.
+enabled: true
+commands:
+  server: true
+
+# Standalone only. Keeping this false prevents unknown backend names.
+allow-any-server: false
+# Case-insensitive backend names offered in tab completion and accepted by /server.
+# These are proxy backend identifiers, not public hostnames or socket addresses.
+servers:
+  - lobby
+  - survival
+  - minigames
+
+# Regional only. Each /server alias points to an enabled destination card in
+# modules/multiregion/config.yml. The card's spawn coordinates and permissions
+# apply. The MultiRegionDX SDK selects the appropriate worker for those
+# coordinates and moves the player with its normal transfer safeguards.
+# Use lowercase alias IDs with letters, digits, underscores or hyphens.
+# The standalone servers list and allow-any-server do not apply on Regional.
+# To offer /server lobby, replace {} with the following map:
+# regional-destinations:
+#   lobby: eu-overworld
+regional-destinations: {}

@@ -1,0 +1,9 @@
+{
+  "id": "essentialsdx-vanish",
+  "name": "EssentialsDX Network Vanish",
+  "version": "${version}",
+  "description": "Applies committed EssentialsDX staff visibility on Velocity.",
+  "authors": ["DravoraX"],
+  "dependencies": [{"id": "packetevents", "optional": false}],
+  "main": "com.dravorax.essentialsdx.vanishproxy.VanishProxy"
+}

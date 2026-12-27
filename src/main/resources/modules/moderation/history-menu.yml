@@ -1,0 +1,84 @@
+# +--------------------------------------------------------------------------+
+# |              ESSENTIALSDX :: PUNISHMENT HISTORY                          |
+# +--------------------------------------------------------------------------+
+# /history <player> and /warnings <player> open this read-only GUI for players.
+# Console still receives a text audit trail. Each record shows who acted, when,
+# why, for how long, when it ends, evidence, and whether it is active/revoked.
+title: "<title><bold>Hɪsᴛᴏʀʏ</bold></title> <title>·</title> <title><player></title>"
+audit-title: "<title><bold>Aᴜᴅɪᴛ Aʀᴄʜɪᴠᴇ</bold></title> <title>·</title> <title><player></title>"
+# Shown on archived records in /history <player> all. Text placeholders are
+# escaped, so a staff-supplied reason cannot inject formatting or click actions.
+archive-lore:
+  - ""
+  - "<orange><bold>ᴀʀᴄʜɪᴠᴇ ᴀᴜᴅɪᴛ</bold></orange>"
+  - "<muted>Archived by:</muted> <body><staff></body>"
+  - "<muted>Archived on:</muted> <body><date></body>"
+  - "<muted>Reason:</muted> <body><reason></body>"
+  - "<muted>Reference: <reference></muted>"
+warnings-title: "<title><bold>Wᴀʀɴɪɴɢs</bold></title> <title>·</title> <title><player></title>"
+size: 54
+fill-unused-slots: false
+
+# Deliberately spaced blocks are easier to scan than 45 tightly packed records.
+# Add more slot numbers if you prefer a denser page.
+content-slots: [10, 12, 14, 16, 28, 30, 32, 34]
+
+filler-material: GRAY_STAINED_GLASS_PANE
+filler-name: " "
+
+overview-slot: 4
+overview-material: PLAYER_HEAD
+overview-name: "<body><bold><player></bold></body>"
+overview-lore:
+  - "<muted>Total records:</muted> <body><records></body>"
+  - "<muted>Currently active:</muted> <red><active></red>"
+  - "<muted>Page:</muted> <body><page>/<pages></body>"
+
+empty-slot: 22
+empty-material: LIME_STAINED_GLASS_PANE
+empty-name: "<lime><bold>Nᴏ Vɪsɪʙʟᴇ Rᴇᴄᴏʀᴅs</bold></lime>"
+empty-lore:
+  - "<muted>No matching records in this view.</muted>"
+  - "<muted>Authorized staff can review archived history.</muted>"
+
+# Color is supported by a written STATUS line too, so meaning never depends on
+# color alone. Change materials freely using Bukkit Material names.
+status-materials:
+  active: RED_CONCRETE
+  expired: ORANGE_CONCRETE
+  revoked: LIME_CONCRETE
+  recorded: YELLOW_CONCRETE
+  # Regional audit outcomes. Pending and uncertain entries remain visible for review.
+  pending: ORANGE_CONCRETE
+  dispatched: RED_CONCRETE
+  aborted: GRAY_CONCRETE
+  uncertain: YELLOW_CONCRETE
+
+record-name: "<red><bold><type></bold></red> <muted>#<id></muted>"
+record-lore:
+  - "<muted>Status:</muted> <body><status></body>"
+  - ""
+  - "<muted>Staff:</muted> <body><staff></body>"
+  - "<muted>Issued:</muted> <body><date></body>"
+  - "<muted>Duration:</muted> <body><duration></body>"
+  - "<muted>Ends:</muted> <body><ends></body>"
+  - ""
+  - "<muted>Reason:</muted> <body><reason></body>"
+  - "<muted>Evidence:</muted> <body><evidence></body>"
+
+# IP hashes can help senior audit staff correlate abuse, but they are hidden by
+# default because even a one-way identifier is sensitive operational data.
+show-ip-hash: false
+
+previous-slot: 45
+previous-material: ARROW
+previous-name: "<aqua><bold>← Pʀᴇᴠɪᴏᴜs</bold></aqua>"
+previous-lore: ["<muted>Open page <page> of <pages>.</muted>"]
+close-slot: 49
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted><bold>Cʟᴏsᴇ</bold></muted>"
+close-lore: ["<muted>Page <page> of <pages>.</muted>"]
+next-slot: 53
+next-material: ARROW
+next-name: "<aqua><bold>Nᴇxᴛ →</bold></aqua>"
+next-lore: ["<muted>Open page <page> of <pages>.</muted>"]

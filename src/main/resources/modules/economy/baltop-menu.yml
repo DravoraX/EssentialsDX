@@ -1,0 +1,75 @@
+# +--------------------------------------------------------------------------+
+# |                 ESSENTIALSDX :: BALANCE LEADERBOARD                       |
+# +--------------------------------------------------------------------------+
+# /baltop opens this read-only menu. false restores the chat leaderboard.
+# Console always receives chat. /baltop chat also works for players.
+enabled: true
+# Concurrent openings share a read. Page buttons do NOT query the database again.
+# Reopen /baltop after the cache expires to refresh. economy/config.yml -> baltop-size limits 1..100 rows.
+# Keep a snapshot this many seconds per server/worker (0-60). Set 0 to refresh
+# on every new opening once any current read finishes.
+cache-seconds: 5
+# External Vault providers without a top-accounts API show the unavailable card;
+# this plugin never scans every offline player to invent an external leaderboard.
+size: 54
+title: "<title><bold>Bᴀʟᴀɴᴄᴇ Tᴏᴘ</bold> · <page>/<pages></title>"
+# Native DIALOG mode uses a compact ranking with one row per player.
+# The chest layout below remains available. Dialog page size is 1–12.
+dialog-page-size: 6
+dialog-row: "<muted>#<position></muted>  <body><player></body>  ·  <body><balance></body>"
+dialog-empty: "<muted>No ranked balances yet.</muted>"
+# Zero-based slots: 0..8 first row, 9..17 second row. Keep space between cards.
+# Shrinking the menu safely relocates footer controls and removes invalid slots.
+content-slots: [10, 12, 14, 16, 28, 30, 32, 34]
+filler-enabled: false
+filler-material: GRAY_STAINED_GLASS_PANE
+filler-name: " "
+
+overview-slot: 4
+overview-material: GOLD_INGOT
+overview-name: "<aqua><bold>Nᴇᴛᴡᴏʀᴋ Wᴇᴀʟᴛʜ</bold></aqua>"
+overview-lore:
+  - "<muted>Provider</muted> <body><provider></body>"
+  - "<muted>Listed accounts</muted> <lime><entries></lime>"
+  - ""
+  - "<muted>Highest balances first. Read-only snapshot.</muted>"
+  - "<muted>Reopen to view the latest available snapshot.</muted>"
+# Offline accounts still show names and balances. Online skins are copied on
+# their owning region, without network lookups. Unavailable skins stay generic.
+player-heads: true
+entry-material: PLAYER_HEAD
+# Optional Mojang texture hash/HTTPS texture URL overrides online player skins.
+entry-texture: ""
+entry-name: "<aqua>#<position></aqua> <body><bold><player></bold></body>"
+entry-lore:
+  - "<muted>Bᴀʟᴀɴᴄᴇ</muted>"
+  - "<lime><bold><balance></bold></lime>"
+  - ""
+  - "<muted>Rank <body>#<position></body> in this provider's list.</muted>"
+  - "<muted>Information only · no click action</muted>"
+previous-slot: 45
+previous-material: ARROW
+previous-name: "<aqua><bold>← Pʀᴇᴠɪᴏᴜs</bold></aqua>"
+previous-lore: ["<muted>View the preceding ranks.</muted>"]
+close-slot: 49
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted><bold>Cʟᴏsᴇ</bold></muted>"
+close-lore: ["<muted>Return to your game.</muted>"]
+next-slot: 53
+next-material: ARROW
+next-name: "<aqua><bold>Nᴇxᴛ →</bold></aqua>"
+next-lore: ["<muted>View the following ranks.</muted>"]
+empty-material: PAPER
+empty-name: "<orange><bold>Nᴏ Rᴀɴᴋɪɴɢ Aᴠᴀɪʟᴀʙʟᴇ</bold></orange>"
+empty-lore:
+  - "<muted>No accounts returned by this provider.</muted>"
+  - "<muted>External Vault providers may not offer rankings.</muted>"
+loading-title: "<title><bold>Lᴏᴀᴅɪɴɢ Bᴀʟᴀɴᴄᴇs</bold></title>"
+loading-material: CLOCK
+loading-name: "<aqua>Fᴇᴛᴄʜɪɴɢ Lᴇᴀᴅᴇʀʙᴏᴀʀᴅ</aqua>"
+loading-lore: ["<muted>You can close this menu at any time.</muted>"]
+busy-message: "<orange>Leaderboard busy. Please try again shortly.</orange>"
+# NONE disables this sound. Volume 0..2; pitch 0.5..2. No repeating animations.
+open-sound: "minecraft:block.note_block.chime"
+sound-volume: 0.4
+sound-pitch: 1.15

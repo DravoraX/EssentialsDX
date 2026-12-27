@@ -1,0 +1,127 @@
+# +--------------------------------------------------------------------------+
+# |                 ESSENTIALSDX :: PUNISH MENU                              |
+# +--------------------------------------------------------------------------+
+# The GUI has three deliberate steps: category, exact violation, confirmation.
+# Rose means enforcement, aqua means navigation, and lime means forward
+# progress. Every color also has a written label for accessibility.
+title-categories: "<title><bold>Pᴜɴɪsʜ</bold></title> <title>·</title> <title><player></title>"
+title-reasons: "<title><bold><category></bold></title> <title>·</title> <title><player></title>"
+title-confirm: "<title><bold>Cᴏɴғɪʀᴍ</bold></title> <title>·</title> <title><player></title>"
+# Regional shows this title while fetching the target's history or reviewing an action.
+# <step> is the loading activity and <player> is the target's name.
+title-loading: "<title><bold><step></bold> · <player></title>"
+size: 54
+fill-unused-slots: false
+
+filler-material: GRAY_STAINED_GLASS_PANE
+filler-name: " "
+reason-slots: [10, 12, 14, 16, 28, 30, 32, 34]
+
+target-slot: 4
+target-material: PLAYER_HEAD
+target-name: "<body><bold><player></bold></body>"
+target-lore:
+  - "<muted>Existing records:</muted> <body><records></body>"
+  - "<muted>Current selection:</muted> <orange><selection></orange>"
+  - "<muted>Step <step> of 3</muted>"
+
+step-slot: 40
+step-material: COMPASS
+step-name: "<lime><bold>Sᴛᴇᴘ <step>/<total></bold></lime>"
+step-lore:
+  - "<muted><instruction></muted>"
+  - "<muted>No action occurs before confirmation.</muted>"
+
+empty-slot: 22
+empty-material: BARRIER
+empty-name: "<red><bold>Nᴏ Oᴘᴛɪᴏɴs</bold></red>"
+empty-lore: ["<muted>No enabled punishment is available to your role.</muted>"]
+
+categories:
+  # Set enabled: false to hide a category. permission may be blank for everyone.
+  CHAT:
+    enabled: true
+    permission: "essentialsdx.command.punish"
+    slot: 19
+    material: WRITABLE_BOOK
+    name: "<aqua><bold>Cʜᴀᴛ</bold></aqua>"
+    lore:
+      - "<muted>Spam, harassment, advertising, slurs,</muted>"
+      - "<muted>toxicity, flooding, and filter bypass.</muted>"
+      - ""
+      - "<lime>Click to inspect chat actions.</lime>"
+  BAN:
+    enabled: true
+    permission: "essentialsdx.command.punish"
+    slot: 21
+    material: IRON_BARS
+    name: "<red><bold>Bᴀɴ</bold></red>"
+    lore:
+      - "<muted>Cheating, griefing, scams, exploits,</muted>"
+      - "<muted>bug abuse, evasion, and repeat abuse.</muted>"
+      - ""
+      - "<lime>Click to inspect ban actions.</lime>"
+  BLACKLIST:
+    enabled: true
+    permission: "essentialsdx.punish.admin"
+    slot: 23
+    material: WITHER_SKELETON_SKULL
+    name: "<red><bold>Bʟᴀᴄᴋʟɪsᴛ</bold></red>"
+    lore:
+      - "<muted>Permanent network exclusion for the</muted>"
+      - "<muted>most severe security or safety abuse.</muted>"
+      - ""
+      - "<red>Senior staff only.</red>"
+  ADMIN:
+    enabled: true
+    permission: "essentialsdx.punish.admin"
+    slot: 25
+    material: COMMAND_BLOCK
+    name: "<lime><bold>Aᴅᴍɪɴ+</bold></lime>"
+    lore:
+      - "<muted>Staff abuse, privacy violations, and</muted>"
+      - "<muted>other protected internal actions.</muted>"
+      - ""
+      - "<red>Senior staff only.</red>"
+
+preview-slot: 22
+preview-material: BOOK
+preview-name: "<aqua><bold>Rᴇᴠɪᴇᴡ Aᴄᴛɪᴏɴ</bold></aqua>"
+preview-lore:
+  - "<muted>Player:</muted> <body><player></body>"
+  - "<muted>Category:</muted> <body><category></body>"
+  - "<muted>Action:</muted> <body><type></body>"
+  - "<muted>Duration:</muted> <body><duration></body>"
+  - ""
+  - "<muted>Reason recorded:</muted>"
+  - "<body><reason></body>"
+
+confirm-slot: 30
+confirm-material: RED_CONCRETE
+confirm-name: "<red><bold>Aᴘᴘʟʏ & Rᴇᴄᴏʀᴅ</bold></red>"
+confirm-lore:
+  - "<muted>Apply <body><type></body> to <body><player></body>.</muted>"
+  - "<muted>Duration:</muted> <body><duration></body>"
+  - ""
+  - "<red>This creates a permanent audit record.</red>"
+
+cancel-slot: 32
+cancel-material: ORANGE_DYE
+cancel-name: "<orange><bold>← Cʜᴀɴɢᴇ Rᴇᴀsᴏɴ</bold></orange>"
+cancel-lore: ["<muted>Return without applying anything.</muted>"]
+back-slot: 48
+back-material: ARROW
+back-name: "<aqua><bold>← Cᴀᴛᴇɢᴏʀɪᴇs</bold></aqua>"
+back-lore: ["<muted>Return to category selection.</muted>"]
+close-slot: 49
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted><bold>Cʟᴏsᴇ</bold></muted>"
+close-lore: ["<muted>Exit without applying anything.</muted>"]
+previous-slot: 45
+previous-material: ARROW
+previous-name: "<aqua><bold>← Pʀᴇᴠɪᴏᴜs</bold></aqua>"
+previous-lore: ["<muted>Open page <page> of <pages>.</muted>"]
+next-slot: 53
+next-material: ARROW
+next-name: "<aqua><bold>Nᴇxᴛ →</bold></aqua>"
+next-lore: ["<muted>Open page <page> of <pages>.</muted>"]

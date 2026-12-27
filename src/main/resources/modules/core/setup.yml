@@ -1,0 +1,78 @@
+# +--------------------------------------------------------------------------+
+# |                      ESSENTIALSDX :: OWNER SETUP                         |
+# +--------------------------------------------------------------------------+
+# Open with /edx setup (essentialsdx.command.essentialsdx + essentialsdx.admin.setup).
+# Choices are a temporary draft. Nothing changes until the owner reviews/applies.
+# Closing the wizard discards the draft. It never grants permissions to players.
+# Spawn positions are captured where the owner stands when clicking the button.
+# RTP uses existing profiles in modules/rtp/worlds.yml. Selecting a loaded world
+# also updates that profile's safe vertical search range and enables the profile.
+# An economy provider change is written to disk but REQUIRES A FULL RESTART.
+# Opening reads and validates all managed YAML on a worker, without applying it.
+# Existing unapplied file edits appear by PATH in Review (secrets are not shown).
+# Confirm applies those edits together with your draft. Edit files BEFORE opening.
+# If a file changes afterward, save is refused; reopen to review the new version.
+# Malformed YAML leaves the current working configuration active.
+# Reviewed settings and captured spawns share a crash-recovery decision in
+# recovery/file-transactions.sqlite. An interrupted uncommitted save is undone
+# before startup loads files; a committed save is finished. Conflicting manual
+# edits stop recovery instead of being overwritten. If a save says NOT CONFIRMED,
+# stop, back up the whole plugin folder including recovery/, and restart.
+# Never delete the journal or upload it publicly: it may contain private settings.
+# A changed storage.file path must be applied/restarted before saving new spawns.
+# False leaves breathing room; true restores the older glass-filled background.
+fill-unused-slots: false
+title: "<title><bold>EssentialsDX</bold></title><title> · Sᴇᴛᴜᴘ</title>"
+header: "<heading><bold><section></bold></heading>"
+header-lore:
+  - "<muted>Choose a section, then review your changes.</muted>"
+  - "<muted>Nothing is saved until you confirm.</muted>"
+  - "<lime>Draft changes: <count></lime>"
+spawn-name: "<green><bold>Sᴘᴀᴡɴ Lᴏᴄᴀᴛɪᴏɴs</bold></green>"
+spawn-lore: ["<muted>Regular spawn, first join, and returning players.</muted>"]
+rtp-name: "<lime><bold>Rᴀɴᴅᴏᴍ Tᴇʟᴇᴘᴏʀᴛ</bold></lime>"
+rtp-lore: ["<muted>Connect world profiles to your loaded worlds.</muted>"]
+economy-name: "<aqua><bold>Eᴄᴏɴᴏᴍʏ</bold></aqua>"
+economy-lore: ["<muted>Built-in or automatic Vault provider selection.</muted>", "<red>Requires restart.</red>"]
+modules-name: "<green><bold>Mᴏᴅᴜʟᴇs</bold></green>"
+modules-lore: ["<body>Select the features this server needs.</body>", "<lime>Then click Review & Save to activate them.</lime>", "<muted>Enabling a module does not grant player permissions.</muted>"]
+# Modules are paginated with eight spaced cards; new modules never overflow.
+previous-name: "<aqua><bold>← Pʀᴇᴠɪᴏᴜs Mᴏᴅᴜʟᴇs</bold></aqua>"
+previous-lore: ["<muted>Keep this draft and view the previous page.</muted>"]
+next-name: "<lime><bold>Nᴇxᴛ Mᴏᴅᴜʟᴇs →</bold></lime>"
+next-lore: ["<muted>Keep this draft and view more modules.</muted>"]
+appearance-name: "<lime><bold>Aᴘᴘᴇᴀʀᴀɴᴄᴇ</bold></lime>"
+appearance-lore: ["<muted>Small caps, sounds, and brand colors.</muted>"]
+review-name: "<lime><bold>Rᴇᴠɪᴇᴡ & Sᴀᴠᴇ</bold></lime>"
+review-lore: ["<body>Your selections are not active yet.</body>", "<lime>Click here, then Apply on the next screen.</lime>"]
+apply-name: "<lime><bold>Aᴘᴘʟʏ Rᴇᴠɪᴇᴡᴇᴅ Cʜᴀɴɢᴇs</bold></lime>"
+apply-lore: ["<muted>Creates a verified last-good configuration backup.</muted>", "<orange>Startup-only settings wait for restart.</orange>"]
+back-name: "<aqua><bold>Bᴀᴄᴋ</bold></aqua>"
+back-lore: ["<muted>Keep the draft and return.</muted>"]
+cancel-name: "<red><bold>Dɪsᴄᴀʀᴅ Dʀᴀғᴛ</bold></red>"
+cancel-lore: ["<muted>Close without saving.</muted>"]
+templates-name: "<aqua><bold>Pᴇʀᴍɪssɪᴏɴ Tᴇᴍᴘʟᴀᴛᴇs</bold></aqua>"
+templates-lore: ["<muted>Review the exact LuckPerms nodes.</muted>", "<muted>Creates NEW groups only; assigns no players.</muted>"]
+
+# Templates are reviewed/applied separately from the settings draft.
+# Keep groups prefixed edx- to avoid modifying your existing rank groups.
+# Only exact EssentialsDX permission nodes are allowed, never broad wildcards.
+# Edit these lists BEFORE opening /edx setup. Existing groups are not overwritten.
+permission-templates:
+  player:
+    group: edx-player
+    nodes: [essentialsdx.command.help, essentialsdx.command.rules, essentialsdx.command.spawn,
+            essentialsdx.command.home, essentialsdx.command.sethome, essentialsdx.command.delhome,
+            essentialsdx.command.warp, essentialsdx.command.tpa, essentialsdx.command.balance,
+            essentialsdx.command.pay, essentialsdx.command.sell]
+  helper:
+    group: edx-helper
+    nodes: [essentialsdx.role.helper, essentialsdx.command.punish, essentialsdx.command.history,
+            essentialsdx.punish.action.warn, essentialsdx.punish.action.temp_mute,
+            essentialsdx.command.staffchat, essentialsdx.staffchat.receive]
+  moderator:
+    group: edx-moderator
+    nodes: [essentialsdx.role.moderator, essentialsdx.command.punish, essentialsdx.command.history,
+            essentialsdx.punish.action.warn, essentialsdx.punish.action.kick,
+            essentialsdx.punish.action.temp_mute, essentialsdx.punish.action.temp_ban,
+            essentialsdx.command.staffchat, essentialsdx.staffchat.receive]

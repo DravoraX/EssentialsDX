@@ -1,0 +1,59 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: CASE DESK                              |
+# |             REPORT -> REVIEW -> EVIDENCE -> AUDITED OUTCOME                |
+# +--------------------------------------------------------------------------+
+# Reports are allegations. Staff should review the evidence before deciding
+# whether to use the server's separate punishment tools.
+# This feature also needs modules/moderation/config.yml -> enabled: true.
+enabled: true
+
+# Each sender may submit up to maximum successful reports in any rolling window.
+# Example: with these values the fourth report inside 60 seconds is declined.
+# Closing a case or reconnecting does not refund a slot. The limit survives
+# restart and does not count invalid reports. The general command limit is separate.
+report-rate-limit:
+  maximum: 3 # Whole number from 1 to 100.
+  window-seconds: 60 # Whole number from 1 to 86400.
+# Older files may still contain report-cooldown-seconds. It supplies the window
+# only when report-rate-limit.window-seconds is absent.
+
+# Commands (all permissions default to OP, including /report):
+# /report <known-player> <reason of 8..1000 characters>
+#   Grant essentialsdx.command.report to the player roles allowed to report.
+# /cases list [page] -- 10 open cases per page, newest first.
+# /reports or /cases (no arguments) -- configurable staff inbox; see case-menu.yml.
+# /cases gui [page] [open|closed|all] -- GUI filters, full audit/text paging,
+# reviewed claim/note/evidence/appeal/close/reopen actions; no automatic punishment.
+# /cases view <full-case-UUID> -- current details; no evidence links are fetched.
+# /cases audit <UUID> -- latest 20 audit events, including previous edits.
+# /cases assign <UUID> [staff-UUID] -- omit staff UUID to assign yourself.
+# /cases note <UUID> <note> -- add context without changing the original report.
+# /cases evidence <UUID> <evidence link or notes> -- up to 2000 characters.
+# /cases appeal <UUID> <appeal reference or link>
+# /cases close <UUID> <audit reason>
+# /cases reopen <UUID> <audit reason>
+# Reading requires essentialsdx.command.cases. Edits ALSO require
+# essentialsdx.cases.manage. No command deletes a case or its audit trail.
+# Include the case UUID in /punish evidence to cross-reference a punishment;
+# case closure does not revoke a punishment (use /unban or /unmute with a reason).
+# Case/report arguments are redacted in EssentialsDX command-spy and staff logs.
+# Minecraft, proxies and other plugins may still log commands independently.
+# Use private reference IDs instead of secrets in commands; secure server logs.
+#
+# Storage: local SQLite alongside the configured legacy moderation-file, with
+# '.sqlite' appended. The current state and its audit event commit together.
+# Existing moderation YAML is backed up and imported once, never overwritten.
+# Back up the standalone database with the server stopped. Include any
+# remaining -wal and -shm siblings. Keep each SQLite database on its server.
+# Regional workers store cases and audit events in the shared MultiRegionDX
+# PostgreSQL configuration. Existing standalone SQLite cases are not imported
+# into the network. Back up your network database with the normal PostgreSQL
+# backup workflow. Keep the same report limit on each worker.
+#
+# Discord notices: enable modules/discord/config.yml, configure your webhook,
+# then enable events.cases and/or events.punishments there. Only opaque record
+# IDs and action types are sent. Evidence, reporter/staff names and IP data are
+# never sent. Eligible moderation/case notices use the durable, retryable local
+# outbox; the database is the audit authority. Real-channel delivery acceptance
+# remains separate. The Regional case desk does not publish Discord notices.
+# Public chat/presence notices are intentionally memory-only.

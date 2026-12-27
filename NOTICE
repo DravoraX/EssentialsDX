@@ -1,0 +1,17 @@
+EssentialsDX
+Copyright (C) 2026 DravoraX
+
+EssentialsDX is an independent implementation distributed under GPL-3.0-only.
+
+Behavioral and architectural research referenced:
+
+* EssentialsX, Copyright Essentials Team and contributors, GPL-3.0-only.
+  https://github.com/EssentialsX/Essentials
+* zEssentials, Copyright Maxlego08 and contributors, CC BY-NC-ND 4.0.
+  https://github.com/Maxlego08/zEssentials
+
+No zEssentials source code is copied or adapted. Its no-derivatives license is the
+reason EssentialsDX uses an independently written implementation.
+
+Bundled runtime libraries and their notices are documented in THIRD_PARTY_NOTICES.md.
+

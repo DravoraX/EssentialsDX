@@ -1,0 +1,33 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: COUNTDOWN                              |
+# +--------------------------------------------------------------------------+
+# /countdown 20 displays 20..0. /countdown uses default-seconds below.
+# /countdown cancel cancels the current timer. Permission: essentialsdx.command.countdown.
+# This is ONLY a visual countdown: it never restarts or executes commands.
+# One countdown at a time prevents staff overwriting each other's titles.
+enabled: true
+commands:
+  countdown: true
+default-seconds: 20
+maximum-seconds: 300
+# ALL = currently online players; SELF = the invoking player (not console).
+# Optional recipient permission is checked again on each player's owning region.
+audience: ALL
+audience-permission: ""
+# Time uses a monotonic clock. Lag skips stale numbers instead of extending time
+# or replaying a burst. Reload, sender disconnect/permission loss, cancel, or
+# shutdown invalidates pending feedback. New joiners see subsequent numbers.
+title: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold><seconds></bold></gradient>"
+complete-title: "<lime><bold>0</bold></lime>"
+subtitle: "<body>Gᴇᴛ Rᴇᴀᴅʏ</body>"
+# No fade-in per step, preventing blinking. 20 ticks = 1 second.
+stay-ticks: 25
+fade-out-ticks: 5
+# Sound only for the last N seconds. NONE disables either sound.
+sound-final-seconds: 5
+sound: "minecraft:block.note_block.hat"
+complete-sound: "minecraft:block.note_block.chime"
+volume: 0.4
+pitch: 1.2
+busy-message: "<orange>A countdown is already running.</orange> <muted>Use /countdown cancel first.</muted>"
+cancelled-message: "<orange>Cᴏᴜɴᴛᴅᴏᴡɴ Cᴀɴᴄᴇʟʟᴇᴅ</orange>"

@@ -1,0 +1,30 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: JOIN + QUIT                            |
+# +--------------------------------------------------------------------------+
+# Join/quit presentation. Rank placeholders are supplied through PlaceholderAPI
+# when it is installed; the base templates remain useful without it.
+enabled: true
+join-message: "<green>+ <player></green> <muted>joined the server.</muted>"
+quit-message: "<red>− <player></red> <muted>left the server.</muted>"
+first-join-message: "<lime><bold>Wᴇʟᴄᴏᴍᴇ!</bold></lime> <body><player></body> <muted>joined for the first time.</muted>"
+silent-permission: "essentialsdx.joinquit.silent"
+# Empty string disables the sound. Namespaced Bukkit sound keys are accepted.
+join-sound: "minecraft:block.note_block.pling"
+join-sound-volume: 0.55
+join-sound-pitch: 1.2
+# Opens welcome-menu.yml only for a genuinely new profile.
+welcome-gui: true
+
+tutorial:
+  # Lines are sent once on first join, independently of the welcome inventory.
+  enabled: true
+  lines:
+    - "<orange><bold>Gᴇᴛᴛɪɴɢ Sᴛᴀʀᴛᴇᴅ</bold></orange> <muted>Use <body>/sethome</body> to save your base.</muted>"
+    - "<lime><bold>Tʀᴀᴠᴇʟ</bold></lime> <muted>Open <body>/warps</body> or request <body>/tpa</body>.</muted>"
+    - "<green><bold>Sᴀғᴇᴛʏ</bold></green> <muted>Read <body>/rules</body> before playing.</muted>"
+
+join-effect:
+  # Particle uses a Bukkit Particle enum name and count is bounded.
+  enabled: true
+  particle: HAPPY_VILLAGER
+  count: 18

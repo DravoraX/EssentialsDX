@@ -1,0 +1,33 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: MAINTENANCE                             |
+# +--------------------------------------------------------------------------+
+# enabled controls this MODULE, not whether maintenance is currently ON.
+# /maintenance on/off persists the active state and an immutable audit.
+# Standalone uses modules/maintenance/data/access.sqlite. Regional shares the
+# state and command allowlist in PostgreSQL across participating workers.
+# Each store starts OFF. Its state survives a restart.
+# Existing players stay online. New logins need an explicitly allowed IGN or UUID
+# while maintenance is ON. Verified MultiRegionDX handoffs continue.
+# Console can always /maintenance off; a player must explicitly allow themselves first.
+# No async permission-provider calls occur during pre-login, so OP/LuckPerms alone
+# does NOT bypass maintenance. Use /maintenance allow Alex (durable and audited).
+# /maintenance remove Alex removes the command-saved name; /maintenance list shows
+# those names. No UUID lookup, first join or external API is required.
+# Names are case-insensitive and follow that IGN, not the account after a rename.
+# Remove old names after renames: another account could later claim the same IGN.
+# Use optional UUID entries only if you want permanent account-based access.
+# Offline/proxy servers must be secured; this does not authenticate a supplied name.
+enabled: true
+commands:
+  maintenance: true
+# Optional file-based names, e.g. ["Alex", "YourName"].
+# Use /edx reload on Standalone. Align local lists across Regional workers and
+# restart each one. If PostgreSQL cannot be checked, fresh Regional logins without
+# a local file entry are paused until the service can verify access.
+# A file-based entry must be removed HERE; /maintenance remove edits saved commands only.
+allowed-names: []
+# Optional legacy/stable account access; not needed for name-based setup.
+allowed-uuids: []
+login-message: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Mᴀɪɴᴛᴇɴᴀɴᴄᴇ</bold></gradient><newline><muted><reason></muted><newline><body>Please try again later.</body>"
+# Disabling the module suspends enforcement but does not delete saved state/audits.
+# Re-enable it only after reviewing /maintenance status from console.

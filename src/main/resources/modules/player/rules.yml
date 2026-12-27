@@ -1,0 +1,9 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: RULES                               |
+# +--------------------------------------------------------------------------+
+# /rules renders this title followed by every MiniMessage line in order.
+title: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Sᴇʀᴠᴇʀ Rᴜʟᴇs</bold></gradient>"
+lines:
+  - "<muted>1.</muted> <body>Respect every player.</body>"
+  - "<muted>2.</muted> <body>No cheating, exploiting, or malicious automation.</body>"
+  - "<muted>3.</muted> <body>Keep chat safe and appropriate.</body>"

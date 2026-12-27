@@ -1,0 +1,106 @@
+# +--------------------------------------------------------------------------+
+# |                     ESSENTIALSDX :: DISCORD                               |
+# |                  PRIVATE BY DEFAULT - OUTBOUND ONLY                       |
+# +--------------------------------------------------------------------------+
+# Optional Minecraft -> Discord notifications. No bot, additional plugin, or
+# DiscordSRV is required. This module cannot receive Discord messages, run
+# commands, link accounts, or synchronize roles. See docs/DISCORD.md.
+#
+# Setup: in YOUR Discord text channel, open Edit Channel -> Integrations ->
+# Webhooks, create a webhook, and copy its URL below. Tell players which public
+# events you are forwarding before enabling them. Do not enable duplicate chat
+# relays here and in DiscordSRV together.
+enabled: false
+
+# SECRET: anyone who knows this URL can post to the channel. Never paste it in
+# public support messages, screenshots, Git, or bug reports. Configuration
+# backups contain this secret too: restrict their filesystem permissions.
+# Accepted forms (replace both placeholders with values from Discord):
+#   https://discord.com/api/webhooks/ID/TOKEN
+#   https://discord.com/api/v10/webhooks/ID/TOKEN
+# Only discord.com HTTPS URLs work. No custom hosts, ports, queries, or redirects.
+# Leave empty while disabled. Rotate/delete the webhook in Discord if leaked.
+webhook-url: ''
+
+# Label shown in your notification formats; useful for separate network servers.
+server-name: 'Survival'
+
+events:
+  # Moderation notifications contain only record IDs and action types. No player,
+  # reporter, staff, IP, reason, evidence or appeal data is forwarded.
+  # These use the durable moderation outbox below, not the public chat queue.
+  # Enable BEFORE the action: enabling does not replay historical punishments.
+  cases: false
+  punishments: false
+  # Public AsyncPlayerChatEvent only. Players ALSO need the explicit permission
+  # essentialsdx.discord.relay (default false, even for operators).
+  # /msg, /reply, staff chat, cancelled chat, vanished players and silent players
+  # are not relayed. If another plugin repurposes this event for private/local
+  # channels, keep this false until you have verified that integration yourself.
+  chat: false
+  # Join/quit need the switch below, not the chat relay permission. Hidden,
+  # silent, vanished, or suppressed (null message) joins/quits are not relayed.
+  join: false
+  quit: false
+
+formats:
+  # Discord Markdown, not Minecraft MiniMessage. Available tokens: {server},
+  # {player}, {message}. Player text is escaped, not evaluated as a new template.
+  # Use a YAML block (|-) for multiple lines. Maximum format length: 1200.
+  # Mentions, role pings and @everyone are ALWAYS disabled, including in formats.
+  # Link previews are suppressed. Unicode icons/small caps are optional.
+  chat: '**{server}** · **{player}** › {message}'
+  join: '🟢 **{player}** joined **{server}**.'
+  quit: '🔴 **{player}** left **{server}**.'
+
+# +--------------------------------------------------------------------------+
+# |                   MODERATION :: DURABLE OUTBOX                           |
+# +--------------------------------------------------------------------------+
+# Cases/punishments/revocations save their notice with the local audit in ONE
+# SQLite transaction. Pending notices survive restart; no player names, reasons,
+# evidence, IPs or webhook credentials are stored in the outbox content.
+# Notification delivery is NOT exactly once: a crash/timeout after Discord
+# receives a notice can lead to a duplicate retry. Compare the visible notice ID.
+moderation-outbox:
+  # Total retained pending notices across all webhook routes, 1..10000. If full,
+  # new notices are counted as discarded; moderation itself still commits.
+  capacity: 1000
+  # 60..604800 seconds (one week); default one day. Expired entries are removed
+  # and counted, but punishment/case audit records are NEVER deleted by this.
+  retention-seconds: 86400
+  # 1..100 attempts INCLUDING the first. Retries/backoff survive restarts.
+  # Network uncertainty, HTTP 408/429 and 5xx retry with bounded backoff.
+  max-attempts: 12
+# Disable an event to pause its pending sends. Re-enable before expiry to resume.
+# Changing the webhook URL NEVER reroutes old notices to the new destination.
+# HTTP 401/403/404 persistently blocks that URL, even across restarts/reloads.
+# Fix the Discord issue and configure a NEW webhook; old notices expire locally.
+# /edx debug shows queued/delivered/discarded/retry/blocked aggregate counters.
+# The worker checks idle enabled queues every 5s, disabled queues every 30s;
+# it observes config changes within about 1s. An in-flight send cannot be recalled.
+
+delivery:
+  # PUBLIC chat/join/quit use the memory-only queue below. The durable moderation
+  # worker shares only the interval/timeout settings, not queue age/retry limits.
+  # Maximum waiting messages, 1..1000. One request may also be in flight.
+  # On overload the new message is discarded; game threads never wait for HTTP.
+  queue-capacity: 200
+  # Locally enforced gap, 250..60000 ms; this is NOT a promised Discord limit.
+  # Discord's Retry-After and exhausted rate-limit headers can extend the gap.
+  minimum-interval-millis: 1000
+  # Connection/request timeout, 1..30 seconds, on an independent worker only.
+  request-timeout-seconds: 5
+  # Only explicit HTTP 429 responses are retried, 0..3 times. Network failures
+  # and server errors are NOT retried because delivery could already have happened.
+  max-rate-limit-retries: 2
+  # Stale queued events expire after 5..3600 seconds; no old chat floods later.
+  max-age-seconds: 120
+
+# Public chat/presence reload behavior: validated changes take effect without a restart. An old
+# queue cannot start another send after reload. It closes lazily on the next
+# observed event; an idle worker may remain until then or plugin shutdown.
+# Old queued messages are discarded when that queue next runs or is closed.
+# An already in-flight HTTP request cannot be recalled. Shutdown closes workers.
+# This public relay is best-effort delivery, NOT persistent moderation evidence.
+# HTTP 401/403/404 suspends delivery until configuration is reloaded. Fix the
+# webhook/channel in Discord first. Warnings never print the token or chat text.

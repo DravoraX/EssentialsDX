@@ -1,0 +1,19 @@
+.gradle/
+build/
+.toolchains/
+.runtime-tests/
+upstream/
+*.log
+tools/acceptance/node_modules/
+tools/acceptance/soak-*.jsonl
+private/
+dist/private-obfuscated/
+
+# Local build artifacts, test evidence, and deployment files
+/dist/
+/libs/MultiRegionDX-API-*.jar
+/BuildTools.log.txt
+/tools/acceptance/*.jsonl
+/tools/acceptance/*-before.yml
+/docs/SWORDSMP_RANK_PERMISSIONS.md
+/docs/swordsmp-rank-policy.json

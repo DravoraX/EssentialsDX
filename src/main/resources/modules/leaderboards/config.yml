@@ -1,0 +1,28 @@
+# ┌─────────────────────────────────────┐
+# │  ESSENTIALSDX  /  LEADERBOARDS       │
+# └─────────────────────────────────────┘
+# /leaderboards opens the category picker. /leaderboards <category> opens a board.
+# Grant essentialsdx.command.leaderboards to groups allowed to see rankings.
+enabled: true
+commands:
+  leaderboards: true
+
+# Every category counts toward its own board. A disabled activity category stops
+# collecting new events and keeps its saved totals for when you turn it on again.
+# Balance and playtime use existing EssentialsDX records. The other categories
+# count gameplay after activation. They do not import Minecraft statistic files.
+# Regional boards share totals across workers that use the same PostgreSQL database.
+categories:
+  kills: true
+  deaths: true
+  money: true
+  playtime: true
+  mob-kills: true
+  fish-caught: true
+  animals-bred: true
+
+# Ranked players retained per category, across all pages (1–100).
+rows: 50
+# Seconds between reads for a busy category (5–300). Regional activity also follows
+# the regular profile checkpoints and is saved before an approved worker handoff.
+cache-seconds: 30

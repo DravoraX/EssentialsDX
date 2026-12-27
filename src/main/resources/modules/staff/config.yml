@@ -1,0 +1,40 @@
+# +--------------------------------------------------------------------------+
+# |                        ESSENTIALSDX :: STAFF                              |
+# +--------------------------------------------------------------------------+
+# Staff communication, inspection, and controlled player actions.
+enabled: true
+commands:
+  staffchat: true
+  socialspy: true
+  commandspy: true
+  sudo: true
+  # On Regional, named cameras require a nearby visible player on your worker.
+  # Folia also requires both entities to belong to the same tick region.
+  spectate: true
+  inspect: true
+
+staffchat-prefix: "<red><bold>Sᴛᴀғғ</bold></red> <muted>›</muted>"
+# Spy lines are visible only to enabled staff who have the matching receive permission.
+socialspy-format: "<orange>[Sᴏᴄɪᴀʟ Sᴘʏ]</orange> <muted><sender> → <target>:</muted> <body><message></body>"
+commandspy-format: "<lime>[Cᴏᴍᴍᴀɴᴅ Sᴘʏ]</lime> <muted><player>:</muted> <body>/<command></body>"
+# /sudo runs these commands with the target player's permissions. Keep this
+# list limited to commands that are safe to delegate. Use exact, lowercase
+# namespaced labels. An unqualified input such as ping resolves to essentialsdx:ping.
+# Set [] to deny every sudo dispatch. On Regional workers, use primary
+# EssentialsDX command labels and keep the target on the current worker.
+# Regional checks the target's command permission and moderation rank. The
+# EssentialsDX administration dispatcher is excluded. The server log records
+# the moderator, target, command label and dispatch receipt without arguments.
+allowed-sudo-commands:
+  - "essentialsdx:ping"
+# Both `plugin:command` and the bare post-namespace root are compared. /sudo also
+# applies a fixed input-length cap. Built-in critical roots cannot be unblocked;
+# this list documents those defaults and lets you add server-specific roots.
+blocked-sudo-commands:
+  - "op"
+  - "deop"
+  - "stop"
+  - "restart"
+  - "reload"
+  - "sudo"
+  - "execute"

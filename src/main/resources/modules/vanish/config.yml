@@ -1,0 +1,29 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: VANISH                              |
+# +--------------------------------------------------------------------------+
+# Administrative vanish is deliberately separate from general utilities.
+enabled: true
+commands:
+  vanish: true
+
+# Hides both the native entity and tab entry from non-bypass viewers. Bukkit cannot
+# independently hide ONLY tab on every supported server. false leaves both visible.
+hide-from-tab-and-player-list: true
+# Applies to both joining and quitting while vanish is active.
+hide-join-quit-messages: true
+# Blocks vanished players from interacting, dropping, or collecting items.
+prevent-interaction: true
+# EssentialsDX does not broadcast teleport-presence messages. Other plugins' chat
+# is not intercepted; configure those plugins separately (no fake suppression switch).
+# Disabling this module safely reveals active vanished players on their owners;
+# interaction protection remains until the viewer updates have finished.
+# One global timer updates the action bar, particles and live bypass visibility.
+# Permission grants/revocations are reconciled on each viewer's owner, normally
+# within 20 ticks (one second at 20 TPS). Busy/paused regions may take longer.
+indicator-actionbar: true
+indicator-text: "<red><bold>Vᴀɴɪsʜᴇᴅ</bold></red> <muted>•</muted> <muted>Staff can still see you</muted>"
+particles:
+  # Cosmetic staff-only indicator. Particle is a Bukkit enum and interval is ticks.
+  enabled: false
+  type: END_ROD
+  interval-ticks: 20

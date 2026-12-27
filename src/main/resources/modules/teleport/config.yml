@@ -1,0 +1,83 @@
+# +--------------------------------------------------------------------------+
+# |                      ESSENTIALSDX :: TELEPORT                             |
+# +--------------------------------------------------------------------------+
+# Teleport engine and request settings.
+enabled: true
+
+# Every command can be disabled independently without unloading the module.
+commands:
+  back: true
+  tpa: true
+  tpahere: true
+  tpaccept: true
+  tpdeny: true
+  tpcancel: true
+  # /tpaauto [on|off|status]: opt-in per login, OFF after disconnect/restart.
+  # Requires essentialsdx.command.tpaauto AND essentialsdx.command.tpa.
+  # Only incoming /tpa is accepted; /tpahere always requires manual acceptance.
+  # Existing spam limits, permissions, safety checks and countdowns still apply.
+  tpaauto: true
+
+# Shared warm-up for homes, warps, spawn, TPA, back, RTP and hub.
+# Existing servers keep their previously saved value; change it here to opt into 5 seconds.
+# 0 = immediate; 1..300 = seconds. First-join/respawn placement is always immediate.
+delay-seconds: 5
+# true: players granted essentialsdx.teleport.delay.bypass (including OP by default) skip it.
+# false: even OP waits. Useful when testing the actual player experience.
+allow-delay-bypass: true
+countdown:
+  # TITLE, ACTION_BAR, CHAT or NONE. NONE hides text; sound is a separate switch below.
+  display: TITLE
+  # MiniMessage supports your palette, hex colours and gradients. Available: <seconds>, <reason>.
+  title: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>ᴛᴇʟᴇᴘᴏʀᴛɪɴɢ</bold></gradient> <lime><seconds></lime>"
+  subtitle: "<muted>Stand still • Your journey starts soon</muted>"
+  action-bar: "<aqua>Teleporting in</aqua> <lime><seconds>s</lime> <muted>• Stand still</muted>"
+  chat: "<orange>Teleporting in</orange> <lime><seconds>s</lime><muted>. Stand still.</muted>"
+  # The sound itself lives at sounds.teleport-countdown in messages.yml.
+  sound: true
+back:
+  teleport:
+    delay-seconds: -1 # -1 inherits delay-seconds above; 0 skips only /back's warm-up.
+    countdown-display: INHERIT # INHERIT, TITLE, ACTION_BAR, CHAT, NONE.
+# Looking around does not cancel. Position changes larger than the small tolerances below do;
+# this catches walking or jumping within one block without cancelling on packet-scale noise.
+cancel-on-movement: true
+movement-cancellation:
+  # 0 means any physical movement cancels. Keep these low: this is tolerance, not free movement.
+  horizontal-epsilon-blocks: 0.10
+  vertical-epsilon-blocks: 0.10
+# PvP escape protection. Only successful, uncancelled damage attributed to another
+# player creates a tag (including arrows); fall/fire damage and cancelled PvP do not.
+# Both participants are tagged. The tag refreshes with each hit and expires naturally.
+# This is NOT a combat-logout punishment system: tags are cleared when players leave.
+combat:
+  enabled: true
+  tag-seconds: 15
+  # These are teleport reason IDs, not permission names. Remove a reason to allow it
+  # during combat; [] allows all. Pending countdowns/searches are cancelled when tagged.
+  # Join/respawn lifecycle placement is exempt. Native teleports already started cannot
+  # safely be undone. essentialsdx.teleport.combat.bypass is a separate trusted-staff grant.
+  blocked-reasons: [home, warp, spawn, back, tpa, tpahere, rtp, hub, top, jump]
+# Check the whole standing player against collision shapes, world border and hazards.
+# Fractional support (slabs/carpet/stairs) is allowed; liquids touching the body,
+# dangerous support and portal blocks are rejected. No block data is read until
+# the footprint's chunks are loaded and owned by the current region/main thread.
+# Only homes have optional nearby recovery; configure it in modules/homes/config.yml.
+# World changes after validation are still possible: this is not a terrain lock.
+safety-checks: true
+diagnostics:
+  # Temporary troubleshooting only. Reports rejection stage/counts, never player coordinates.
+  # Enable, reproduce the failure, collect the console entry, then disable again.
+  log-safety-rejections: false
+
+tpa:
+  teleport:
+    # Applied to the player who moves, after the request is accepted. Also covers /tpahere.
+    delay-seconds: -1
+    countdown-display: INHERIT
+  # Existing requests expire lazily and each sender owns at most one outgoing request.
+  request-expiry-seconds: 60
+  # With no player argument, /tpa and /tpahere open the player selector.
+  open-menu-without-player: true
+  # With no sender argument, /tpaccept opens pending requests when possible.
+  open-pending-menu: true

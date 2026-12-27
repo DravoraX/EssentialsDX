@@ -1,0 +1,87 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: UTILITIES                              |
+# +--------------------------------------------------------------------------+
+# Immediate player and carefully-confirmed server utility commands.
+# Disabling this module suspends existing /god damage protection immediately.
+# Re-enabling restores its retained toggle; recipients do not need their own
+# /god permission when staff have enabled it for them.
+enabled: true
+# Warm-up before /top or /jump.
+# -1 inherits modules/teleport/config.yml (fresh default: 5 seconds); 0 = immediate; 1..300 = seconds.
+# Example: delay-seconds: 5 and countdown-display: TITLE gives a five-second screen countdown.
+# Staff may skip via essentialsdx.teleport.delay.bypass; the global allow-delay-bypass switch controls this.
+teleport:
+  delay-seconds: -1
+  # INHERIT, TITLE, ACTION_BAR, CHAT, NONE. Text/colours/sounds are in modules/teleport/config.yml.
+  countdown-display: INHERIT
+commands:
+  heal: true
+  feed: true
+  fly: true
+  god: true
+  speed: true
+  walkspeed: true
+  flyspeed: true
+  enderchest: true
+  invsee: true
+  ping: true
+  near: true
+  whois: true
+  clearinventory: true
+  top: true
+  jump: true
+  suicide: true
+  gmc: true
+  gms: true
+  gma: true
+  gmsp: true
+  restart: true
+
+# /clear must be repeated inside this many seconds before inventory destruction.
+# Portable workstation commands now live in modules/workstations/config.yml.
+clear-confirmation-seconds: 15
+# Maximum vertical scan for /top and forward ray distance for /jump, in blocks.
+top-search-height: 256
+jump-distance: 12
+
+# /speed, /walkspeed and /flyspeed limits, persistent preferences and join behavior
+# are explained in modules/utility/speeds.yml. No command grants flight by itself.
+
+# /restart -> /restart confirm starts a reviewed countdown; /restart cancel aborts it.
+# Requires essentialsdx.command.restart (administrators only).
+# A plugin cannot relaunch its JVM after it exits: choose the mechanism below.
+# No custom shell commands, hard process kills, or automatic script installation.
+restart:
+  # NATIVE: Paper/Spigot/Purpur use the server's restart API. Set an existing,
+  # readable settings.restart-script in the SERVER's spigot.yml, not this file.
+  # Relative script paths are relative to the server working directory.
+  # EXTERNAL: gracefully shut down; a host/panel/service/start wrapper relaunches it.
+  # Folia uses EXTERNAL: the legacy Spigot restart path is not region-safe.
+  # A panel Restart button alone does NOT mean shutdown is automatically restarted.
+  mode: NATIVE
+  # Only set true after checking that your host actually relaunches after clean stop.
+  # Required for EXTERNAL, ignored for NATIVE. False refuses to stop the server.
+  external-restart-confirmed: false
+  # The same sender must confirm within this many seconds (5..60).
+  confirmation-seconds: 15
+  # 0..60 seconds. A final "Restarting" title gets one extra second before handoff.
+  # Countdown ticks can take longer on a lagging/paused server; it never skips saves.
+  countdown-seconds: 10
+  # Titles are the default; enable chat too if wanted. Console always gets milestones.
+  chat-enabled: false
+  broadcast-message: "<red><bold>Sᴇʀᴠᴇʀ Rᴇsᴛᴀʀᴛ</bold></red> <muted>Restarting in <body><seconds>s</body>.</muted>"
+  title:
+    enabled: true
+    # MiniMessage, theme colors and <seconds> supported. Keep these lines short.
+    # No fade-in on updates: the timer remains readable without flashing every second.
+    title: "<heading><bold>Sᴇʀᴠᴇʀ Rᴇsᴛᴀʀᴛ</bold></heading>"
+    subtitle: "<body>Rᴇsᴛᴀʀᴛɪɴɢ ɪɴ <orange><bold><seconds>s</bold></orange></body>"
+    final-title: "<orange><bold>Rᴇsᴛᴀʀᴛɪɴɢ</bold></orange>"
+    final-subtitle: "<body>Pʟᴇᴀsᴇ ʀᴇᴄᴏɴɴᴇᴄᴛ sʜᴏʀᴛʟʏ</body>"
+    # 20 ticks = 1 server tick-second; each new title replaces the previous one.
+    stay-ticks: 30
+    fade-out-ticks: 5
+  sound:
+    # A quiet tick in the last five seconds; also respects appearance.yml sound settings.
+    enabled: true
+    name: block.note_block.hat

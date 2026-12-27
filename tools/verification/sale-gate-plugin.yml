@@ -1,0 +1,17 @@
+# +--------------------------------------------------------------------------+
+# |               ESSENTIALSDX :: PRIVATE SALE CRASH TEST ADDON               |
+# +--------------------------------------------------------------------------+
+# Disposable loopback fixtures only. Never ship or install on live servers.
+name: NativeSaleCheckpointGate
+version: '1.0'
+main: NativeSaleCheckpointGate
+api-version: '1.21'
+folia-supported: true
+depend: [EssentialsDX]
+commands:
+  edxsalegate:
+    description: Private native sale-checkpoint fault control.
+    permission: edxsalegate.private
+permissions:
+  edxsalegate.private:
+    default: op

@@ -1,0 +1,27 @@
+# +--------------------------------------------------------------------------+
+# |                   ESSENTIALSDX :: WELCOME MENU                            |
+# +--------------------------------------------------------------------------+
+# First-join welcome menu. Set welcome-gui: false in config.yml to skip it.
+# Slots are zero-based; sizes are 27/36/45/54; <server> comes from config.yml.
+title: "<title><bold>Wᴇʟᴄᴏᴍᴇ ᴛᴏ <server></bold></title>"
+size: 27
+fill-unused-slots: false
+filler-material: GRAY_STAINED_GLASS_PANE
+info-slot: 11
+info-material: COMPASS
+info-name: "<heading><bold>Yᴏᴜʀ ᴀᴅᴠᴇɴᴛᴜʀᴇ sᴛᴀʀᴛs ʜᴇʀᴇ</bold></heading>"
+info-lore:
+  - "<body>Save favourite places with /homes.</body>"
+  - "<body>Explore a new place with /rtp.</body>"
+  - ""
+  - "<aqua>Need help? Type /help in chat.</aqua>"
+rules-slot: 13
+rules-material: WRITABLE_BOOK
+rules-name: "<aqua><bold>Rᴇᴀᴅ ᴛʜᴇ ʀᴜʟᴇs</bold></aqua>"
+rules-lore:
+  - "<muted>Click to view the server rules.</muted>"
+begin-slot: 15
+begin-material: LIME_DYE
+begin-name: "<lime><bold>Sᴛᴀʀᴛ Pʟᴀʏɪɴɢ</bold></lime>"
+begin-lore:
+  - "<muted>Close this menu and begin.</muted>"

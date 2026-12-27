@@ -1,0 +1,95 @@
+# +--------------------------------------------------------------------------+
+# |              ESSENTIALSDX :: ANNOUNCEMENT CONTENT                        |
+# +--------------------------------------------------------------------------+
+# Every announcement selects its own mode:
+#   CHAT       - sends every entry in lines as a separate chat line
+#   TITLE      - uses title + subtitle in the middle of the screen
+#   ACTION_BAR - uses text above the hotbar
+# MiniMessage, gradients, click, and hover tags work in chat lines.
+defaults:
+  mode: CHAT
+  sound: "minecraft:block.note_block.chime"
+  sound-volume: 0.55
+  sound-pitch: 1.10
+  title-times:
+    fade-in: 10
+    stay: 60
+    fade-out: 10
+
+groups:
+  community:
+    enabled: true
+    # This group runs every 5 minutes, independently from other groups below.
+    interval-seconds: 300
+    # Blank means everyone. A permission restricts the whole group.
+    permission: ""
+    random-order: false
+    announcements:
+      discord:
+        enabled: true
+        mode: CHAT
+        # A multiline advert is an actual list; each item becomes its own line.
+        lines:
+          - "<muted>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</muted>"
+          - "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Jᴏɪɴ Oᴜʀ Dɪsᴄᴏʀᴅ</bold></gradient>"
+          - "<muted>News, giveaways, support, and community events.</muted>"
+          - "<lime><click:open_url:'https://discord.gg/example'><hover:show_text:'<green>Open our Discord invite'>discord.gg/example</hover></click></lime>"
+          - "<muted>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</muted>"
+        sound: "minecraft:block.note_block.chime"
+      rules:
+        enabled: true
+        mode: CHAT
+        lines:
+          - "<orange><bold>Rᴇᴍɪɴᴅᴇʀ</bold></orange>"
+          - "<muted>Keep the community friendly. Read <body>/rules</body>.</muted>"
+        sound: NONE
+      event-title:
+        enabled: true
+        mode: TITLE
+        title: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Wᴇᴇᴋᴇɴᴅ Eᴠᴇɴᴛ</bold></gradient>"
+        subtitle: "<lime>Type /warp event to join</lime>"
+        title-times:
+          fade-in: 10
+          stay: 70
+          fade-out: 15
+
+  store:
+    enabled: false
+    # Enable only after changing your URL. Every 30 minutes.
+    interval-seconds: 1800
+    permission: ""
+    announcements:
+      support:
+        enabled: true
+        mode: CHAT
+        lines:
+          - ""
+          - "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Sᴜᴘᴘᴏʀᴛ Oᴜʀ Wᴏʀʟᴅ</bold></gradient>"
+          - "<muted>Discover cosmetics, ranks and community perks.</muted>"
+          - "<lime><click:open_url:'https://store.example.com'><hover:show_text:'Open the server store'>Vɪsɪᴛ Tʜᴇ Sᴛᴏʀᴇ →</hover></click></lime>"
+          - ""
+        sound: "minecraft:block.note_block.chime"
+  voting:
+    enabled: false
+    # Every hour. Replace the example /vote instruction if your server differs.
+    interval-seconds: 3600
+    permission: ""
+    announcements:
+      rewards:
+        enabled: true
+        mode: TITLE
+        title: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Yᴏᴜʀ Vᴏᴛᴇ Mᴀᴛᴛᴇʀs</bold></gradient>"
+        subtitle: "<body>Support the community · /vote</body>"
+        sound: "minecraft:entity.experience_orb.pickup"
+        title-times: {fade-in: 10, stay: 60, fade-out: 15}
+
+  # Example rank-only group. Remove the leading # characters to enable it.
+  # vip:
+  #   permission: "yourserver.rank.vip"
+  #   random-order: true
+  #   announcements:
+  #     thanks:
+  #       enabled: true
+  #       mode: CHAT
+  #       lines:
+  #         - "<lime>Thanks for supporting the network, <player>!</lime>"

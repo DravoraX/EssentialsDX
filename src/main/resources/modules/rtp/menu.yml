@@ -1,0 +1,31 @@
+# ============================================================================
+#   _____                         _   _       _     ______  __
+#  | ____|___ ___  ___ _ __  ___| |_(_) __ _| |___|  _ \\ \ /
+#  |  _| / __/ __|/ _ \ '_ \/ __| __| |/ _` | / __| | | | \ V /
+#  | |___\__ \__ \  __/ | | \__ \ |_| | (_| | \__ \ |_| |  | |
+#  |_____|___/___/\___|_| |_|___/\__|_|\__,_|_|___/____/   |_|
+#                 ESSENTIALSDX :: RTP MENU DESIGN
+# ============================================================================
+# This file controls layout only. Configure destinations, permissions, worlds,
+# radii, and dimension icons in worlds.yml. All slot numbers are zero-based.
+# Valid inventory sizes are 27, 36, 45, or 54.
+
+title: "<title><bold>Cʜᴏᴏsᴇ A Wᴏʀʟᴅ</bold></title>"
+size: 54
+fill-unused-slots: false
+filler-material: GRAY_STAINED_GLASS_PANE
+
+# Shown only when every configured destination is disabled, missing, or locked.
+empty-slot: 22
+empty-material: PAPER
+empty-name: "<heading><bold>Nᴏ ᴡᴏʀʟᴅs ᴀᴠᴀɪʟᴀʙʟᴇ</bold></heading>"
+empty-lore:
+  - "<body>No world is available to you right now.</body>"
+  - "<muted>Ask staff if you think this is a mistake.</muted>"
+  - "<muted>You can close this menu and keep playing.</muted>"
+
+close-slot: 49
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted><bold>Cʟᴏsᴇ</bold></muted>"
+close-lore:
+  - "<muted>Return to the game without travelling.</muted>"

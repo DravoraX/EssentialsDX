@@ -1,0 +1,43 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: KIT LIBRARY                           |
+# +--------------------------------------------------------------------------+
+# Use /kit save <name> or /kit edit <name> [tier] to capture full native metadata.
+# The editor stores Base64-encoded Bukkit item YAML. Do not edit those strings.
+# Simple items may use material:MATERIAL:COUNT, for example material:BREAD:16.
+# Slots: 0..35 inventory, 36 boots, 37 leggings, 38 chestplate, 39 helmet, 40 offhand.
+# Kit IDs: lowercase a-z, 0-9, _ or -, max 32 characters; not command subcommands.
+# Tiers must be consecutive 1..5. Upgrade buys the NEXT tier for future claims;
+# it does not replace items already owned or reset an active cooldown.
+# Each upgrade can cost money OR XP levels, never both (cross-resource safety).
+# Prices are nonnegative, max 1 billion, max 8 decimal places. XP levels 0..1000.
+# Cooldowns/XP levels are whole YAML numbers (no quotes or decimals). Invalid
+# values reject a reload rather than silently becoming free/default upgrades.
+# Permission is required alongside essentialsdx.command.kit. Blank permission
+# still requires essentialsdx.kits.<id>; it does NOT make a kit public.
+# Set enabled: false to hide/disable an individual kit. Use kits: {} for none.
+# claim-limit: 0 allows unlimited claims. A positive limit counts confirmed\n# grants per player and kit from the release that introduced claim tracking.\n
+kits:
+  starter:
+    enabled: true
+    name: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Sᴛᴀʀᴛᴇʀ</bold></gradient>"
+    icon: LIGHT_BLUE_SHULKER_BOX
+    permission: essentialsdx.kits.starter
+    cooldown-seconds: 86400
+    claim-money: '0'
+    tiers:
+      '1':
+        upgrade-money: '0'
+        upgrade-levels: 0
+        items:
+          '0': material:STONE_SWORD:1
+          '1': material:STONE_PICKAXE:1
+          '2': material:BREAD:16
+          '36': material:LEATHER_BOOTS:1
+      '2':
+        upgrade-money: '0'
+        upgrade-levels: 10
+        items:
+          '0': material:IRON_SWORD:1
+          '1': material:IRON_PICKAXE:1
+          '2': material:BREAD:32
+          '36': material:IRON_BOOTS:1

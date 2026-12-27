@@ -1,0 +1,19 @@
+# +--------------------------------------------------------------------------+
+# |                         ESSENTIALSDX :: AFK                               |
+# +--------------------------------------------------------------------------+
+# AFK state changes are event-driven; no per-player repeating task is used.
+enabled: true
+commands:
+  afk: true
+
+automatic: true
+# Idle time before automatic AFK, in seconds (minimum validated by /edx doctor).
+timeout-seconds: 300
+# Broadcast enter/leave transitions to the server.
+announce: true
+# Choose exactly which activity types automatically clear AFK.
+clear-on-move: true
+clear-on-chat: true
+clear-on-command: true
+clear-on-inventory: true
+clear-on-interact: true

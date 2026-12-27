@@ -1,0 +1,12 @@
+# ============================================================================
+# ESSENTIALSDX :: DISPOSABLE RECOVERY TEST ADDON — NEVER SHIP OR INSTALL LIVE
+# ============================================================================
+name: NativeRecoveryMatrixFixture
+version: 1.0
+main: NativeRecoveryMatrixFixture
+api-version: '1.21'
+folia-supported: true
+depend: [EssentialsDX]
+commands:
+  edxrecoveryprobe:
+    description: Restricted disposable identity's native disconnect test

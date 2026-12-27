@@ -1,0 +1,53 @@
+# +--------------------------------------------------------------------------+
+# |                     ESSENTIALSDX :: SPAWN                                |
+# +--------------------------------------------------------------------------+
+# Controls the normal spawn, first-join spawn, and where returning players
+# appear. Locations themselves are saved by commands in data/locations.yml.
+# /setspawn and /setfirstspawn confirm only after a background disk save succeeds.
+# During that save, players still use the previous spawn; failed saves retain it.
+# Home/warp/spawn edits share one bounded save slot: retry if another edit is saving.
+# An accepted save continues if its staff member disconnects. Storage errors go to
+# the console; check free disk space/permissions instead of editing live data files.
+#
+# REGIONAL WORKERS
+# Stand on a safe, solid block in the chosen card's managed Overworld.
+# /setspawn <destination-id> reviews a shared PostgreSQL override.
+# /setfirstspawn <destination-id> reviews a separate saved location for /firstspawn.
+# Confirm the one-use token within 60 seconds. Destination IDs come from
+# modules/multiregion/config.yml. Leave the ID out when only one eligible card matches.
+# /spawn, managed /server and spawn-mode /hub use the regular override when saved.
+# Workers keep MultiRegionDX's join and respawn handling. The first-join and
+# returning-players options below control standalone login placement.
+enabled: true
+# Warm-up before a /spawn teleport (not automatic join/respawn placement).
+# -1 inherits modules/teleport/config.yml (fresh default: 5 seconds); 0 = immediate; 1..300 = seconds.
+# Example: delay-seconds: 5 and countdown-display: TITLE gives a five-second screen countdown.
+# Staff may skip via essentialsdx.teleport.delay.bypass; the global allow-delay-bypass switch controls this.
+teleport:
+  delay-seconds: -1
+  # INHERIT, TITLE, ACTION_BAR, CHAT, NONE. Text/colours/sounds are in modules/teleport/config.yml.
+  countdown-display: INHERIT
+commands:
+  spawn: true
+  setspawn: true
+  firstspawn: true
+  setfirstspawn: true
+
+# /setfirstspawn saves a separate welcome location. New players are moved here
+# one tick after joining. If it has not been set, fallback-to-regular-spawn lets
+# EssentialsDX use the location saved by /setspawn instead.
+first-join:
+  enabled: true
+  fallback-to-regular-spawn: true
+
+# Returning-player modes:
+#   KEEP_LOCATION - reconnect where the player logged out (normal Minecraft)
+#   SPAWN         - always reconnect at /setspawn
+#   FIRST_SPAWN   - reconnect at /setfirstspawn; optionally fall back to spawn
+returning-players:
+  mode: KEEP_LOCATION
+  fallback-to-regular-spawn: true
+
+# A tiny delay lets the player's region finish loading before placement.
+# Recommended: 1. Safe range: 1-100 ticks (20 ticks = 1 second).
+join-teleport-delay-ticks: 1

@@ -1,0 +1,47 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: APPEARANCE                             |
+# +--------------------------------------------------------------------------+
+# One visual style for chat, action bars, and all EssentialsDX menus.
+# /edx reload applies changes. Existing custom messages and menu text are kept.
+typography:
+  # Styles authored text as small caps. Player names, chat, reasons, dates, and
+  # other dynamic placeholders keep their original spelling. Commands, paths,
+  # URLs, permission nodes, and MiniMessage tags/click actions stay unchanged.
+  # Set false for conventional body text; explicitly styled headings stay as-is.
+  small-caps: true
+  # Many host consoles lack Unicode glyphs; keep their diagnostic text readable.
+  console-small-caps: false
+
+# These semantic MiniMessage aliases are available in every menu/message:
+# <heading>/<sky>, <aqua>/<secondary>, <lime>/<accent>/<action>, <body>/<muted>.
+# <red>/<negative> stays a warning, not a brand accent. <orange>/<warning> is amber.
+# <title> is DARK teal for the light-grey native inventory title bar. Do not use
+# bright tooltip colours for inventory titles: they disappear on that background.
+# Existing literal <gradient:#...> colors remain controlled by their own file.
+# Use #RRGGBB values. Invalid colors fall back to the safe defaults below.
+palette:
+  # Lime + aqua: no resource pack needed. Readable titles, calm tooltips.
+  # Labels and icons communicate meaning in addition to color.
+  heading: "#7DD3FC"
+  title: "#164E63"
+  aqua: "#67E8F9"
+  body: "#EAF7FF"
+  action: "#B9F541"
+  red: "#FB7185"
+  green: "#B9F541"
+  orange: "#FBBF24"
+  lime: "#B9F541"
+  muted: "#B3C6D9"
+
+sounds:
+  # Global switch; individual sound IDs remain in messages.yml/sounds.
+  enabled: true
+  # Scale all EssentialsDX feedback sounds. 0 silences; 1 keeps authored volume.
+  # Kept between 0 and 2 so a configuration typo cannot produce extreme volume.
+  volume-multiplier: 0.7
+
+# Existing servers: /edx setup -> Appearance -> Lime + Aqua menu preset.
+# This adds a REVIEWABLE draft, not an immediate reset. Review, then Apply.
+# It replaces bundled menu text/layout/icons and message colours; gameplay,
+# worlds, access rules, kit items, prices and storage settings are NOT reset.
+# Custom menu artwork/text is replaced only after that explicit confirmation.

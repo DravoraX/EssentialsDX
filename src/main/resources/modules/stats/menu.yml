@@ -1,0 +1,51 @@
+# +--------------------------------------------------------------------------+
+# |                      ESSENTIALSDX :: STATS MENU                          |
+# +--------------------------------------------------------------------------+
+# Set gui.style in config.yml to choose the display. Both styles use the same
+# labels and values. The inventory style displays details on hover, and the
+# dialog style displays them in the panel.
+# <player> is the player whose stats are shown. Each metric can use <value> in its name or lore.
+# Values are shown as literal text, so they cannot add formatting tags.
+# The dialog presents one short row per metric. <field> uses the configured
+# metric name and <value> is its formatted value.
+dialog-profile: "<bold><player></bold>"
+dialog-row: "<muted><field></muted>  ·  <body><value></body>"
+title: "<title><bold>ʏᴏᴜʀ sᴛᴀᴛs</bold></title>"
+other-title: "<title><bold>Pʟᴀʏᴇʀ Sᴛᴀᴛs</bold></title>"
+profile-material: PLAYER_HEAD
+profile-name: "<aqua><bold><player></bold></aqua>"
+profile-lore: []
+# Uses an already available profile skin. Disable for a generic head.
+player-head-skin: true
+
+money-material: GOLD_INGOT
+money-name: "<aqua><bold>Bᴀʟᴀɴᴄᴇ</bold></aqua>"
+money-lore: ["<lime><bold><value></bold></lime>"]
+kills-material: IRON_SWORD
+kills-name: "<aqua><bold>Pʟᴀʏᴇʀ Kɪʟʟs</bold></aqua>"
+kills-lore: ["<body><value></body>"]
+deaths-material: WITHER_SKELETON_SKULL
+deaths-name: "<aqua><bold>Dᴇᴀᴛʜs</bold></aqua>"
+deaths-lore: ["<body><value></body>"]
+playtime-material: CLOCK
+playtime-name: "<aqua><bold>Pʟᴀʏᴛɪᴍᴇ</bold></aqua>"
+playtime-lore: ["<body><value></body>"]
+mob-kills-material: BONE
+mob-kills-name: "<aqua><bold>Mᴏʙ Kɪʟʟs</bold></aqua>"
+mob-kills-lore: ["<body><value></body>"]
+distance-walked-material: LEATHER_BOOTS
+distance-walked-name: "<aqua><bold>Dɪsᴛᴀɴᴄᴇ Wᴀʟᴋᴇᴅ</bold></aqua>"
+distance-walked-lore: ["<body><value></body>"]
+
+close-material: LIGHT_GRAY_DYE
+close-name: "<muted><bold>Cʟᴏsᴇ</bold></muted>"
+close-lore: []
+unavailable-value: "Unavailable"
+private-value: "Private"
+
+# Lookups of another player and SQL balance reads use a short loading screen.
+loading-title: "<title>Lᴏᴀᴅɪɴɢ Sᴛᴀᴛs</title>"
+loading-material: CLOCK
+loading-name: "<aqua>Rᴇᴀᴅɪɴɢ Sᴛᴀᴛs</aqua>"
+loading-lore: ["<muted>Close this screen to cancel opening.</muted>"]
+busy-message: "<orange>Statistics are busy. Try again shortly.</orange>"

@@ -1,0 +1,46 @@
+# +--------------------------------------------------------------------------+
+# |                     ESSENTIALSDX :: PLAYER SPEEDS                         |
+# +--------------------------------------------------------------------------+
+# /walkspeed <1-10|reset> [player] changes only walking speed.
+# /flyspeed <1-10|reset> [player] changes only flight speed; it does NOT allow flight.
+# /speed <1-10|reset> [player] selects flight if the target is flying, else walking.
+# A level is level / 10 in Bukkit: vanilla walking = 2, flying = 1.
+# Each command needs essentialsdx.command.<command>; targeting another player also
+# needs its own .others node. Non-op players receive none of these by default.
+enabled: true
+
+# true: save one local SQLite row off-thread BEFORE applying/confirming the speed.
+# false: change the current session only, and do not restore stored values on join.
+# Busy/failed saves do not change the player; retry shortly or inspect the console.
+# Local file: modules/utility/data/speeds.sqlite. Do NOT edit it or share it between
+# servers. Keep the .lock/-wal/-shm siblings. For a file backup, stop the server and
+# copy the whole module data folder; /edx storage backup covers economy ONLY.
+# Disconnect after an accepted save does not cancel that save. A crash before its
+# commit cannot receive a success message. A committed preference restores on join
+# subject to the options below; it is independent of Minecraft's inventory save.
+persistence-enabled: true
+
+# Set false to retain preferences but leave Minecraft/other speed plugins alone at
+# login. Module disabled or all applicable speed commands disabled also skip restore.
+# Only explicitly saved modes are restored; untouched modes are left alone.
+restore-on-join: true
+
+# true: at login, the player needs /speed OR the mode's /walkspeed or /flyspeed
+# permission, with that command enabled. Removed grants do not restore privileges.
+# If a saved mode lacks permission, set its vanilla default within the cap instead:
+# Minecraft may otherwise restore the previous speed from its own player-data file.
+# The stored preference is kept for a future authorized join; unrelated modes stay alone.
+# false: owners may restore admin-assigned speeds to ordinary players who cannot
+# run the commands. This does NOT grant the command or the ability to fly.
+# No repeating permission polling: a mid-session revocation affects the NEXT command
+# and NEXT join, not an already applied speed. Other plugins can replace the speed.
+restore-requires-permission: true
+
+# Whole-number levels, 1..10. Level 10 can be very fast; use lower caps if needed.
+# Example: maximum-walk-level: 4 allows walking levels 1,2,3,4 only.
+# Existing saved preferences above a new cap are clamped on the NEXT join/command;
+# reload does not mutate every online player. Stored values stay intact.
+# 'reset' removes only that mode's override and applies the vanilla default, clamped
+# by the cap. Resetting both modes deletes the preference row entirely.
+maximum-walk-level: 10
+maximum-fly-level: 10

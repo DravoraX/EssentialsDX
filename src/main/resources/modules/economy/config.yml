@@ -1,0 +1,57 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: ECONOMY                               |
+# +--------------------------------------------------------------------------+
+# Economy mode:
+# AUTO prefers an economy registered through Vault/VaultUnlocked, then uses the
+# built-in provider. BUILTIN always uses EssentialsDX balances.
+enabled: true
+commands:
+  balance: true
+  pay: true
+  eco: true
+  baltop: true
+  sell: true
+  sellall: true
+
+mode: AUTO
+# Mode, starting balance, decimal precision and maximum balance require a restart.
+# Keep these identical on servers sharing PostgreSQL; finish recovery before changing them.
+# New built-in accounts begin here. Existing balances are never reset by this value.
+starting-balance: 0.00
+# Names are used by compatible economy formatting; symbol is used by EssentialsDX output.
+currency-singular: "coin"
+currency-plural: "coins"
+symbol: "$"
+# Decimal places is clamped to a safe range; all arithmetic uses BigDecimal.
+decimal-places: 2
+# Deposits and starting balances may never exceed this absolute ceiling.
+maximum-balance: 1000000000000.00
+# Smallest accepted /pay value and threshold that requires /pay ... confirm.
+# Command amounts accept k (thousand), m (million), b (billion), t (trillion),
+# case-insensitively: /pay Alex 2.5k or /eco give Alex 1m. No commas or spaces.
+# Values are expanded BEFORE rounding; the usual maximum balance still applies.
+# Keep amounts in YAML as ordinary numbers, e.g. 10000.00, not 10k.
+minimum-payment: 0.01
+payment-confirm-above: 10000.00
+# Maximum entries rendered by /baltop.
+baltop-size: 10
+
+# Vault and VaultUnlocked standardize balances, deposits, and withdrawals, but
+# they DO NOT define item sale prices. EssentialsDX therefore keeps prices in
+# sell-prices.yml while depositing earnings into whichever economy mode selects.
+selling:
+  enabled: true
+  # ESSENTIALSDX uses sell-prices.yml. DISABLED safely turns item selling off.
+  price-source: ESSENTIALSDX
+  # true: /sell opens the selection/preview menu. Items stay in the player's inventory.
+  # Left-click a stack to select it, then confirm. Players can still use /sell hand.
+  # false: /sell immediately sells the held item.
+  open-menu-on-sell: true
+  sellall-enabled: true
+  # Prevent renamed, enchanted, damaged, lore-bearing, or plugin-tagged items
+  # from accidentally being valued as an ordinary material.
+  protect-custom-items: true
+  # Quotes are rounded DOWN to decimal-places. A quote rounding to zero never consumes items.
+  # SQL sales save an inventory checkpoint before credit. If a crash or rejected
+  # credit needs review, the exact item data and transaction UUID remain in SQL.
+  # /edx storage pending lists these records. Do not replay uncertain inventory actions.

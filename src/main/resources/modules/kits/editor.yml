@@ -1,0 +1,38 @@
+# +--------------------------------------------------------------------------+
+# |                    ESSENTIALSDX :: KIT STUDIO                            |
+# +--------------------------------------------------------------------------+
+# This is a COPY editor, not a deposit chest. Items stay in your own inventory.
+# Click an item in your lower inventory, then click canvas slots to stamp copies.
+# Shift-click an inventory item to copy it into the first empty inventory slot.
+# Right-click a canvas slot to erase. Save persists; closing without Save cancels.
+# Canvas 0..35 inventory, 36 boots, 37 leggings, 38 chestplate, 39 helmet, 40 offhand.
+# Click Settings and select a field to enter its exact value. A dialog shows an
+# input box. An inventory menu accepts your next chat message as private input.
+# Review and confirm the save. Exact item data is copied from the kit canvas.
+title: "<title><bold>Kɪᴛ Eᴅɪᴛᴏʀ</bold></title> <title><kit></title>"
+settings-title: "<title>Kɪᴛ Sᴇᴛᴛɪɴɢs</title>"
+review-title: "<title><bold>Sᴀᴠᴇ ᴛʜɪs ᴋɪᴛ?</bold></title>"
+# Keep ordinary creation simple. true exposes legacy tier upgrade cost controls;
+# no existing tier data is removed when false. /kit edit <name> [tier] remains.
+show-progression: false
+save-name: "<lime><bold>Rᴇᴠɪᴇᴡ Sᴀᴠᴇ</bold></lime>"
+settings-name: "<aqua>Sᴇᴛᴛɪɴɢs</aqua>"
+capture-name: "<green>Cᴏᴘʏ Mʏ Lᴏᴀᴅᴏᴜᴛ</green>"
+cancel-name: "<red>Dɪsᴄᴀʀᴅ Dʀᴀғᴛ</red>"
+confirm-save:
+  name: "<lime><bold>Sᴀᴠᴇ Kɪᴛ</bold></lime>"
+  lore:
+    - "<muted>Validate and back up the catalog before saving.</muted>"
+
+# Exact values are staged in the current kit draft until Save is confirmed.
+input-title: "<title>Edit kit setting</title>"
+input-submit: "Apply to draft"
+chat-input: "<body>Type <field> in chat, or type cancel. The input is private.</body>"
+setting-price-input: "Price in coins (0 for free)"
+setting-cooldown-input: "Cooldown in seconds"
+setting-limit-input: "Maximum claims (0 for unlimited)"
+setting-icon-input: "Minecraft item name"
+setting-permission-input: "Required permission"
+setting-label-input: "New display name"
+setting-upgrade-money-input: "Upgrade price in coins"
+setting-upgrade-levels-input: "Required XP levels"

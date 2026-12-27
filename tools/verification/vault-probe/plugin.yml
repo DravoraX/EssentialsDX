@@ -1,0 +1,14 @@
+# Disposable test helper. Never distribute/install this on a live server.
+name: EdxVaultProbe
+version: 1.0.0
+main: EdxVaultProbe
+api-version: '1.21'
+folia-supported: true
+depend: [Vault, EssentialsDX]
+commands:
+  edxvaultprobe:
+    description: Console-only disposable integration check
+    permission: edx.test.vaultprobe
+permissions:
+  edx.test.vaultprobe:
+    default: op

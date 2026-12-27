@@ -1,0 +1,29 @@
+# +--------------------------------------------------------------------------+
+# |                     ESSENTIALSDX :: IP BANS                               |
+# +--------------------------------------------------------------------------+
+# /banip <ONLINE player> <1h|7d|permanent> <reason of 8..1000 characters>
+# /unbanip <ban-reference-UUID> <audit reason>
+# Requires command permissions plus essentialsdx.punish.action.ip_ban for creation.
+# moderation/policy.yml role power, maximum duration and permanent policy apply.
+# Target/staff permission checks run on their own entity schedulers, not login workers.
+enabled: true
+commands:
+  banip: true
+  unbanip: true
+# WARNING: IP bans affect shared home/school/mobile/VPN connections. Prefer UUID bans.
+# Only numeric bytes observed from an online target are accepted. No DNS lookup or raw
+# IP command argument. With a proxy, configure secure authenticated forwarding first:
+# if the backend only sees the proxy's IP, banning it can block the entire network.
+# Observed connection addresses are NEVER stored/printed as a raw IP field or sent to Discord.
+# Staff-written reasons are retained verbatim: do not paste private IPs into reasons.
+# An HMAC-SHA256 digest uses a random server-local secret stored in the private SQLite
+# metadata. Keep access.sqlite, its WAL (if online) and backups private; no universal salt.
+# IPv4 and IPv4-mapped IPv6 canonicalize to the same digest. Other IPv6 addresses are exact.
+# Bans expire at login checks without repeating scans. Maximum duration: 3650 days.
+# Original cases/revocations are retained in the same SQL transaction as their audit.
+login-message: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Cᴏɴɴᴇᴄᴛɪᴏɴ Bʟᴏᴄᴋᴇᴅ</bold></gradient><newline><muted>Appeal reference: <reference></muted>"
+# Regional workers use shared PostgreSQL when features.shared-ip-bans is true
+# in modules/multiregion/config.yml. The database creates and stores its own key.
+# Regional commands check the forwarded address against the proxy transport.
+# Use a worker console and essentialsdx.punish.action.revoke for /unbanip.
+# No IP-specific LuckPerms bypass: explicitly revoke the reference instead.

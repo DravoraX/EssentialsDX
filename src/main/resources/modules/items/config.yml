@@ -1,0 +1,35 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: ITEMS                               |
+# +--------------------------------------------------------------------------+
+# Inventory and item editing commands.
+enabled: true
+commands:
+  give: true
+  item: true
+  more: true
+  hat: true
+  repair: true
+  enchant: true
+  unenchant: true
+  itemname: true
+  lore: true
+  rename: true
+  book: true
+  skull: true
+
+# Hard cap per /give or /item operation; 2304 is 36 full stacks of 64.
+maximum-give-amount: 2304
+# Unsafe levels require this switch and the separate `.enchant.unsafe` permission.
+allow-unsafe-enchantments: false
+# Allows /repair all; single held-item repair remains available when false.
+allow-repair-all: true
+# Visible formatting is excluded from name length; lore is limited per item and line.
+maximum-name-length: 96
+maximum-lore-lines: 20
+maximum-lore-line-length: 160
+
+# /book title <text> saves a draft title on a writable book (1-32 characters).
+# /book author <text> saves its author (1-64 characters); /book sign defaults
+# to your account name if no author was set. /book unsign restores a draft.
+# Pages, custom names, lore and other plugins' persistent data survive signing.
+# Hold one book to sign/unsign; separate stacked copies first to avoid item loss.

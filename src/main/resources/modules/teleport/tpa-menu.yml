@@ -1,0 +1,54 @@
+# +--------------------------------------------------------------------------+
+# |                      ESSENTIALSDX :: TPA MENU                             |
+# +--------------------------------------------------------------------------+
+# TPA player/request selector. Inventory sizes must be 27, 36, 45, or 54.
+# <player>, <direction>, and <seconds> are safe placeholders. Navigation slots are
+# chosen automatically from the inventory edges; these fields configure presentation.
+# Only ordinary left/right clicks select cards; transfer shortcuts never confirm.
+# Menus belong to their opener. Reloading settings invalidates an old selection;
+# reopen the command to review it. Up to one action is queued per menu view.
+# Remaining seconds are a snapshot when the page opens, not a repeating timer.
+# Accept/deny rechecks the exact request and its expiration; an old card cannot
+# accept a newer request from the same player.
+title: "<title><bold>Tᴇʟᴇᴘᴏʀᴛ Rᴇǫᴜᴇsᴛs</bold></title>"
+size: 54
+fill-unused-slots: false
+content-slots: [10, 12, 14, 16, 28, 30, 32, 34]
+header-material: ENDER_EYE
+header-name: "<heading><bold>Tʀᴀᴠᴇʟ ᴛᴏɢᴇᴛʜᴇʀ</bold></heading>"
+header-lore: ["<body>Read the card to see who will move.</body>", "<muted>Requests need the other player's permission.</muted>", "", "<muted>Page <page>/<pages></muted>"]
+empty-material: PAPER
+empty-name: "<heading>Nᴏ ʀᴇǫᴜᴇsᴛs ʜᴇʀᴇ</heading>"
+empty-lore: ["<body>No matching players or pending requests.</body>", "<muted>Close and try again later.</muted>"]
+
+player-material: PLAYER_HEAD
+request-material: ENDER_PEARL
+accept-material: LIME_DYE
+deny-material: RED_DYE
+previous-material: ARROW
+next-material: ARROW
+close-material: LIGHT_GRAY_DYE
+filler-material: GRAY_STAINED_GLASS_PANE
+
+player-name: "<lime><bold><player></bold></lime>"
+player-lore:
+  - "<muted>Send a request to teleport <body>to</body> this player.</muted>"
+  - ""
+  - "<green>Click to send</green>"
+# /tpahere asks the selected player to come TO YOU; it does not send you to them.
+# This separate lore applies on every player-selector page. <player> is supported.
+# Use [] to deliberately hide the /tpahere card lore. player-lore is used by /tpa.
+player-here-lore:
+  - "<muted>Ask this player to teleport <body>to you</body>.</muted>"
+  - ""
+  - "<green>Click to send</green>"
+request-name: "<aqua><bold><player></bold></aqua>"
+request-lore:
+  - "<muted>Direction: <body><direction></body></muted>"
+  - "<muted>Expires in: <body><seconds>s</body></muted>"
+  - ""
+  - "<lime>Left-click to accept</lime>"
+  - "<red>Right-click to deny</red>"
+previous-name: "<aqua>← Pʀᴇᴠɪᴏᴜs</aqua>"
+next-name: "<aqua>Nᴇxᴛ →</aqua>"
+close-name: "<muted>Cʟᴏsᴇ</muted>"

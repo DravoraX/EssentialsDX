@@ -1,0 +1,93 @@
+# +--------------------------------------------------------------------------+
+# |                       ESSENTIALSDX :: STORAGE                             |
+# +--------------------------------------------------------------------------+
+storage:
+  # Locations/profiles still use YAML snapshots. Financial/moderation commits use SQL.
+  # Every path is relative to plugins/EssentialsDX and may not escape that folder.
+  # Use forward slashes (data/locations.yml), distinct files and no symlinks.
+  # Config files, recovery/, backups/, other repositories and SQLite sidecars
+  # cannot be reused as a data path. Invalid/colliding paths reject the reload.
+  # Changing these paths requires a full restart; move existing data while stopped.
+  type: YAML
+  # Homes, warps, spawn, and other stored locations.
+  file: data/locations.yml
+  # Legacy built-in economy import source; external Vault providers own their storage.
+  economy-file: data/economy.yml
+  # Legacy moderation import source. Live records/audit/cases use this path with
+  # '.sqlite' appended. Import keeps the YAML and a verified backup; never edit
+  # the old YAML expecting it to change the live SQL history. Do not downgrade.
+  moderation-file: data/moderation.yml
+  # Player identity, first/last seen, playtime, and nickname data.
+  profiles-file: data/profiles.yml
+
+# +--------------------------------------------------------------------------+
+# |                      TRANSACTIONAL ECONOMY STORAGE                       |
+# +--------------------------------------------------------------------------+
+# Locations/profiles remain local YAML; moderation/cases use separate local SQLite.
+# This backend controls
+# BUILT-IN ECONOMY BALANCES AND TRANSACTION RECORDS only, not external Vault data.
+# YAML: compatibility migration mode. Existing balances are backed up, imported
+# once into <storage.economy-file>.sqlite, and all runtime operations use SQL.
+# The old YAML is no longer written. Keep that setting/file on upgrades; changing
+# to SQLITE selects a DIFFERENT path unless sqlite-file points to the same ledger.
+# SQLITE: single-server ACID transactions, WAL/FULL durability, exact decimals.
+# POSTGRESQL: shared network balances; all servers use the SAME database and rules.
+# Never share a SQLite file over a network drive. Use PostgreSQL for a network.
+# Recovery: /edx storage pending lists unresolved sale reservations.
+# In 0.2.12+, /edx storage cancel <UUID>, then the same with confirm, cancels ONLY
+# PREPARED (before durable debit intent). Requires essentialsdx.admin.storage.cancel
+# as well as the ordinary storage/base command nodes. It changes no money/items
+# and preserves the sale plus a staff audit. Later/uncertain states are refused;
+# review player data and transactions instead of deleting records or retrying.
+# Storage administration is admitted one action per operator and at most 16 for
+# the server. Extra requests fail immediately with a retry message, not a growing
+# background queue. /edx debug shows "Storage admin actions" separately from SQL
+# counters. This safety budget does not limit ordinary payments or gameplay.
+# Changing ANY storage setting requires a FULL restart (not /reload).
+# Active playtime checkpoints and failed-profile-save retries. Full restart required.
+# One lightweight timer queues an asynchronous snapshot; no player/entity scanning.
+# 10..300 seconds; 60 is recommended. Lower values mean more disk writes.
+# A crash can still lose progress since the last successful snapshot (or more if
+# storage is failing). This does NOT make nickname confirmations durable.
+profiles:
+  checkpoint-seconds: 60
+
+economy:
+  backend: SQLITE
+  sqlite-file: data/economy.sqlite
+  pool-size: 4
+  # Deliberate one-way import, only when the SQL economy is completely empty.
+  # A verified YAML backup is created. Invalid accounts reject the entire import.
+  # Existing SQL balances are never overwritten; YAML originals remain untouched.
+  # After success set this back to false. Do not switch back to stale YAML balances!
+  import-yaml-into-empty-database: false
+  postgresql:
+    host: localhost
+    port: 5432
+    database: essentialsdx
+    username: essentialsdx
+    # Set this environment variable in the server launch environment.
+    # No password is printed in configuration previews or stored in this YAML.
+    password-environment: ESSENTIALSDX_SQL_PASSWORD
+    # verify-full validates encryption AND server identity. 'disable' is allowed
+    # only for an isolated local development database, never a public network.
+    ssl-mode: verify-full
+
+# Backups:
+# YAML writers retain one verified previous .bak file beside every data file.
+# Configuration changes retain the 10 most recent verified ZIP snapshots.
+# Plugin-managed config saves and setup spawn changes also use the local journal
+# recovery/file-transactions.sqlite (automatic, no enable switch). Startup rolls
+# back unfinished saves or finishes committed ones BEFORE loading configuration.
+# A conflicting manual edit stops recovery; it is never silently overwritten.
+# If /edx doctor reports File recovery PAUSED: stop, back up the WHOLE plugin
+# directory including recovery/ and SQLite -wal/-shm files, then restart.
+# Do not delete the journal. It may contain secrets; keep it and backups private.
+# One server per data directory, local disk with atomic replacements only.
+# This does not make ordinary home/profile saves or external editor changes a
+# multi-file transaction, and does not guarantee recovery from hardware failure.
+# SQLite: use /edx storage backup (SQL runtime only); restore to a separate test
+# server first. PostgreSQL: use pg_dump and test pg_restore with your database admin.
+# Legacy Vault APIs are synchronous: external plugins calling the built-in SQL
+# provider can block their calling thread. EssentialsDX's own commands run SQL
+# off-thread; certify third-party plugins individually before enabling network SQL.

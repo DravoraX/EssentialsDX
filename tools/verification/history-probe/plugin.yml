@@ -1,0 +1,13 @@
+# ESSENTIALSDX disposable verification helper — never distribute with the plugin.
+name: EdxHistoryProbe
+version: 1.0.0
+main: EdxHistoryProbe
+api-version: '1.21'
+folia-supported: true
+depend: [EssentialsDX]
+commands:
+  edxhistoryprobe:
+    permission: edxhistoryprobe.use
+permissions:
+  edxhistoryprobe.use:
+    default: op
