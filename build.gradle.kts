@@ -1,3 +1,4 @@
+import com.dravorax.build.ProtectStrings
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import java.util.zip.ZipFile
 
@@ -8,7 +9,7 @@ plugins {
 }
 
 group = "com.dravorax"
-version = "0.4.31"
+version = "0.4.33"
 val essentialsDxVersion = version.toString()
 val obfuscator by configurations.creating {
     isCanBeConsumed = false
@@ -125,9 +126,7 @@ tasks.withType<ShadowJar>().configureEach {
 }
 tasks.shadowJar { archiveClassifier.set("") }
 
-// Opt-in, rename-only transformation of OUR unshaded classes. Dependencies are
-// library inputs here and are shaded afterward using the same normal pipeline.
-// This is not encryption, a PIN check, DRM, or permission to change the licence.
+// Transform plugin-owned unshaded classes, then add untouched runtime libraries.
 val privateObfuscation = layout.buildDirectory.dir("private/obfuscation")
 val obfuscatedClasses = privateObfuscation.map { it.file("plugin-classes.jar") }
 val obfuscationMapping = privateObfuscation.map { it.file("mapping.txt") }
@@ -167,17 +166,26 @@ val obfuscatePlugin by tasks.registering(JavaExec::class) {
         setArgs(arguments)
     }
 }
+val protectPluginStrings by tasks.registering(ProtectStrings::class) {
+    dependsOn(obfuscatePlugin)
+    inputJar.set(obfuscatedClasses)
+    outputJar.set(privateObfuscation.map { it.file("plugin-protected-strings.jar") })
+    decoderClass.set("com/dravorax/essentialsdx/internal/ProtectedStrings")
+    ownNamespace.set("com/dravorax/essentialsdx/")
+}
+val protectedPluginClasses = protectPluginStrings.flatMap { it.outputJar }
+
 val obfuscatedJar by tasks.registering(ShadowJar::class) {
     group = "build"
-    description = "Create a separate private obfuscated plugin JAR; existing artifacts stay unchanged."
-    dependsOn(obfuscatePlugin)
-    from(obfuscatedClasses.map { zipTree(it.asFile) })
+    description = "Build the protected Standalone runtime JAR."
+    from(protectedPluginClasses.map { zipTree(it.asFile) })
     configurations = listOf(project.configurations.runtimeClasspath.get())
     // Shadow's default task excludes dependency JPMS descriptors; custom tasks
     // need the same rule. A shaded Bukkit plugin is not a named JPMS module.
     exclude("module-info.class", "META-INF/versions/**/module-info.class")
     destinationDirectory.set(layout.buildDirectory.dir("private-release"))
     archiveClassifier.set("obfuscated")
+    manifest.attributes["EssentialsDX-Protection"] = "ProGuard + string constants"
 }
 
 // The worker variant has a hard dependency and a separate, deliberately gated
@@ -191,13 +199,13 @@ val regionalDescriptor by tasks.registering(Copy::class) {
 }
 val regionalJar by tasks.registering(ShadowJar::class) {
     group = "build"
-    dependsOn(obfuscatePlugin, regionalDescriptor)
-    from(obfuscatedClasses.map { zipTree(it.asFile) }) { exclude("plugin.yml") }
+    from(protectedPluginClasses.map { zipTree(it.asFile) }) { exclude("plugin.yml") }
     from(regionalDescriptor)
     configurations = listOf(project.configurations.runtimeClasspath.get())
     exclude("module-info.class", "META-INF/versions/**/module-info.class")
     destinationDirectory.set(layout.buildDirectory.dir("private-release"))
     archiveClassifier.set("regional")
+    manifest.attributes["EssentialsDX-Protection"] = "ProGuard + string constants"
 }
 tasks.register("verifyRegionalJar") {
     group = "verification"
@@ -206,6 +214,10 @@ tasks.register("verifyRegionalJar") {
         ZipFile(regionalJar.get().archiveFile.get().asFile).use { jar ->
             val entries = jar.entries().asSequence().map { it.name }.toList()
             check(entries.distinct().size == entries.size)
+            check(jar.getEntry("com/dravorax/essentialsdx/internal/ProtectedStrings.class") != null)
+            listOf("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md").forEach {
+                check(jar.getEntry("META-INF/$it") != null) { "Missing licence resource: $it" }
+            }
             check(entries.none { it.startsWith("com/dravora/multiregion/") || it.endsWith(".java") || it.endsWith("mapping.txt") })
             val descriptor = jar.getInputStream(jar.getEntry("plugin.yml")).bufferedReader().use { it.readText() }
             val declaredVersion = descriptor.lineSequence().firstOrNull { it.startsWith("version:") }
@@ -262,6 +274,7 @@ tasks.register("verifyObfuscatedJar") {
                     check(result.getEntry(it) != null) { "Missing stable entry point: $it" }
                 }
                 check(result.getEntry("com/dravorax/essentialsdx/kits/KitService.class") == null) { "Kit implementation was not renamed." }
+                check(result.getEntry("com/dravorax/essentialsdx/internal/ProtectedStrings.class") != null) { "Missing string bootstrap." }
             }
         }
         logger.lifecycle("Obfuscation verified: $renamed renamed classes; resources/notices preserved; no sources or mapping packaged.")
@@ -276,4 +289,6 @@ tasks.withType<Jar>().configureEach {
     isReproducibleFileOrder = true
     manifest.attributes["Implementation-Title"] = "EssentialsDX"
     manifest.attributes["Implementation-Version"] = project.version
+    manifest.attributes["EssentialsDX-License"] = "GPL-3.0-only"
+    manifest.attributes["EssentialsDX-License-File"] = "META-INF/LICENSE"
 }

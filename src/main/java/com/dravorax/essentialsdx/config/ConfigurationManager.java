@@ -989,7 +989,7 @@ public final class ConfigurationManager {
                 "modules/homes/menu.yml", "modules/warps/menu.yml",
                 "modules/rtp/menu.yml", "modules/teleport/tpa-menu.yml",
                 "modules/moderation/punish-menu.yml", "modules/joinquit/welcome-menu.yml",
-                "modules/economy/sell-menu.yml", "modules/moderation/history-menu.yml",
+                "modules/moderation/history-menu.yml",
                 "modules/moderation/case-menu.yml",
                 "modules/player/help-menu.yml")) {
             final int size = files.get(menu).getInt("size", -1);
@@ -1005,6 +1005,7 @@ public final class ConfigurationManager {
                 validateString(files.get(menu), "title", warnings, menu);
             }
         }
+        validateString(files.get("modules/economy/sell-menu.yml"), "title", warnings, "modules/economy/sell-menu.yml");
         // An explicitly empty prefix/body intentionally suppresses branding/the message.
         files.forEach((name, yaml) -> validateVisualValues(name, yaml, warnings));
         warnings.addAll(com.dravorax.essentialsdx.kits.KitCatalog.validate(

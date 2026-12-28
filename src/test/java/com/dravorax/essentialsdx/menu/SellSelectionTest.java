@@ -1,112 +1,282 @@
 package com.dravorax.essentialsdx.menu;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-import static org.mockito.ArgumentMatchers.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockConstruction;
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
 import com.dravorax.essentialsdx.config.ConfigurationManager;
 import com.dravorax.essentialsdx.economy.SellService;
 import com.dravorax.essentialsdx.messaging.MessageService;
 import com.dravorax.essentialsdx.platform.PlatformScheduler;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.BooleanSupplier;
+import java.util.function.Supplier;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.event.inventory.*;
-import org.bukkit.inventory.*;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.inventory.CraftingInventory;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.InventoryView;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.junit.jupiter.api.Test;
 
 @SuppressWarnings("try")
 class SellSelectionTest {
-    private static void field(Object target,String name,Object value)throws Exception {
-        var field=target.getClass().getDeclaredField(name); field.setAccessible(true); field.set(target,value);
+    private static final BigDecimal VALUE = new BigDecimal("4.00");
+    private static final String PERMISSION = "essentialsdx.command.sell";
+
+    @Test
+    void moveControlsSelectAndRemovePreviewsWithoutTouchingNativeItems() {
+        var harness = new Harness();
+        var preview = mock(ItemStack.class);
+        when(harness.source.clone()).thenReturn(preview);
+        harness.withOpenChest(() -> {
+            harness.click(54, ClickType.SHIFT_LEFT);
+            verify(harness.chest).setItem(0, preview);
+            verify(harness.messages).menuLegacy(eq("Total <value>"), argThat(values -> "$4.00".equals(values.get("value"))));
+
+            harness.click(0, ClickType.NUMBER_KEY);
+            verify(harness.chest, never()).setItem(0, null);
+            var drag = mock(InventoryDragEvent.class);
+            when(drag.getView()).thenReturn(harness.chestView);
+            when(drag.getWhoClicked()).thenReturn(harness.player);
+            when(drag.getRawSlots()).thenReturn(Set.of(1, 53));
+            harness.controller.onDrag(drag);
+            verify(drag).setCancelled(true);
+
+            harness.click(0, ClickType.SHIFT_LEFT);
+            verify(harness.chest).setItem(0, null);
+            harness.closeChest();
+            harness.runQueued();
+
+            verify(harness.selling, never()).sellAsync(any(), any(), anyString(), any(), any(), any());
+            verify(harness.source, never()).setAmount(anyInt());
+            verify(harness.inventory, never()).setItem(anyInt(), any());
+            verify(harness.inventory, never()).addItem(any(ItemStack[].class));
+        });
     }
-    @Test void selectionAndCloseNeverOwnMoveRefundOrDropRealItemsAndShortcutsAreCancelled() throws Exception {
-        var configs=mock(ConfigurationManager.class); when(configs.file(anyString())).thenReturn(new YamlConfiguration());
-        var selling=mock(SellService.class); when(selling.price(any())).thenReturn(BigDecimal.ONE);
-        when(selling.quote(anyCollection())).thenReturn(new SellService.Quote(4,1,BigDecimal.valueOf(4))); when(selling.format(any())).thenReturn("$4");
-        var messages=mock(MessageService.class); when(messages.menuLegacy(anyString(),anyMap())).thenAnswer(call->call.getArgument(0));
-        var controller=new SellMenuController(configs,messages,mock(PlatformScheduler.class),selling);
-        UUID owner=UUID.randomUUID(); var player=mock(Player.class); when(player.getUniqueId()).thenReturn(owner);
-        var inventory=mock(PlayerInventory.class); when(player.getInventory()).thenReturn(inventory);
-        var source=mock(ItemStack.class); var preview=mock(ItemStack.class); when(source.clone()).thenReturn(preview); when(source.getAmount()).thenReturn(4); when(inventory.getItem(0)).thenReturn(source);
-        var type=Class.forName("com.dravorax.essentialsdx.menu.SellMenuController$SellSession");
-        var constructor=type.getDeclaredConstructor(Set.class,long.class); constructor.setAccessible(true);
-        var session=constructor.newInstance(Set.of(10,11),0L);
-        var top=mock(Inventory.class); when(top.getHolder()).thenReturn((InventoryHolder)session); when(top.getSize()).thenReturn(54);
-        field(session,"inventory",top); field(session,"owner",owner); field(session,"infoSlot",4); field(session,"confirmSlot",48); field(session,"cancelSlot",50);
-        var view=mock(InventoryView.class); when(view.getTopInventory()).thenReturn(top);
-        var event=mock(InventoryClickEvent.class); when(event.getView()).thenReturn(view); when(event.getWhoClicked()).thenReturn(player);
-        when(event.getRawSlot()).thenReturn(54); when(event.getSlot()).thenReturn(0); when(event.getClickedInventory()).thenReturn(inventory); when(event.getClick()).thenReturn(ClickType.LEFT);
-        try(var materials=mockStatic(org.bukkit.Material.class, CALLS_REAL_METHODS);
-            var created=mockConstruction(ItemStack.class,(mock,context)->when(mock.getItemMeta()).thenReturn(mock(ItemMeta.class)))) {
-            var material=mock(org.bukkit.Material.class); when(material.isItem()).thenReturn(true);
-            materials.when(()->org.bukkit.Material.matchMaterial(anyString())).thenReturn(material);
-            controller.onClick(event); verify(event).setCancelled(true); verify(top).setItem(10,preview);
-            verify(source,never()).setAmount(anyInt()); verify(inventory,never()).setItem(anyInt(),any());
-            when(event.isShiftClick()).thenReturn(true); controller.onClick(event); verify(event,times(3)).setCancelled(true);
-            var close=mock(InventoryCloseEvent.class); when(close.getInventory()).thenReturn(top); when(close.getPlayer()).thenReturn(player); controller.onClose(close);
-            verify(inventory,never()).addItem(any(ItemStack[].class)); verify(player,never()).getWorld(); verify(source,never()).setAmount(anyInt());
+
+    @Test
+    void closingSubmitsExactlyOnceAndSuppliesTheOriginalPlayerStack() {
+        var harness = new Harness();
+        harness.withOpenChest(() -> {
+            doAnswer(call -> {
+                var stacks = call.<Supplier<List<ItemStack>>>getArgument(1);
+                assertEquals(List.of(harness.source), stacks.get());
+                assertTrue(call.<BooleanSupplier>getArgument(3).getAsBoolean());
+                call.<Runnable>getArgument(4).run();
+                return null;
+            }).when(harness.selling).sellAsync(eq(harness.player), any(), eq(PERMISSION), any(), any(), any());
+            harness.click(54, ClickType.LEFT);
+            harness.closeChest();
+            harness.closeChest();
+            verify(harness.selling, never()).sellAsync(any(), any(), anyString(), any(), any(), any());
+
+            harness.runQueued();
+
+            verify(harness.selling).sellAsync(eq(harness.player), any(), eq(PERMISSION), any(), any(), any());
+            verify(harness.player, never()).closeInventory();
+        });
+    }
+
+    @Test
+    void rapidConfirmClicksAndTheResultingCloseCannotSubmitTwice() {
+        var harness = new Harness();
+        harness.withOpenChest(() -> {
+            harness.click(54, ClickType.LEFT);
+            harness.click(53, ClickType.LEFT);
+            harness.click(53, ClickType.RIGHT);
+
+            verify(harness.player, never()).closeInventory();
+            harness.runQueued();
+
+            verify(harness.player).closeInventory();
+            verify(harness.selling, times(1)).sellAsync(eq(harness.player), any(), eq(PERMISSION), any(), any(), any());
+        });
+    }
+
+    @Test
+    void disconnectBeforeCloseSubmissionKeepsItemsUnsold() {
+        var harness = new Harness();
+        harness.withOpenChest(() -> {
+            harness.click(54, ClickType.LEFT);
+            harness.closeChest();
+            when(harness.player.isOnline()).thenReturn(false);
+            harness.runQueued();
+
+            verify(harness.selling, never()).sellAsync(any(), any(), anyString(), any(), any(), any());
+        });
+    }
+
+    @Test
+    void aPriceReloadBeforeCloseSubmissionKeepsItemsUnsold() {
+        var harness = new Harness();
+        harness.withOpenChest(() -> {
+            harness.click(54, ClickType.LEFT);
+            harness.closeChest();
+            when(harness.configurations.revision()).thenReturn(2L);
+            harness.runQueued();
+
+            verify(harness.selling, never()).sellAsync(any(), any(), anyString(), any(), any(), any());
+        });
+    }
+
+    @Test
+    void changingASelectedStackBeforeCloseSubmissionKeepsItemsUnsold() {
+        var harness = new Harness();
+        harness.withOpenChest(() -> {
+            harness.click(54, ClickType.LEFT);
+            harness.closeChest();
+            when(harness.inventory.getItem(0)).thenReturn(mock(ItemStack.class));
+            harness.runQueued();
+
+            verify(harness.selling, never()).sellAsync(any(), any(), anyString(), any(), any(), any());
+        });
+    }
+
+    @Test
+    void replacingTheSellChestWithAnotherMenuKeepsItemsUnsold() {
+        var harness = new Harness();
+        harness.withOpenChest(() -> {
+            harness.click(54, ClickType.LEFT);
+            harness.closeChest();
+            var otherMenu = mock(InventoryView.class);
+            var otherChest = mock(Inventory.class);
+            when(otherMenu.getTopInventory()).thenReturn(otherChest);
+            when(harness.player.getOpenInventory()).thenReturn(otherMenu);
+            harness.runQueued();
+
+            verify(harness.selling, never()).sellAsync(any(), any(), anyString(), any(), any(), any());
+        });
+    }
+
+    private static final class Harness {
+        final ConfigurationManager configurations = mock(ConfigurationManager.class);
+        final SellService selling = mock(SellService.class);
+        final MessageService messages = mock(MessageService.class);
+        final PlatformScheduler scheduler = mock(PlatformScheduler.class);
+        final Player player = mock(Player.class);
+        final PlayerInventory inventory = mock(PlayerInventory.class);
+        final Inventory chest = mock(Inventory.class);
+        final InventoryView chestView = mock(InventoryView.class);
+        final InventoryView closedView = mock(InventoryView.class);
+        final ItemStack source = mock(ItemStack.class);
+        final ArrayDeque<Runnable> queued = new ArrayDeque<>();
+        final SellMenuController controller = new SellMenuController(configurations, messages, scheduler, selling);
+
+        Harness() {
+            var config = new YamlConfiguration();
+            config.set("confirm-lore", List.of("Total <value>"));
+            when(configurations.file(anyString())).thenReturn(config);
+            when(configurations.revision()).thenReturn(1L);
+            when(selling.price(any())).thenReturn(BigDecimal.ONE);
+            when(selling.enabled()).thenReturn(true);
+            when(selling.quote(any())).thenAnswer(call -> call.<Collection<ItemStack>>getArgument(0).isEmpty()
+                    ? new SellService.Quote(0, 0, BigDecimal.ZERO) : new SellService.Quote(4, 1, VALUE));
+            when(selling.format(VALUE)).thenReturn("$4.00");
+            when(selling.format(BigDecimal.ZERO)).thenReturn("$0");
+            when(messages.configuredLegacy(anyString(), anyString(), anyString())).thenReturn("Sell Items");
+            when(messages.menuLegacy(anyString(), anyMap())).thenAnswer(call -> call.getArgument(0));
+            when(player.getUniqueId()).thenReturn(UUID.randomUUID());
+            when(player.isOnline()).thenReturn(true);
+            when(player.hasPermission(PERMISSION)).thenReturn(true);
+            when(player.getInventory()).thenReturn(inventory);
+            when(inventory.getItem(0)).thenReturn(source);
+            when(source.getAmount()).thenReturn(4);
+            when(source.getType()).thenReturn(Material.IRON_INGOT);
+            when(source.clone()).thenReturn(source);
+            when(chest.getSize()).thenReturn(54);
+            when(chestView.getTopInventory()).thenReturn(chest);
+            when(chestView.getBottomInventory()).thenReturn(inventory);
+            var crafting = mock(CraftingInventory.class);
+            when(crafting.getSize()).thenReturn(5);
+            when(closedView.getTopInventory()).thenReturn(crafting);
+            when(player.getOpenInventory()).thenReturn(closedView);
+            doAnswer(call -> {
+                when(player.getOpenInventory()).thenReturn(chestView);
+                return chestView;
+            }).when(player).openInventory(chest);
+            doAnswer(call -> {
+                closeChest();
+                return null;
+            }).when(player).closeInventory();
+            doAnswer(call -> {
+                queued.add(call.getArgument(1));
+                return null;
+            }).when(scheduler).runLaterEntity(eq(player), any(), any(), eq(1L));
         }
-    }
 
-    @Test void reloadingPricesInvalidatesTheOpenQuoteAndRequiresASeparateConfirmation() {
-        var config = mock(ConfigurationManager.class);
-        var revision = new java.util.concurrent.atomic.AtomicLong(3);
-        when(config.revision()).thenAnswer(call -> revision.get());
-        when(config.file(anyString())).thenReturn(new YamlConfiguration());
-        var messages = mock(MessageService.class);
-        when(messages.configuredLegacy(anyString(), anyString(), anyString())).thenReturn("Sell");
-        var scheduler = mock(PlatformScheduler.class);
-        doAnswer(call -> {
-            call.<Runnable>getArgument(1).run();
-            return null;
-        }).when(scheduler).runLaterEntity(any(), any(), any(), anyLong());
-        var selling = mock(SellService.class);
-        when(selling.quote(anyCollection())).thenAnswer(call -> new SellService.Quote(4, 1,
-                BigDecimal.valueOf(revision.get() == 3 ? 400 : 200)));
-        when(selling.format(any())).thenAnswer(call -> "$" + call.getArgument(0));
-        var controller = new SellMenuController(config, messages, scheduler, selling);
-        var player = mock(Player.class);
-        when(player.getUniqueId()).thenReturn(UUID.randomUUID());
-        when(player.hasPermission("essentialsdx.command.sell")).thenReturn(true);
-        var top = mock(Inventory.class);
-        when(top.getSize()).thenReturn(54);
-        var view = mock(InventoryView.class);
-        when(view.getTopInventory()).thenReturn(top);
-        when(player.getOpenInventory()).thenReturn(view);
-        var click = mock(InventoryClickEvent.class);
-        when(click.getView()).thenReturn(view);
-        when(click.getWhoClicked()).thenReturn(player);
-        when(click.getRawSlot()).thenReturn(48);
-        when(click.getClick()).thenReturn(ClickType.LEFT);
+        void withOpenChest(Runnable test) {
+            try (var bukkit = mockStatic(Bukkit.class);
+                 var materials = mockStatic(Material.class, CALLS_REAL_METHODS);
+                 var stacks = mockConstruction(ItemStack.class,
+                         (stack, context) -> when(stack.getItemMeta()).thenReturn(mock(ItemMeta.class)))) {
+                var material = mock(Material.class);
+                when(material.isItem()).thenReturn(true);
+                materials.when(() -> Material.matchMaterial(anyString())).thenReturn(material);
+                bukkit.when(() -> Bukkit.createInventory(any(InventoryHolder.class), eq(54), eq("Sell Items")))
+                        .thenAnswer(call -> {
+                            when(chest.getHolder()).thenReturn(call.getArgument(0));
+                            return chest;
+                        });
+                controller.open(player);
+                test.run();
+            }
+        }
 
-        try (var bukkit = mockStatic(org.bukkit.Bukkit.class);
-             var materials = mockStatic(org.bukkit.Material.class, CALLS_REAL_METHODS);
-             var stacks = mockConstruction(ItemStack.class, (item, context) ->
-                     when(item.getItemMeta()).thenReturn(mock(ItemMeta.class)))) {
-            var material = mock(org.bukkit.Material.class);
-            when(material.isItem()).thenReturn(true);
-            materials.when(() -> org.bukkit.Material.matchMaterial(anyString())).thenReturn(material);
-            bukkit.when(() -> org.bukkit.Bukkit.createInventory(any(InventoryHolder.class), eq(54), eq("Sell")))
-                    .thenAnswer(call -> {
-                        when(top.getHolder()).thenReturn(call.getArgument(0));
-                        return top;
-                    });
-            controller.open(player);
-            verify(messages).menuLegacy(eq("summary"), eq(Map.of("items", 4, "stacks", 1, "value", "$400")));
+        void click(int rawSlot, ClickType click) {
+            var event = mock(InventoryClickEvent.class);
+            when(event.getView()).thenReturn(chestView);
+            when(event.getWhoClicked()).thenReturn(player);
+            when(event.getRawSlot()).thenReturn(rawSlot);
+            when(event.getClickedInventory()).thenReturn(rawSlot < 54 ? chest : inventory);
+            when(event.getSlot()).thenReturn(rawSlot < 54 ? rawSlot : rawSlot - 54);
+            when(event.getClick()).thenReturn(click);
+            when(event.isLeftClick()).thenReturn(click.isLeftClick());
+            when(event.isRightClick()).thenReturn(click.isRightClick());
+            when(event.isShiftClick()).thenReturn(click.isShiftClick());
+            controller.onClick(event);
+            verify(event).setCancelled(true);
+        }
 
-            revision.incrementAndGet();
-            controller.onClick(click);
-            controller.onClick(click);
-            verify(selling, never()).sellAsync(any(), any(), anyString(), any(), any(), any());
-            verify(messages).send(eq(player), eq("economy.failed"), argThat(args -> args.get("reason").toString().contains("Reopen /sell")));
-            verify(player).closeInventory();
+        void closeChest() {
+            var event = mock(InventoryCloseEvent.class);
+            when(event.getInventory()).thenReturn(chest);
+            when(event.getPlayer()).thenReturn(player);
+            when(event.getView()).thenReturn(chestView);
+            controller.onClose(event);
+            when(player.getOpenInventory()).thenReturn(closedView);
+        }
 
-            controller.open(player);
-            verify(messages).menuLegacy(eq("summary"), eq(Map.of("items", 4, "stacks", 1, "value", "$200")));
-            controller.onClick(click);
-            verify(selling).sellAsync(eq(player), any(), eq("essentialsdx.command.sell"), any(), any(), any());
+        void runQueued() {
+            while (!queued.isEmpty()) queued.remove().run();
         }
     }
 }

@@ -43,8 +43,8 @@ selling:
   enabled: true
   # ESSENTIALSDX uses sell-prices.yml. DISABLED safely turns item selling off.
   price-source: ESSENTIALSDX
-  # true: /sell opens the selection/preview menu. Items stay in the player's inventory.
-  # Left-click a stack to select it, then confirm. Players can still use /sell hand.
+  # true: /sell opens a double chest. Click or shift-click stacks to add them.
+  # Close the chest or use its confirmation button to sell. /sell hand still works.
   # false: /sell immediately sells the held item.
   open-menu-on-sell: true
   sellall-enabled: true

@@ -58,8 +58,8 @@ async function click(s,slot){s.client.write('window_click',{windowId:s.window,st
  await command(s,'/clearinventory DXRegion2 confirm',t=>t.includes('inventory cleared'));
  await command(s,'/give DXRegion2 diamond 4');await wait(()=>s.items[36]?.itemCount===4&&s.items[36]?.itemId===data.itemsByName.diamond.id,'four diamonds');
  const previous=snapshot().sales.map(r=>r.id),seq=s.seq;await command(s,'/sell');await wait(()=>s.seq>seq&&s.contents.length>=54,'selection menu');
- await click(s,81);assert.equal(s.contents[10]?.itemCount,4);
- await command(s,'/edxsalegate arm',t=>t.includes('gate armed'));await click(s,48);
+ await click(s,81);assert.equal(s.contents[0]?.itemCount,4);
+ await command(s,'/edxsalegate arm',t=>t.includes('gate armed'));await click(s,53);
  let found;await wait(async()=>{const p=await native(),state=snapshot(),id=receipt(p);found=state.sales.find(r=>r.id===id&&!previous.includes(id));
   return found?.state==='DEBIT_INTENT'&&p.Inventory.length===0&&Number(state.balance)===1000;},'native receipt + intent before SQL completion',4000);
  const manifest={platform,id:found.id,state:found.state,amount:found.amount,nativeInventory:[],balanceBeforeCredit:1000};

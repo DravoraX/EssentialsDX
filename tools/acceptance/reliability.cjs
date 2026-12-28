@@ -60,9 +60,10 @@ function sql(file,action){const db=new DatabaseSync(path.join(root,'plugins/Esse
  assert.equal(access.state,0);assert.equal(access.bans.revoked,1);assert.match(access.bans.digest,/^[0-9a-f]{64}$/);assert(access.audits>=5);
  await clear(owner);
  await command(owner,'/give DXAudit diamond 4');await wait(()=>count(owner,'diamond')===4,'four diamonds');
- await open(owner,'/sell');await click(owner,81);assert.equal(owner.contents[10]?.itemCount,4,'preview selected');
- await close(owner);assert.equal(count(owner,'diamond'),4,'closing selection keeps inventory');
- await open(owner,'/sell');await click(owner,81);const saleFrom=owner.messages.length;await click(owner,48);
+ await open(owner,'/sell');assert.equal(owner.contents.length,90,'six-row sell chest and player inventory');
+ await click(owner,81);assert.equal(owner.contents[0]?.itemCount,4,'preview selected');
+ await click(owner,0);await close(owner);assert.equal(count(owner,'diamond'),4,'removing a selection keeps inventory');
+ await open(owner,'/sell');await click(owner,81);const saleFrom=owner.messages.length;await close(owner);
  await wait(()=>owner.messages.slice(saleFrom).some(t=>t.includes('sold')&&t.includes('400.00')),'selected sale');
  assert.equal(count(owner,'diamond'),0);await command(owner,'/eco take DXAudit 400',t=>t.includes('completed'));
  const previousRewards=sql('modules/kits/data/kits.sqlite',d=>d.prepare("SELECT id FROM kit_command_rewards WHERE player=? AND kit='edx_reward_fixture'").all('80a81c62-b964-31eb-815b-a016c58cb9b2')).map(r=>r.id);
@@ -79,5 +80,5 @@ function sql(file,action){const db=new DatabaseSync(path.join(root,'plugins/Esse
  await command(again,'/nick off',t=>t.includes('reset the nickname'));assert(!profile().includes('nickname:'),'nickname reset committed');
  await clear(again);
  emit('PASS',{platform,checks:['non-op-denials','maintenance-durable-state','maintenance-UUID-access','IP-hash-login-block','audited-revoke',
-  'selection-cancel-no-item-movement','native-selected-sale','trusted-kit-command-order-and-completion','reconnect-no-reward-replay','nickname-save-before-ack','profile-reconnect-and-reset']});
+  'deselection-no-item-movement','native-sale-on-close','trusted-kit-command-order-and-completion','reconnect-no-reward-replay','nickname-save-before-ack','profile-reconnect-and-reset']});
 })().catch(e=>{emit('FAIL',{message:e.message,stack:e.stack});process.exitCode=1;}).finally(async()=>{clients.forEach(s=>{if(!s.ended)s.client.end('acceptance complete');});await delay(500);log.end();});

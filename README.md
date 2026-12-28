@@ -1,6 +1,6 @@
 # EssentialsDX
 
-This repository contains the 0.4.31 source. The release notes below describe earlier verified builds. Generated JARs and local verification archives are kept outside this source repository.
+Download the Standalone, Regional and Velocity Vanish jars from the [latest GitHub release](https://github.com/DravoraX/EssentialsDX/releases/latest). The notes below cover earlier builds.
 
 ## Release 0.4.30
 
@@ -271,7 +271,7 @@ Portable stations use real Minecraft menus and server-owned recipes, inputs, XP/
 
 `modules/economy/config.yml` supports `AUTO` and `BUILTIN`. `AUTO` uses a registered Vault/VaultUnlocked provider when present. Otherwise EssentialsDX publishes its built-in economy through the classic Vault contract retained by VaultUnlocked, so compatible shop and permission plugins can consume it. `storage.yml` selects single-server `SQLITE` (new default), shared `POSTGRESQL`, or legacy `YAML` compatibility migration into `<storage.economy-file>.sqlite`. SQL uses exact decimals and durable transaction IDs. Kits and moderation/cases use separate local SQLite ledgers; profiles and locations remain local YAML. Read [storage and recovery](docs/STORAGE_RECOVERY.md) before upgrading. Retained YAML is not a live balance/history file; do not downgrade to YAML-only builds. Classic Vault calls remain synchronous even when a third-party caller uses SQL-backed balances.
 
-Item pricing is deliberately separate because Vault does not define a shop-price API. `sell-prices.yml` owns explicit material values, while `selling.price-source` chooses `ESSENTIALSDX` or `DISABLED`. `/sell` can open a selection/preview inventory while items stay with the player, `/sell hand` performs the direct flow, and `/sellall` remains separately configurable. External-provider sales are not crash-atomic. SQL sales record intent, checkpoint a receipt with the native inventory on its owning thread, then credit once. A matching reconnect receipt can reconcile a pending checkpoint; ambiguous outcomes retain exact item data for review and are never blindly retried. Unpriced/custom items are not sold. Update legacy customized sell-menu instructions to selection wording.
+Item pricing is deliberately separate because Vault does not define a shop-price API. `sell-prices.yml` owns explicit material values, while `selling.price-source` chooses `ESSENTIALSDX` or `DISABLED`. `/sell` opens a double chest where you can click or shift-click stacks to add them, then close the chest or use its bottom-right button to sell. `/sell hand` sells the held stack directly, and `/sellall` has its own configuration switch. External-provider sales are not crash-atomic. SQL sales record intent, checkpoint a receipt with the native inventory on its owning thread, then credit once. A matching reconnect receipt can reconcile a pending checkpoint; ambiguous outcomes retain exact item data for review and are never blindly retried. Unpriced/custom items are not sold. Items stay in the native inventory until the sale processes.
 
 PlaceholderAPI exposes `%essentialsdx_homes%`, `%essentialsdx_home_limit_default%`, `%essentialsdx_region_provider%`, `%essentialsdx_version%`, `%essentialsdx_vanished%`, and `%essentialsdx_afk%`.
 

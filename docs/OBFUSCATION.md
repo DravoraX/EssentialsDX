@@ -1,65 +1,32 @@
-# Private obfuscated builds
+# Protected EssentialsDX builds
 
-EssentialsDX has an optional **rename-only** build that makes casual bytecode reading less convenient. It does not make a Java JAR undecompilable, prevent AI tools from analyzing it, authenticate someone through a comment, or prevent a server owner from patching it. Never describe it as encryption or a source-code password lock.
+The Standalone, Regional and Velocity Vanish release builds rename internal Java classes and members with ProGuard. A second pass obscures eligible bytecode string constants. Public APIs, Bukkit and Velocity entry points, persisted enum names, and dependency service descriptors retain the names needed at runtime.
 
-## What changes
+String protection applies to plugin-owned string load instructions between 8 and 2,048 Java characters. The JVM resolves and interns each transformed string when that site is first used. Plugin descriptors, configuration files, annotation values, constant fields, and string concatenation recipes retain their usual format. The decoder ships with each jar, so access to the bytecode still allows recovery of names, strings, and logic. Keep credentials out of code and bundled resources.
 
-- Internal plugin classes, methods and fields receive short replacement names.
-- The September 15 hardening profile also flattens renamed internal packages under `com.dravorax.essentialsdx.internal`, hiding feature/package names. Public APIs stay in their documented packages. Plugin-owned class-name string constants are adapted by ProGuard.
-- Original source filenames become `EssentialsDX`; local-variable debugging names are removed. Line numbers remain to support private stack-trace recovery.
-- Bukkit entry points, event annotations, the public extension API, reflected Vault entry point and persisted enum names remain stable.
-- Dependencies are **not obfuscated**. The existing Shadow relocation for Kyori/Hikari, JDBC native files, service-provider descriptors, YAML configuration and licence notices are retained.
-- There is no runtime licensing service, network callback, hidden administrator command, kill switch, password or recovery bypass. This adds no repeating tasks or player checks.
+## Build and verify
 
-Shrinking, optimization, aggressive overloading and access-rewriting remain disabled. Increasing those settings can break reflection, native inventories or integrations; it must be justified by tests, not by claims of stronger security. Package flattening adds no runtime work and is tested with the transformed artifact.
-
-## Build
-
-Use a complete Java 21 JDK, then run:
+Use a Java 21 JDK with the usual EssentialsDX build dependencies.
 
 ```powershell
-./gradlew.bat verifyObfuscatedJar
+./gradlew.bat verifyObfuscatedJar verifyRegionalJar :vanish-proxy:verifyProtectedJar
 ```
 
-The build resolves pinned ProGuard 7.10.0 as a **build-only** dependency. It processes the plugin's own unshaded classes against its compile classpath and JDK modules, then shades ordinary runtime libraries afterward. The normal `shadowJar`, source archive and development workflow remain available and unchanged.
+The Proxy build normally resolves the PacketEvents API. For a known local PacketEvents Velocity jar, pass `-PedxPacketEventsJar=<path>`. PacketEvents and MultiRegionDX remain separately installed dependencies where required.
 
-Outputs:
-
-The September 30 destination increment verifies 230 renamed classes;
-[exact build/native evidence](DEVELOPMENT_VERIFICATION_2026-09-30_DESTINATIONS.md) identifies
-its artifact and remaining acceptance limits. Earlier development artifacts are
-kept unchanged; a newer source/build does not retroactively validate an older JAR.
-The earlier `dist/private-obfuscated/EssentialsDX-0.1.0.jar` is retained unchanged.
-Its internal version remains `0.1.0-SNAPSHOT`. The new development artifact uses
-the friendly filename `EssentialsDX-0.2.1.jar` and internal `0.2.1-SNAPSHOT` version.
-The October 1 `EssentialsDX-0.2.2.jar` checkpoint (internal `0.2.2-SNAPSHOT`)
-verifies 233 renamed classes and has a
-[separate exact-artifact verification record](DEVELOPMENT_VERIFICATION_2026-09-30_HISTORY.md).
-Build-task output names follow the version configured in `build.gradle.kts`.
-
-| Path | Purpose |
+| Runtime artifact | Gradle output |
 |---|---|
-| `build/private-release/EssentialsDX-<version>-obfuscated.jar` | Separate runtime JAR for private staging |
-| `build/private/obfuscation/mapping.txt` | Private original-to-obfuscated name mapping; never included in the runtime JAR |
-| `build/private/obfuscation/plugin-classes.jar` | Intermediate transformed plugin classes; not a server plugin by itself |
+| Standalone | `build/private-release/EssentialsDX-<version>-obfuscated.jar` |
+| Regional worker | `build/private-release/EssentialsDX-<version>-regional.jar` |
+| Velocity Vanish | `vanish-proxy/build/private-release/EssentialsDX-Vanish-Proxy-<version>.jar` |
 
-`verifyObfuscatedJar` checks that at least 50 classes were actually renamed, required entry points remain, original non-class resources match, there are no duplicate entries, and Java sources/private mapping files were not packaged. This artifact check is not a runtime compatibility test. Test the **transformed** JAR on your server version with your integrations before replacing an existing installation.
+Gradle applies ProGuard and ASM to the unshaded, plugin-owned classes before adding the runtime libraries. The normal `shadowJar` tasks produce development builds. ProGuard mappings are in each project's `build/private/obfuscation` directory. Keep the exact source revision, transformation rules, mapping, and artifact hash together for stack-trace recovery.
 
-Keep a private copy of the exact source revision, build tools/rules, original JAR, obfuscated JAR and mapping for each artifact hash. Rebuilding can change name assignments. ProGuard ReTrace uses the matching mapping to interpret stack traces; a PIN cannot replace a missing mapping or source backup. Keep these backups outside public release folders and back them up using your normal encrypted storage/access controls.
+## Licence and distribution
 
-## Licence and distribution boundary
+EssentialsDX v0.4.31 was published under GPL-3.0-only. The protected builds continue to include `META-INF/LICENSE`, `META-INF/NOTICE`, and `META-INF/THIRD_PARTY_NOTICES.md`. Obfuscation changes the compiled representation. The GPL terms and recipients' existing rights still apply, including the corresponding-source requirements when distributing binaries.
 
-The owner reports that the project has not been distributed. This optional build does **not** change `LICENSE`, `NOTICE` or third-party obligations, and is presently intended for private staging. The repository still declares GPL-3.0-only. An obfuscated copy does not remove GPL source/modification rights when distributed under those terms.
-
-A future proprietary distribution needs an ownership/provenance and dependency review before changing the licence. In particular, Spigot/Bukkit and PlaceholderAPI have GPL licensing considerations, VaultUnlockedAPI declares LGPLv3, and `compileOnly` describes packaging—not a blanket licensing exemption. This is a review flag, not a legal conclusion that every private Minecraft plugin is prohibited. Obtain qualified licensing advice before commercial closed-source distribution.
-
-The existing `dist/` contains original source/Javadoc archives for the earlier build. They have **not** been deleted or secretly relicensed. Do not accidentally share a complete project, private mapping or source archive believing the obfuscated JAR has protected it. Any public source-delivery obligations still apply under the licence chosen lawfully for that distribution.
-
-## Why there is no PIN comment
-
-Java comments usually do not survive compilation. A comment added as a JAR resource is readable by anyone opening that ZIP. Putting an unlock/recovery value beside an instruction to ask for it gives readers the value. Other AI systems do not have a trusted connection to this conversation or an authentication service that verifies ownership. Owner notices may communicate attribution; they cannot force another tool to refuse analysis.
-
-The short codes supplied in chat are not included in production code, resources, a master password or this guide. Do not reuse them for real credentials. If a separately authorized account/download system is built later, it should use its own strong credentials and genuine server-side authorization; it still would not prevent decompilation of downloaded bytecode.
+A future proprietary edition requires confirmation of copyright ownership and a review of all included and linked code. See the [GPL text](https://www.gnu.org/licenses/gpl-3.0.html), [FSF guidance on plug-ins](https://www.gnu.org/licenses/gpl-faq.en.html#GPLAndPlugins), and [third-party notices](../THIRD_PARTY_NOTICES.md).
 
 ## Verification record
 

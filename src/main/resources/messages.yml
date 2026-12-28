@@ -169,7 +169,6 @@ economy:
   nothing-to-sell: "<yellow>You are not holding any configured sellable items.</yellow>"
   sold: "<green>Sold <body><items></body> item(s) for <lime><amount></lime>. Balance: <body><balance></body>.</green>"
   selling-disabled: "<yellow>Item selling is disabled. Check economy/config.yml and sell-prices.yml.</yellow>"
-  sell-use-drag: "<orange>Use a normal left-click to select items from your inventory.</orange> <muted>Confirm the sale when ready. Shift-click, hotbar swaps and collection shortcuts are blocked.</muted>"
 
 moderation:
   archive-review: "<orange><bold>ʀᴇᴠɪᴇᴡ ʜɪsᴛᴏʀʏ ᴀʀᴄʜɪᴠᴇ</bold></orange><newline><muted>Archive <amount> inactive record(s). Active restrictions, audit data and escalation stay intact.</muted><newline><muted>Reason: <reason></muted><newline><lime>Confirm within 60 seconds:</lime> <body>/clearhistory <player> confirm <token></body>"

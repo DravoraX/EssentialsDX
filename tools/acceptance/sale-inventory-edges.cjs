@@ -1,4 +1,4 @@
-// LOCAL DISPOSABLE ONLY: full inventory/custom metadata, cancel/disconnect, stale selection and rapid confirm.
+// LOCAL DISPOSABLE ONLY: full inventory/custom metadata, disconnect, stale selection and rapid confirm.
 // Not a simulation of physical power loss or every intermediate checkpoint.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{DatabaseSync}=require('node:sqlite');
 const platform=process.argv[2],ports={folia:25580,purpur:25584};if(!ports[platform])throw Error('Use folia|purpur fixtures');
@@ -48,23 +48,26 @@ async function close(s){s.c.write('close_window',{windowId:s.window});s.window=n
  await command(s,'/item barrier 2176',t=>t.includes('2176')&&t.includes('barrier'));
  await wait(()=>storage(s).filter(Boolean).length===36,'36 full native storage slots');
  const original=serialize(storage(s)),custom=serialize(storage(s)[0]);assert.equal(count(s,'diamond'),8);assert.equal(count(s,'barrier'),2176);
- await open(s);for(const [mode,button] of [[1,0],[2,8],[6,0]]){click(s,82,mode,button);await delay(200);assert.equal(serialize(storage(s)),original,'Shortcut did not move items');}
- click(s,81);await delay(300);assert(!s.menu[10]?.itemCount,'Custom named/lore item was not offered for sale');
- click(s,82);await delay(300);assert.equal(s.menu[10]?.itemCount,4);assert.equal(serialize(storage(s)),original);
+ await open(s);for(const [mode,button] of [[2,8],[6,0]]){click(s,82,mode,button);await delay(200);assert.equal(serialize(storage(s)),original,'Shortcut did not move items');}
+ click(s,81);await delay(300);assert(!s.menu[0]?.itemCount,'Custom named/lore item was not offered for sale');
+ click(s,82,1);await delay(300);assert.equal(s.menu[0]?.itemCount,4,'Shift-click selected the priced stack');assert.equal(serialize(storage(s)),original);
  s.c.end('disconnect with selected full inventory');await wait(()=>s.ended,'disconnect');await delay(900);s=await login();
  assert.equal(serialize(storage(s)),original,'Full inventory and metadata retained after disconnect');assert.deepEqual(state(),before);
  await open(s);click(s,82);await delay(200);s.c.write('held_item_slot',{slotId:1});
- await command(s,'/more 3',t=>t.includes('3'));const staleFrom=s.messages.length;click(s,48);
+ await command(s,'/more 3',t=>t.includes('3'));const staleFrom=s.messages.length;click(s,53);
  await wait(()=>s.messages.slice(staleFrom).some(t=>t.includes('changed')||t.includes('failed')),'stale selection rejection');assert.deepEqual(state(),before);
- await close(s);await command(s,'/more 4',t=>t.includes('4'));assert.equal(serialize(storage(s)),original);
- await open(s);click(s,82);await delay(200);const saleFrom=s.messages.length;click(s,48);click(s,48);
+ await wait(()=>s.window===null,'stale selection chest closed');await command(s,'/more 4',t=>t.includes('4'));assert.equal(serialize(storage(s)),original);
+ await open(s);click(s,82);await delay(200);const saleFrom=s.messages.length;click(s,53);click(s,53);
  await wait(()=>s.messages.slice(saleFrom).some(t=>t.includes('sold')&&t.includes('400.00')),'exact single selected sale');
  await wait(()=>Number(state().balance)===Number(before.balance)+400,'single SQL credit');await delay(1200);
  assert.equal(state().credits,before.credits+1);assert.equal(state().pending,0);assert.equal(count(s,'diamond'),4);assert.equal(count(s,'barrier'),2176);assert.equal(serialize(storage(s)[0]),custom,'Custom item metadata preserved');
  await command(s,'/sellall',t=>t.includes('not holding')||t.includes('sellable'));assert.equal(count(s,'diamond'),4);assert.equal(count(s,'barrier'),2176);
- emit('PASS',{platform,checks:['36-full-slots','named-and-lore-item-protection','shortcut-no-transfer','disconnect-selected-menu-preserves-items-and-metadata','stale-selection-no-credit','rapid-confirm-one-credit','custom-and-unpriced-unsold'],saleCredit:400});
+ emit('PASS',{platform,checks:['36-full-slots','named-and-lore-item-protection','shortcut-no-transfer','shift-click-selects','disconnect-selected-menu-preserves-items-and-metadata','stale-selection-no-credit','rapid-confirm-one-credit','custom-and-unpriced-unsold'],saleCredit:400});
 })().catch(e=>{emit('FAIL',{message:e.message,stack:e.stack});process.exitCode=1;}).finally(async()=>{
- if(prepared&&current&&!current.ended){try{if(current.window!==null)await close(current);
+ if(prepared&&current&&!current.ended){try{if(current.window!==null){
+  if(current.menu[0]?.itemCount){click(current,0);await delay(250);}
+  await close(current);
+ }
   await command(current,'/clearinventory DXRegion2',t=>t.includes('confirm'));await command(current,'/clearinventory DXRegion2 confirm',t=>t.includes('inventory cleared'));
   const difference=Number(state().balance)-Number(initialBalance);if(difference>0)await command(current,'/eco take DXRegion2 '+difference,t=>t.includes('completed'));
   assert.equal(state().balance,initialBalance);emit('RESTORED',{balance:initialBalance,inventory:'empty disposable inventory'});

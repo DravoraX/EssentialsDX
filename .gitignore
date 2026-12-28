@@ -17,3 +17,4 @@ dist/private-obfuscated/
 /tools/acceptance/*-before.yml
 /docs/SWORDSMP_RANK_PERMISSIONS.md
 /docs/swordsmp-rank-policy.json
+!/buildSrc/src/main/java/com/dravorax/build/

@@ -1,12 +1,12 @@
 # EssentialsDX on MultiRegionDX workers
 
-Install EssentialsDX 0.4.25 Regional
+Install [EssentialsDX 0.4.25 Regional](../dist/release-0.4.25/EssentialsDX-0.4.25-Regional.jar)
 on managed MultiRegionDX workers. The worker variant includes shared player
 services, regional travel and optional shared homes and warps. It requires the installed MultiRegionDX plugin
 and private API 1.2 for its baseline mode. API 1.5 network travel is optional.
 Install one EssentialsDX variant per server and keep the compile-only SDK out of
 `plugins`. Paper, Folia and Purpur are the worker targets. Spigot and ordinary
-servers use the standalone JAR.
+servers use the [standalone JAR](../dist/release-0.4.25/EssentialsDX-0.4.25.jar).
 
 ## Implemented scope
 
@@ -185,8 +185,9 @@ enabled. Configure prices in `modules/economy/sell-prices.yml`, select
 `/sell hand` bypasses the menu, and `/sellall` also needs
 `selling.sellall-enabled: true`. Grant `essentialsdx.command.sell` and/or
 `essentialsdx.command.sellall`; neither is granted to ordinary players by default.
-The menu selects previews while items stay in the native inventory. It is not
-a temporary deposit inventory.
+Click or shift-click stacks into the double-chest menu. Click a stack in the
+chest to remove it. Closing the chest or clicking the bottom-right button
+submits the sale. The native inventory holds the items until the sale processes.
 
 Each sale records its debit intent, worker ID, session and fencing token before
 removing items on the player's owner thread. The worker then saves native player

@@ -113,6 +113,14 @@ class ConfigurationManagerTest {
         assertSame(live, manager.file("modules/kits/menu.yml"));
         assertThrows(IllegalArgumentException.class, () -> manager.visualPresetChanges(null));
     }
+    @Test void fixedSellChestLoadsWithoutASizeAndToleratesOldLayoutSettings() {
+        final String file = "modules/economy/sell-menu.yml";
+        assertFalse(manager.file(file).isSet("size"));
+        assertDoesNotThrow(() -> manager.setAndSave(file, "size", 27));
+        assertDoesNotThrow(() -> manager.setAndSave(file, "confirm-slot", 48));
+        assertThrows(ConfigurationException.class, () -> manager.setAndSave(file, "title", ""));
+    }
+
     @Test void caseMenuRejectsInvalidSettingsWithoutReplacingWorkingConfiguration() {
         String file = "modules/moderation/case-menu.yml"; var live = manager.file(file);
         for (String key : java.util.List.of("enabled", "actions.assign", "actions.note", "actions.evidence", "actions.appeal", "actions.close", "actions.reopen")) {

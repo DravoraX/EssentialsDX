@@ -1,5 +1,14 @@
 # EssentialsDX changelog
 
+## 0.4.33
+
+- Simplify the sell menu to a double chest with one confirmation button. Click or shift-click stacks to add them, then close the chest or click the button to sell.
+
+## 0.4.32
+
+- Extend internal bytecode renaming to the Velocity Vanish release jar and obscure eligible string constants in all three release variants.
+- Preserve plugin entry points, third-party notices, and the existing GPL-3.0-only terms.
+
 ## 0.4.31 — December 21, 2026
 
 - Add opt-in first-join supplies for Regional workers. New shared survival profiles receive 15 steak and five wooden tools through fenced, recoverable inventory delivery, independently of the public kits module.

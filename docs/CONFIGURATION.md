@@ -178,7 +178,7 @@ Both menu styles read the same fields.
 - `selling.price-source`: `ESSENTIALSDX` reads explicit values from `sell-prices.yml`; `DISABLED` turns off EssentialsDX item selling. To give another plugin the unqualified `/sell` label, also configure server command ownership or disable the conflicting plugin command as described by your server platform. Vault supplies balance transactions, not item prices.
 - `selling.open-menu-on-sell`: true makes `/sell` open `sell-menu.yml`; `/sell hand` always requests the direct held-item path.
 - `selling.sellall-enabled` and `protect-custom-items` independently control bulk sales and protection for named, enchanted, damaged, lore-bearing, modelled, or plugin-tagged items.
-- `sell-menu.yml`: deposit slots, live quote item, confirm/cancel actions, and presentation. Closing returns unsold items. YAML/external providers credit before removal; SQL uses durable intent and a native inventory checkpoint before idempotent credit. See [recovery boundaries](STORAGE_RECOVERY.md).
+- `sell-menu.yml`: title and confirmation button appearance. The menu uses a double chest with a single button in the bottom-right. Closing the chest or clicking that button submits the selected stacks. Click a selected stack in the chest to remove it before submitting. YAML/external providers credit before removal; SQL uses durable intent and a native inventory checkpoint before idempotent credit. See [recovery boundaries](STORAGE_RECOVERY.md).
 
 ### `modules/items/config.yml`
 

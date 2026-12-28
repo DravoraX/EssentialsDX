@@ -428,8 +428,10 @@ Permissions/module availability, item identity and current quote are rechecked b
 share a bounded per-process gate and the durable cross-server admission guard.
 Metadata-bearing custom items are excluded by default. Quotes round down to the
 configured precision; a zero-value quote consumes nothing. The sell menu selects
-previews while items remain in the player's native inventory. Closing/cancelling
-does not refund, move or drop items; there is no temporary deposit to recover.
+previews while items remain in the player's native inventory. A player closing
+the chest or clicking its confirmation button submits the same sale. Unsold
+items stay in the native inventory, including when a player disconnects before
+submission.
 
 ## Administration
 
