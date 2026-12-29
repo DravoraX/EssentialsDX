@@ -229,6 +229,8 @@ player:
   playtime: "<muted><player>'s playtime:</muted> <lime><time></lime>"
   list: "<muted>Online (<count>):</muted> <body><players></body>"
   help-title: "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>EssentialsDX Hᴇʟᴘ</bold></gradient>"
+  help-no-topics: "<muted>There are no help topics available to you.</muted>"
+  help-text-topics: "<muted>Use <aqua><command> (topic)</aqua> to read a guide.</muted>"
   help-category-missing: "<yellow>Help category <body><category></body> is missing or unavailable to you.</yellow>"
 
 nick:

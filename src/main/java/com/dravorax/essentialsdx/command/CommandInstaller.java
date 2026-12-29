@@ -182,8 +182,10 @@ public final class CommandInstaller {
         registry.register("playtime", "essentialsdx.command.playtime", Module.PLAYER, playerCommands::playtime,
                 CommandInstaller::onlinePlayers);
         registry.register("list", "essentialsdx.command.list", Module.PLAYER, playerCommands::list);
-        registry.register("help", "essentialsdx.command.help", Module.PLAYER, playerCommands::help,
-                playerCommands::helpSuggestions);
+        registry.register("help", com.dravorax.essentialsdx.menu.HelpMenuController.PLAYER_PERMISSION, Module.PLAYER,
+                playerCommands::help, playerCommands::helpSuggestions);
+        registry.register("admin", com.dravorax.essentialsdx.menu.HelpMenuController.ADMIN_PERMISSION, null,
+                playerCommands::adminHelp, playerCommands::adminHelpSuggestions);
         registry.register("motd", "essentialsdx.command.motd", Module.PLAYER, playerCommands::motd);
         registry.register("rules", "essentialsdx.command.rules", Module.PLAYER, utility::rules);
 

@@ -124,7 +124,7 @@ Paper’s asynchronous chunk API is used when available. Candidate generation an
 
 | Folder | Important settings |
 |---|---|
-| `player/` | Profile commands, vanished-player list policy, `help-menu.yml`, text fallback/MOTD, and `rules.yml` |
+| `player/` | Profile commands, vanished-player list policy, the player guide in `player-help-menu.yml`, the admin catalog in `help-menu.yml`, MOTD, and `rules.yml` |
 | `settings/` | Personal options, their defaults, and per-screen menu styling |
 | `stats/` | Standalone `/stats` fields, order, item materials, labels and formatting |
 | `nicknames/` | Visible length plus MiniMessage, RGB, gradient, legacy color, and PlaceholderAPI policy |
@@ -179,6 +179,22 @@ Both menu styles read the same fields.
 - `selling.open-menu-on-sell`: true makes `/sell` open `sell-menu.yml`; `/sell hand` always requests the direct held-item path.
 - `selling.sellall-enabled` and `protect-custom-items` independently control bulk sales and protection for named, enchanted, damaged, lore-bearing, modelled, or plugin-tagged items.
 - `sell-menu.yml`: title and confirmation button appearance. The menu uses a double chest with a single button in the bottom-right. Closing the chest or clicking that button submits the selected stacks. Click a selected stack in the chest to remove it before submitting. YAML/external providers credit before removal; SQL uses durable intent and a native inventory checkpoint before idempotent credit. See [recovery boundaries](STORAGE_RECOVERY.md).
+
+### `modules/worth/config.yml`
+
+Install [PacketEvents 2.15.1 for Spigot](https://modrinth.com/plugin/packetevents/version/qayhOCO2) in the plugins directory of each Minecraft server that should display Worth. This is the Bukkit server dependency for Paper, Folia, Purpur and Spigot. The display supports Java Edition clients and servers on 1.21.5 or newer. Worth works independently of the Economy module, EssentialsDX sell commands and Regional shared sales.
+
+Edit the material prices under `prices`. Each amount prices one item and overrides the same material in `modules/economy/sell-prices.yml`. EssentialsDX sell commands use the same table when they are enabled. If another plugin handles sales, set its prices here for the tooltip. Use zero to remove a material from the table. With an empty Worth price mapping, the existing sale prices apply.
+
+```yaml
+enabled: true
+lore: "Worth: <value>"
+prices:
+  DIAMOND_PICKAXE: 30.00
+  DIRT: 30.00
+```
+
+With the default currency, a plain diamond pickaxe shows `Worth: $30.00` and a stack of two dirt shows `Worth: $60.00`. The optional `<amount>` placeholder shows the stack count. The display uses the sale's decimal precision and skips items excluded by the economy's custom-item protection. Set `enabled: false` to hide the tooltip while keeping the configured sale prices. Apply edits with the EssentialsDX configuration reload.
 
 ### `modules/items/config.yml`
 
@@ -240,6 +256,7 @@ the menu content and inventory layout.
 - `modules/moderation/punish-menu.yml`
 - `modules/moderation/history-menu.yml`
 - `modules/joinquit/welcome-menu.yml`
+- `modules/player/player-help-menu.yml`
 - `modules/player/help-menu.yml`
 - `modules/kits/menu.yml` and `modules/kits/editor.yml`
 - `modules/stats/menu.yml`
@@ -258,4 +275,27 @@ Workbench now belongs to `workstations`, not `utility`. Move an old `modules/uti
 
 Existing message prefixes, menu titles, and category lists are preserved. To adopt the entire new default visual layout, back up the specific customized YAML before replacing it with the bundled version, or review the appearance preset in `/edx setup`. Alternatively merge only the desired settings: copy `categories.workstations` and/or `categories.kits` from the bundled `modules/player/help-menu.yml` into your existing help file and choose free slots. Kits uses slot 38 by default; verify that your custom layout has not occupied it. Open `/edx reload` and click green Apply after reviewing. This adds the guides without replacing other categories. New installations receive both automatically. See [owner workflows](OWNER_WORKFLOWS_0_3_2.md) for module saving, name-based maintenance and live warp menus.
 
-The module control panel exposes all 30 modules in the standalone build. `modules/core/admin-menu.yml` controls preferred `module-slots`; choose valid free positions that do not overlap header/footer controls. Shorter custom lists use safe fallback positions, and compact menus paginate, so no module becomes inaccessible merely because an older layout had fewer positions. Setup uses its own spaced eight-card module pages, with Review & Save available on every page.
+The module control panel shows the supported modules in each build. `modules/core/admin-menu.yml` controls preferred `module-slots`; choose valid free positions that do not overlap header/footer controls. Shorter custom lists use safe fallback positions, and compact menus paginate, so no module becomes inaccessible merely because an older layout had fewer positions. Setup uses its own spaced eight-card module pages, with Review & Save available on every page.
+
+
+## Player guide and admin catalog
+
+Players use `/help` to browse topics and `/help travel` to open one directly. Edit `modules/player/player-help-menu.yml` to change the guide. The GUI and chat use the same topics and instructions. Set `help-gui: false` in `modules/player/config.yml` for a chat guide.
+
+The existing `modules/player/help-menu.yml` now serves `/admin help` and keeps the categories you configured there. The `all-commands` topic lists registered commands available to the viewer. Set `admin-help-gui: false` in the player config to use chat, or `include-command-index: false` in the admin catalog config to hide that topic. Grant `essentialsdx.admin.help` to staff who should see the catalog. `/edx help` still provides administration and diagnostics help.
+
+Add an entry under `categories.<topic>.entries` to document a command from another plugin. The bundled Economy topic includes a disabled shop example you can enable. Use `external: true` for plugin or proxy commands and set `permission` when the entry should only appear for players with that permission.
+
+```yaml
+shop:
+  enabled: true
+  external: true
+  permission: shop.use
+  name: "<aqua>Shop</aqua>"
+  material: GOLD_INGOT
+  command: /shop
+  lore:
+    - "<body>Buy and sell at the server shop.</body>"
+```
+
+Each topic and entry accepts `enabled` and `permission`. The `command` field is optional for general instructions. Command examples are displayed as text and players choose when to run them. After editing, apply the changes with `/edx reload`.

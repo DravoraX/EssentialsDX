@@ -15,15 +15,11 @@ commands:
 
 # Staff with the vanish bypass can see vanished names in /list when true.
 list-show-vanished-to-staff: true
-# Players receive the category GUI from help-menu.yml. Console, command blocks,
-# and servers that disable this option receive the text fallback below.
+# /help uses player-help-menu.yml. /admin help uses the existing help-menu.yml.
+# Turning either GUI off shows the same topics and instructions in chat.
 help-gui: true
-# Help and MOTD lines support MiniMessage and the safe <server> placeholder.
-help-lines:
-  - "<aqua>•</aqua> <body>/homes</body> <muted>—</muted> <muted>Open your homes</muted>"
-  - "<aqua>•</aqua> <body>/warps</body> <muted>—</muted> <muted>Browse server destinations</muted>"
-  - "<lime>•</lime> <body>/tpa</body> <muted>—</muted> <muted>Request a safe teleport</muted>"
-  - "<green>•</green> <body>/balance</body> <muted>—</muted> <muted>View your balance</muted>"
+admin-help-gui: true
+# MOTD lines support MiniMessage and the safe <server> placeholder.
 motd-lines:
   - "<gradient:#7DD3FC:#67E8F9:#B9F541><bold>Wᴇʟᴄᴏᴍᴇ ᴛᴏ <server></bold></gradient>"
   - "<muted>Use <body>/help</body> for commands and <body>/rules</body> for server rules.</muted>"

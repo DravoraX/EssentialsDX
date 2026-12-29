@@ -1,5 +1,6 @@
 package com.dravorax.essentialsdx.config;
 
+import com.dravorax.essentialsdx.economy.SellPricing;
 import com.dravorax.essentialsdx.moderation.DurationParser;
 import com.dravorax.essentialsdx.storage.FileTransactionJournal;
 import com.dravorax.essentialsdx.storage.LocationRepository;
@@ -50,6 +51,7 @@ public final class ConfigurationManager {
             "modules/signs/config.yml", "modules/discord/config.yml",
             "modules/economy/config.yml",
             "modules/economy/sell-prices.yml",
+            SellPricing.WORTH_FILE,
             "modules/economy/sell-menu.yml",
             "modules/economy/baltop-menu.yml",
             "modules/moderation/config.yml",
@@ -62,6 +64,7 @@ public final class ConfigurationManager {
             "modules/vanish/config.yml",
             "modules/player/config.yml",
             "modules/player/help-menu.yml",
+            "modules/player/player-help-menu.yml",
             "modules/player/rules.yml",
             "modules/stats/config.yml",
             "modules/stats/menu.yml",
@@ -100,10 +103,10 @@ public final class ConfigurationManager {
     private final JavaPlugin plugin;
     private final FileTransactionJournal transactions;
     private volatile Map<String, YamlConfiguration> loaded = Map.of();
-    // Readers never acquire the writer's parsing/backup/I/O monitor. Publish both
-    // values together so a kit cannot be tagged with another configuration's revision.
-    private record Published(long revision, Map<String, YamlConfiguration> files) { }
-    private volatile Published published = new Published(0, Map.of());
+    // Readers never acquire the writer's parsing/backup/I/O monitor. Derived prices,
+    // config files and revisions publish together so a reader can take one snapshot.
+    private record Published(long revision, Map<String, YamlConfiguration> files, SellPricing sellPricing) { }
+    private volatile Published published = new Published(0, Map.of(), SellPricing.disabled());
     private volatile List<String> validationWarnings = List.of();
     private volatile List<String> restartRequired = List.of();
     private volatile long revision;
@@ -154,6 +157,7 @@ public final class ConfigurationManager {
 
     public List<String> restartRequired() { return restartRequired; }
     public long revision() { return published.revision; }
+    public SellPricing sellPricing() { return published.sellPricing; }
     public boolean fileRecoveryPaused() { return transactions.recoveryRequired(); }
 
     public ConfigurationManager(final JavaPlugin plugin) {
@@ -430,7 +434,9 @@ public final class ConfigurationManager {
         loaded = Collections.unmodifiableMap(effective);
         lastGood = Map.copyOf(disk);
         revision++;
-        published = new Published(revision, loaded);
+        final SellPricing sellPricing = SellPricing.load(loaded.get(SellPricing.ECONOMY_FILE),
+                loaded.get(SellPricing.SELL_PRICES_FILE), loaded.get(SellPricing.WORTH_FILE));
+        published = new Published(revision, loaded, sellPricing);
         validationWarnings.forEach(message -> plugin.getLogger().warning(message));
         for (Runnable listener : reloadListeners) try { listener.run(); }
         catch (RuntimeException failure) { plugin.getLogger().warning("Configuration applied; a view refresh needs reopening: " + failure.getClass().getSimpleName()); }
@@ -835,8 +841,10 @@ public final class ConfigurationManager {
         validateBoolean(spawn, "returning-players.fallback-to-regular-spawn", warnings,
                 "modules/spawn/config.yml");
         validateRange(spawn, "join-teleport-delay-ticks", 1, 100, warnings, "modules/spawn/config.yml");
-        validateBoolean(files.get("modules/player/config.yml"), "help-gui", warnings,
-                "modules/player/config.yml");
+        validateBoolean(files.get("modules/player/config.yml"), "help-gui", warnings, "modules/player/config.yml");
+        validateBoolean(files.get("modules/player/config.yml"), "admin-help-gui", warnings, "modules/player/config.yml");
+        validateBoolean(files.get("modules/player/help-menu.yml"), "include-command-index", warnings,
+                "modules/player/help-menu.yml");
         validateBoolean(files.get("modules/economy/config.yml"), "selling.enabled", warnings,
                 "modules/economy/config.yml");
         final var economy = files.get("modules/economy/config.yml");
@@ -866,7 +874,15 @@ public final class ConfigurationManager {
                 Set.of("ESSENTIALSDX", "DISABLED"), warnings, "modules/economy/config.yml");
         validateBoolean(files.get("modules/economy/sell-prices.yml"), "enabled", warnings,
                 "modules/economy/sell-prices.yml");
-        validatePrices(files.get("modules/economy/sell-prices.yml"), warnings);
+        validatePrices(files.get(SellPricing.SELL_PRICES_FILE), SellPricing.SELL_PRICES_FILE, false, warnings);
+        final var worth = files.get(SellPricing.WORTH_FILE);
+        validateBoolean(worth, "enabled", warnings, SellPricing.WORTH_FILE);
+        validatePrices(worth, SellPricing.WORTH_FILE, true, warnings);
+        final String worthLore = worth.getString("lore", "");
+        if (worthLore.length() > 256 || worthLore.contains("\n") || worthLore.contains("\r")
+                || !worthLore.contains("<value>")) {
+            warnings.add(SellPricing.WORTH_FILE + " at lore: expected one line of at most 256 characters containing <value>.");
+        }
 
         final YamlConfiguration storage = files.get("storage.yml");
         validateChoice(storage, "storage.type", Set.of("YAML"), warnings, "storage.yml");
@@ -991,7 +1007,7 @@ public final class ConfigurationManager {
                 "modules/moderation/punish-menu.yml", "modules/joinquit/welcome-menu.yml",
                 "modules/moderation/history-menu.yml",
                 "modules/moderation/case-menu.yml",
-                "modules/player/help-menu.yml")) {
+                "modules/player/help-menu.yml", "modules/player/player-help-menu.yml")) {
             final int size = files.get(menu).getInt("size", -1);
             if (size < (menu.equals("modules/moderation/case-menu.yml") ? 36 : 27) || size > 54 || size % 9 != 0) {
                 warnings.add("Invalid value in " + menu + " at size; expected "
@@ -1070,20 +1086,25 @@ public final class ConfigurationManager {
         }
     }
 
-    private static void validatePrices(final YamlConfiguration file, final List<String> warnings) {
-        final org.bukkit.configuration.ConfigurationSection prices = file.getConfigurationSection("prices");
-        if (prices == null || prices.getKeys(false).isEmpty()) {
-            warnings.add("modules/economy/sell-prices.yml has no prices; /sell will have nothing to sell.");
+    private static void validatePrices(final YamlConfiguration file, final String name, final boolean allowEmpty,
+                                       final List<String> warnings) {
+        final var prices = file.getConfigurationSection("prices");
+        if (prices == null) {
+            if (allowEmpty) warnings.add(name + " at prices: expected a material-to-price mapping (use {}).");
+            else warnings.add(name + " has no prices; add sale prices here or in " + SellPricing.WORTH_FILE + ".");
             return;
         }
-        for (final String material : prices.getKeys(false)) {
-            if (org.bukkit.Material.matchMaterial(material) == null) {
-                warnings.add("Unknown material " + material + " in modules/economy/sell-prices.yml.");
+        if (!allowEmpty && prices.getKeys(false).isEmpty()) {
+            warnings.add(name + " has no prices; add sale prices here or in " + SellPricing.WORTH_FILE + ".");
+        }
+        for (final String key : prices.getKeys(false)) {
+            if (org.bukkit.Material.matchMaterial(key) == null) {
+                warnings.add("Unknown material " + key + " in " + name + ".");
             }
             try {
-                configuredAmount(prices.getString(material, "0"));
-            } catch (final IllegalArgumentException | ArithmeticException exception) {
-                warnings.add("modules/economy/sell-prices.yml at prices." + material
+                SellPricing.parsePrice(prices.getString(key));
+            } catch (final IllegalArgumentException exception) {
+                warnings.add(name + " at prices." + key
                         + ": expected a non-negative price with at most 30 integer and 8 decimal digits.");
             }
         }

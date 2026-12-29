@@ -120,6 +120,20 @@ public final class CommandRegistry implements CommandExecutor, TabCompleter {
                 module == null || modules.enabled(module), module == null || modules.commandConfigured(module, canonical)));
     }
 
+    /** Enumerates canonical plugin commands for the administrative guide. */
+    public List<CommandHelp> helpEntries() {
+        var result = new ArrayList<CommandHelp>(registrations.size());
+        for (String label : registrations.keySet().stream().sorted().toList()) {
+            var command = plugin.getCommand(label);
+            if (command == null) continue;
+            String usage = Objects.requireNonNullElse(command.getUsage(), "").replace("<command>", label);
+            result.add(new CommandHelp(label, usage.isBlank() ? "/" + label : usage, Objects.requireNonNullElse(command.getDescription(), "")));
+        }
+        return List.copyOf(result);
+    }
+
+    public record CommandHelp(String label, String usage, String description) { }
+
     public record CommandAccess(String command, String permission, Module module, boolean moduleEnabled, boolean commandEnabled) { }
 
     private record Registration(String permission, Module module, CommandAction action,

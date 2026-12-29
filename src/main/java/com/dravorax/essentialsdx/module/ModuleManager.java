@@ -21,6 +21,7 @@ public final class ModuleManager {
         SIGNS("modules/signs/config.yml"),
         DISCORD("modules/discord/config.yml"),
         ECONOMY("modules/economy/config.yml"),
+        WORTH("modules/worth/config.yml"),
         MODERATION("modules/moderation/config.yml"),
         STAFF("modules/staff/config.yml"),
         VANISH("modules/vanish/config.yml"),

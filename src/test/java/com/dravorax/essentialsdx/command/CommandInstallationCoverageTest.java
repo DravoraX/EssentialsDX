@@ -104,7 +104,7 @@ class CommandInstallationCoverageTest {
                 assertEquals(expected[3], String.join(",", command.getAliases()), name + " reviewed aliases changed");
                 rows.add(new Row(name, permission, access.module(), command.getAliases(), command, expected[2]));
             }
-            assertEquals(123, rows.size(), "Update the versioned acceptance inventory deliberately when adding commands");
+            assertEquals(124, rows.size(), "Update the versioned acceptance inventory deliberately when adding commands");
             enable();
         }
         void enable() {

@@ -44,7 +44,8 @@ class SqlSaleCoordinatorTest {
         config.set("starting-balance", "0"); config.set("maximum-balance", "1000000000000"); config.set("decimal-places", 2);
         prices = new YamlConfiguration(); prices.set("enabled", true); prices.set("prices.DIAMOND", "10.00");
         when(configs.file("modules/economy/config.yml")).thenReturn(config);
-        when(configs.file("modules/economy/sell-prices.yml")).thenReturn(prices);
+        final var worth = new YamlConfiguration();
+        when(configs.sellPricing()).thenAnswer(call -> SellPricing.load(config, prices, worth));
         var scheduler = mock(PlatformScheduler.class);
         doAnswer(call -> { workers.add(call.getArgument(0)); return null; }).when(scheduler).runAsync(any());
         doAnswer(call -> {

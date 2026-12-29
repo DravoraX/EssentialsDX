@@ -60,12 +60,20 @@ public final class PlayerCommands {
         return information.list(context);
     }
 
-    public boolean help(final CommandContext context) {
+    public boolean help(CommandContext context) {
         return information.help(context);
     }
 
-    public List<String> helpSuggestions(final CommandContext context) {
+    public List<String> helpSuggestions(CommandContext context) {
         return information.helpSuggestions(context);
+    }
+
+    public boolean adminHelp(CommandContext context) {
+        return information.adminHelp(context);
+    }
+
+    public List<String> adminHelpSuggestions(CommandContext context) {
+        return information.adminHelpSuggestions(context);
     }
 
     public boolean motd(final CommandContext context) {

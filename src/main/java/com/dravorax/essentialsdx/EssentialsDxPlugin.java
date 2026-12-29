@@ -89,6 +89,7 @@ public final class EssentialsDxPlugin extends JavaPlugin {
     private RegionProviderRegistry regions;
     private Runnable placeholderCleanup = () -> { };
     private Runnable economyCleanup = () -> { };
+    private Runnable worthCleanup = () -> { };
     private Runnable featureCleanup = () -> { };
     private Runnable teleportCleanup = () -> { };
 
@@ -217,6 +218,7 @@ public final class EssentialsDxPlugin extends JavaPlugin {
                     speedPreferences, configurations, scheduler, messages);
             final SellService selling = new SellService(economyConnection.service(), configurations);
             selling.enableSqlSales(scheduler, playerCheckpoint);
+            worthCleanup = com.dravorax.essentialsdx.worth.WorthDisplay.start(this, configurations, scheduler, selling);
             final SellMenuController sellMenu = new SellMenuController(
                     configurations, messages, scheduler, selling);
             final EconomyCommands economyCommands = new EconomyCommands(
@@ -228,7 +230,8 @@ public final class EssentialsDxPlugin extends JavaPlugin {
             final ItemCommands itemCommands = new ItemCommands(configurations, scheduler, messages);
             final ModerationCommands moderationCommands = new ModerationCommands(
                     punishments, punishMenus, historyMenu, messages, scheduler, configurations);
-            final HelpMenuController helpMenu = new HelpMenuController(configurations, messages, scheduler);
+            final CommandRegistry commandRegistry = new CommandRegistry(this, messages, modules);
+            final HelpMenuController helpMenu = new HelpMenuController(configurations, messages, scheduler, commandRegistry);
             final PlayerCommands playerCommands = new PlayerCommands(
                     profiles, users, configurations, messages, helpMenu);
             final NicknameCommands nicknameCommands = new NicknameCommands(
@@ -258,7 +261,6 @@ public final class EssentialsDxPlugin extends JavaPlugin {
                     this, configurations, modules, scheduler, regions, teleports, tpa,
                     cooldowns, locations, messages,
                     new EssentialsXMigrationService(this, scheduler, locations, storageFile), adminMenu, setupMenu, sqlEconomy);
-            final CommandRegistry commandRegistry = new CommandRegistry(this, messages, modules);
             Bukkit.getPluginManager().registerEvents(adminCommands.reloadMenu(), this);
             final Runnable existingCleanup = featureCleanup;
             featureCleanup = () -> { cleanup("reload menus", adminCommands.reloadMenu()::close); existingCleanup.run(); };
@@ -361,6 +363,7 @@ public final class EssentialsDxPlugin extends JavaPlugin {
         if (discord != null) cleanup("Discord", discord::close);
         if (moderationDiscord != null) cleanup("moderation Discord", moderationDiscord::close);
         cleanup("placeholders", placeholderCleanup);
+        cleanup("worth tooltips", worthCleanup);
         cleanup("economy bridge", economyCleanup);
         cleanup("feature tasks", featureCleanup);
         cleanup("teleport tasks", teleportCleanup);

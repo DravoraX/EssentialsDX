@@ -8,7 +8,7 @@ api-version: '1.21.11'
 description: EssentialsDX for MultiRegionDX workers
 authors: [DravoraX]
 depend: [MultiRegionDX]
-softdepend: [LuckPerms, PlaceholderAPI]
+softdepend: [LuckPerms, PlaceholderAPI, packetevents]
 # Scheduling is implemented; full integrated Folia certification remains a gate.
 folia-supported: true
 commands:
@@ -118,7 +118,12 @@ commands:
     description: List visible online players.
   help:
     permission: essentialsdx.command.help
-    description: Show the configurable EssentialsDX help.
+    description: Open the EssentialsDX player guide.
+    usage: /<command> [topic]
+  admin:
+    permission: essentialsdx.admin.help
+    description: Open the EssentialsDX command catalog.
+    usage: /<command> help [topic]
   motd:
     permission: essentialsdx.command.motd
     description: Show the configured server message.
@@ -518,7 +523,8 @@ permissions:
     description: Send a staff announcement title to eligible online players.
     default: op
   essentialsdx.command.list: {default: op}
-  essentialsdx.command.help: {default: op}
+  essentialsdx.command.help: {default: true}
+  essentialsdx.admin.help: {default: op}
   essentialsdx.command.motd: {default: op}
   essentialsdx.command.rules: {default: op}
   essentialsdx.command.msg: {default: op}

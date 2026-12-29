@@ -10,7 +10,7 @@ website: https://github.com/DravoraX/EssentialsDX
 api-version: '1.21'
 folia-supported: true
 load: POSTWORLD
-softdepend: [MultiRegionDX, PlaceholderAPI, Vault, VaultUnlocked, LuckPerms]
+softdepend: [MultiRegionDX, PlaceholderAPI, Vault, VaultUnlocked, LuckPerms, packetevents]
 
 commands:
   day:
@@ -311,7 +311,12 @@ commands:
     description: List visible online players.
   help:
     permission: essentialsdx.command.help
-    description: Show the configurable EssentialsDX help.
+    description: Open the EssentialsDX player guide.
+    usage: /<command> [topic]
+  admin:
+    permission: essentialsdx.admin.help
+    description: Open the EssentialsDX command catalog.
+    usage: /<command> help [topic]
   motd:
     permission: essentialsdx.command.motd
     description: Show the configured server message.
@@ -594,6 +599,7 @@ permissions:
     description: Grants every EssentialsDX administrative permission.
     default: op
     children:
+      essentialsdx.admin.help: true
       essentialsdx.command.essentialsdx: true
       essentialsdx.admin.info: true
       essentialsdx.admin.admin: true
@@ -759,7 +765,8 @@ permissions:
   essentialsdx.command.stats: {default: op}
   essentialsdx.command.stats.others: {default: op}
   essentialsdx.command.list: {default: op}
-  essentialsdx.command.help: {default: op}
+  essentialsdx.command.help: {default: true}
+  essentialsdx.admin.help: {default: op}
   essentialsdx.command.motd: {default: op}
   essentialsdx.command.nick: {default: op}
   essentialsdx.command.nick.others: {default: op}

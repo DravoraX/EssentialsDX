@@ -120,8 +120,9 @@ public final class SqlSaleCoordinator {
         final SellService.Quote quote;
         final String items;
         try {
-            captured = selected(currentItems.get()).stream().map(ItemStack::clone).toList();
-            quote = pricing.quote(captured);
+            final SellPricing prices = pricing.pricePolicy();
+            captured = selected(currentItems.get(), prices).stream().map(ItemStack::clone).toList();
+            quote = pricing.quote(captured, prices);
             final var yaml = new YamlConfiguration();
             yaml.set("items", captured);
             items = yaml.saveToString(); // Bukkit serialization stays on the owning region.
@@ -152,11 +153,13 @@ public final class SqlSaleCoordinator {
                     final Path nativeFile;
                     try {
                         nativeFile = checkpoint.file(player);
-                        actual = selected(currentItems.get());
+                        final SellPricing prices = pricing.pricePolicy();
+                        actual = selected(currentItems.get(), prices);
                         // Recheck the menu revision after price reads so a concurrent
                         // reload cannot cross the last authorization boundary.
                         if (!player.isOnline() || !player.hasPermission(permission) || !actual.equals(captured)
-                                || pricing.quote(actual).total().compareTo(quote.total()) != 0 || !enabled.getAsBoolean()
+                                || pricing.quote(actual, prices).total().compareTo(quote.total()) != 0 || !enabled.getAsBoolean()
+                                || !prices.equals(pricing.pricePolicy())
                                 || !operation.session.current()) {
                             cancel(operation, id, complete, "Inventory, permission or module changed. No items sold."); return;
                         }
@@ -275,8 +278,8 @@ public final class SqlSaleCoordinator {
         LOGGER.warning("Native sale receipt recovery " + id + " deferred (" + reason + "). Review the durable record.");
     }
 
-    private List<ItemStack> selected(List<ItemStack> items) {
-        return items.stream().filter(item -> pricing.price(item).signum() > 0).toList();
+    private List<ItemStack> selected(List<ItemStack> items, SellPricing prices) {
+        return items.stream().filter(item -> pricing.price(item, prices).signum() > 0).toList();
     }
     private void cancel(Operation operation, UUID id, Consumer<SellService.Sale> complete, String reason) {
         backend.execute(operation.owner, () -> {

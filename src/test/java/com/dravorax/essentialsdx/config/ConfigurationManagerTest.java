@@ -424,6 +424,19 @@ class ConfigurationManagerTest {
         manager.setAndSave("messages.yml", "prefix", "");
         assertEquals("", manager.file("messages.yml").getString("prefix"));
     }
+    @Test void worthPricesPublishAsAnImmutableSnapshotAndMalformedEditsAreRejected() {
+        final String path = "modules/worth/config.yml";
+        final var before = manager.sellPricing();
+        assertThrows(ConfigurationException.class, () -> manager.setAndSave(path, "prices.DIRT", "1e100000000"));
+        assertThrows(ConfigurationException.class, () -> manager.setAndSave(path, "lore", "No worth amount"));
+        assertSame(before, manager.sellPricing());
+
+        manager.setAndSave(path, "prices.DIRT", "30.00");
+        final var active = manager.sellPricing();
+        assertEquals(java.math.BigDecimal.ZERO, before.stackValue("DIRT", 2));
+        assertEquals(new java.math.BigDecimal("60.00"), active.stackValue("DIRT", 2));
+        assertThrows(UnsupportedOperationException.class, () -> active.unitPrices().clear());
+    }
     @Test void malformedSecretDoesNotAppearInValidationErrors() throws Exception {
         Files.writeString(root.resolve("storage.yml"), "password: [private-secret-do-not-log\n");
         var failure = assertThrows(ConfigurationException.class, manager::reload);

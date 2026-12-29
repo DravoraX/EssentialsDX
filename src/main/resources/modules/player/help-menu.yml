@@ -1,10 +1,11 @@
 # +--------------------------------------------------------------------------+
 # |                    ESSENTIALSDX :: HELP MENU                             |
 # +--------------------------------------------------------------------------+
-# This is a read-only guide: clicks navigate categories but never run commands.
-# That prevents accidental teleports or staff actions. Hide a category/entry with
-# enabled: false, or set permission so only eligible players see it.
-title: "<title><bold>EssentialsDX Hᴇʟᴘ</bold></title>"
+# Owner command catalog for /admin help. Clicks browse topics and never execute commands.
+# Set enabled: false or a permission on any category or entry to limit visibility.
+# Set include-command-index: false to hide the index of available registered commands.
+include-command-index: true
+title: "<title><bold>Command Catalog</bold></title>"
 category-title: "<title><bold>Hᴇʟᴘ</bold></title> <title>·</title> <title><category></title>"
 size: 54
 fill-unused-slots: false

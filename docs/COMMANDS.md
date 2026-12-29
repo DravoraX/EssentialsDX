@@ -106,7 +106,8 @@ Replace angle-bracket placeholders with values; brackets mean optional arguments
 | `/settings` | `/settings` | `essentialsdx.command.settings` | Open your saved chat, notification, privacy, world, visual, and sidebar preferences. |
 | `/stats` | `/stats [player]` | `essentialsdx.command.stats` | Show your stats on a standalone server. A visible online target requires `essentialsdx.command.stats.others`. Showing their balance requires `essentialsdx.command.balance.others`. Edit the fields in `modules/stats/config.yml`. |
 | `/list` | `/list` | `essentialsdx.command.list` | List visible online players. |
-| `/help` | `/help` | `essentialsdx.command.help` | Show the configurable EssentialsDX help. |
+| `/help` | `/help [topic]` | `essentialsdx.command.help` (all players by default) | Read the configurable player guide. |
+| `/admin help` | `/admin help [topic]` | `essentialsdx.admin.help` (operators by default) | Browse the administrative topics or type `/admin help all-commands` for the command index. |
 | `/motd` | `/motd` | `essentialsdx.command.motd` | Show the configured server message. |
 | `/nick` | `/nick` | `essentialsdx.command.nick` | Set or reset a nickname. |
 | `/realname` | `/realname` | `essentialsdx.command.realname` | Find the account behind an online nickname. |

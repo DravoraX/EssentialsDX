@@ -49,6 +49,7 @@ final class RegionalWorkerServices implements AutoCloseable {
     private LeaderboardMenuController leaderboards;
     private EconomyCommands economyCommands;
     private SqlSaleCoordinator sales;
+    private Runnable worthCleanup = () -> { };
     private RegionalKitService kits;
     private PlayerInventoryCommands inventory;
     private RegionalStaffServices staff;
@@ -86,8 +87,8 @@ final class RegionalWorkerServices implements AutoCloseable {
                     + "<muted>Check the vanish settings in modules/multiregion/config.yml.</muted>");
             return true;
         });
-        var help = new HelpMenuController(configs, messages, scheduler, label -> commands.access(label)
-                .filter(access -> access.moduleEnabled() && access.commandEnabled())
+        var help = new HelpMenuController(configs, messages, scheduler, commands, label -> commands.access(label)
+                .filter(access -> !java.util.Set.of("sell", "sellall").contains(access.command()) || sharedSales)
                 .filter(access -> access.module() != Module.KITS || (kits != null && kits.enabled()))
                 .filter(access -> access.module() != Module.VANISH || vanish != null)
                 .filter(access -> access.module() != Module.IP_BANS || RegionalIpBanAccess.enabled(configs)).isPresent());
@@ -103,6 +104,7 @@ final class RegionalWorkerServices implements AutoCloseable {
         var checkpoint = PlayerDataCheckpoint.forServer(scheduler, plugin.getServer());
         sales = selling.enableRegionalSales(new RegionalSaleBackend(configs, ownership, staff, saleStore, writes,
                         bans::allowsCommands), scheduler, checkpoint);
+        worthCleanup = com.dravorax.essentialsdx.worth.WorthDisplay.start(plugin, configs, scheduler, selling);
         var kitCatalog = new KitCatalog(configs);
         RegionalKitStore.CatalogVersion kitVersion = null;
         if (kitCatalog.enabled() && configs.file(RegionalSettings.FILE).getBoolean("features.shared-kits", false)) {
@@ -147,7 +149,10 @@ final class RegionalWorkerServices implements AutoCloseable {
         manager.registerEvents(leaderboards, plugin);
         CommandInstaller.installNicknames(commands, nicknames);
         commands.register("list", "essentialsdx.command.list", Module.PLAYER, information::list);
-        commands.register("help", "essentialsdx.command.help", Module.PLAYER, information::help, information::helpSuggestions);
+        commands.register("help", HelpMenuController.PLAYER_PERMISSION, Module.PLAYER,
+                information::help, information::helpSuggestions);
+        commands.register("admin", HelpMenuController.ADMIN_PERMISSION, null,
+                information::adminHelp, information::adminHelpSuggestions);
         commands.register("motd", "essentialsdx.command.motd", Module.PLAYER, information::motd);
         commands.register("rules", "essentialsdx.command.rules", Module.PLAYER,
                 context -> PlayerInformationCommands.rules(context, configs, messages));
@@ -264,6 +269,7 @@ final class RegionalWorkerServices implements AutoCloseable {
     }
 
     @Override public void close() {
+        worthCleanup.run();
         if (vanish != null) vanish.close();
         if (kits != null) kits.close();
         if (punishmentCommands != null) punishmentCommands.close();

@@ -5,14 +5,14 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /** Prices and commits item sales independently from the selected balance provider. */
 public final class SellService implements org.bukkit.event.Listener {
-    private static final String CONFIG = "modules/economy/config.yml";
-    private static final String PRICES = "modules/economy/sell-prices.yml";
+    private static final String CONFIG = SellPricing.ECONOMY_FILE;
     private final EconomyService economy;
     private final ConfigurationManager configurations;
     private final java.util.function.BooleanSupplier available;
@@ -61,18 +61,29 @@ public final class SellService implements org.bukkit.event.Listener {
     }
 
     public boolean enabled() {
-        return available.getAsBoolean() && configurations.file(CONFIG).getBoolean("selling.enabled", true)
-                && configurations.file(PRICES).getBoolean("enabled", true)
-                && configurations.file(CONFIG).getString("selling.price-source", "ESSENTIALSDX")
-                .equalsIgnoreCase("ESSENTIALSDX");
+        return available.getAsBoolean() && pricePolicy().sellingEnabled();
+    }
+
+    /** A packet callback can read prices without touching Bukkit or mutable configuration state. */
+    public Optional<SellPricing> worthPricing() {
+        final SellPricing prices = pricePolicy();
+        return prices.worthEnabled() ? Optional.of(prices) : Optional.empty();
+    }
+
+    SellPricing pricePolicy() {
+        return configurations.sellPricing();
     }
 
     public Quote quote(final Collection<ItemStack> stacks) {
+        return quote(stacks, pricePolicy());
+    }
+
+    Quote quote(final Collection<ItemStack> stacks, final SellPricing prices) {
         BigDecimal total = BigDecimal.ZERO;
         int items = 0;
         int stacksCount = 0;
         for (final ItemStack stack : stacks) {
-            final BigDecimal unitPrice = price(stack);
+            final BigDecimal unitPrice = price(stack, prices);
             if (unitPrice.signum() <= 0) {
                 continue;
             }
@@ -81,9 +92,7 @@ public final class SellService implements org.bukkit.event.Listener {
             stacksCount++;
         }
         // Never remove items for an amount that rounds to zero at the configured precision.
-        final int decimals = Math.max(0, Math.min(8, configurations.file(CONFIG).getInt("decimal-places", 2)));
-        total = total.setScale(decimals, java.math.RoundingMode.DOWN);
-        return new Quote(items, stacksCount, total.signum() == 0 ? BigDecimal.ZERO : total);
+        return new Quote(items, stacksCount, prices.round(total));
     }
 
     /** Deposits first, then removes exactly the priced stacks so failures cannot eat items. */
@@ -94,19 +103,22 @@ public final class SellService implements org.bukkit.event.Listener {
     private Sale sell(final Player player, final Collection<ItemStack> stacks,
                       final java.util.function.BooleanSupplier authorized) {
         if (economy.requiresAsyncStorage()) return Sale.failure("SQL sales must use the asynchronous sale coordinator.");
-        if (!enabled()) {
+        final SellPricing prices = pricePolicy();
+        if (!prices.sellingEnabled() || !available.getAsBoolean()) {
             return Sale.failure("Selling is disabled or no EssentialsDX price source is selected.");
         }
         final List<ItemStack> sellable = new ArrayList<>();
         for (final ItemStack stack : stacks) {
-            if (price(stack).signum() > 0) {
+            if (price(stack, prices).signum() > 0) {
                 sellable.add(stack);
             }
         }
-        final Quote quote = quote(sellable);
+        final Quote quote = quote(sellable, prices);
         // Price reads may cross a reload. Recheck the reviewed window only when
         // no later settings read can change the amount that will be credited.
-        if (!authorized.getAsBoolean()) return Sale.failure("Permission or selling configuration changed. No items sold.");
+        if (!authorized.getAsBoolean() || !prices.equals(pricePolicy())) {
+            return Sale.failure("Permission or selling configuration changed. No items sold.");
+        }
         if (quote.total().signum() <= 0) {
             return Sale.noItems();
         }
@@ -119,29 +131,18 @@ public final class SellService implements org.bukkit.event.Listener {
     }
 
     public BigDecimal price(final ItemStack stack) {
-        if (stack == null || stack.getType() == Material.AIR || stack.getAmount() <= 0 || protectedItem(stack)) {
+        return price(stack, pricePolicy());
+    }
+
+    BigDecimal price(final ItemStack stack, final SellPricing prices) {
+        if (stack == null || stack.getType() == Material.AIR || stack.getAmount() <= 0 || prices.protects(stack)) {
             return BigDecimal.ZERO;
         }
-        final String raw = configurations.file(PRICES).getString("prices." + stack.getType().name(), "0");
-        try {
-            return new BigDecimal(raw).max(BigDecimal.ZERO);
-        } catch (final NumberFormatException ignored) {
-            return BigDecimal.ZERO;
-        }
+        return prices.unitPrice(stack.getType().name());
     }
 
     public String format(final BigDecimal value) {
         return economy.format(value);
-    }
-
-    @SuppressWarnings("deprecation")
-    private boolean protectedItem(final ItemStack stack) {
-        if (!configurations.file(CONFIG).getBoolean("selling.protect-custom-items", true)
-                || !stack.hasItemMeta()) {
-            return false;
-        }
-        // Covers all data components, including attributes, potion effects, containers, custom item models and PDC.
-        return !stack.isSimilar(new ItemStack(stack.getType()));
     }
 
     public record Quote(int items, int stacks, BigDecimal total) { }

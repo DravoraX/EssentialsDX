@@ -12,7 +12,7 @@ Use a Java 21 JDK with the usual EssentialsDX build dependencies.
 ./gradlew.bat verifyObfuscatedJar verifyRegionalJar :vanish-proxy:verifyProtectedJar
 ```
 
-The Proxy build normally resolves the PacketEvents API. For a known local PacketEvents Velocity jar, pass `-PedxPacketEventsJar=<path>`. PacketEvents and MultiRegionDX remain separately installed dependencies where required.
+The server and proxy builds resolve PacketEvents from Maven. To use local PacketEvents jars, pass `-PedxPacketEventsSpigotJar=<path>` for the server builds and `-PedxPacketEventsJar=<path>` for the Velocity build. PacketEvents and MultiRegionDX are installed separately where their features are used.
 
 | Runtime artifact | Gradle output |
 |---|---|

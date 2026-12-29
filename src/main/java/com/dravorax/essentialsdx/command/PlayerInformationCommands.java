@@ -42,26 +42,34 @@ public final class PlayerInformationCommands {
         return true;
     }
 
-    public boolean help(final CommandContext context) {
-        if (context.sender() instanceof Player player
-                && configurations.file("modules/player/config.yml").getBoolean("help-gui", true)) {
-            if (context.arguments().length == 0) {
-                helpMenu.open(player);
-            } else {
-                helpMenu.openCategory(player, context.argument(0));
-            }
-            return true;
-        }
-        messages.sendUnprefixed(context.sender(), "player.help-title");
-        for (final String line : configurations.file("modules/player/config.yml")
-                .getStringList("help-lines")) {
-            if (helpMenu.showsOnlyRegisteredCommands(line)) messages.sendRaw(context.sender(), line);
+    public boolean help(CommandContext context) {
+        if (context.arguments().length > 1) {
+            messages.send(context.sender(), "error.invalid-arguments", Map.of("usage", "/help [topic]"));
+        } else {
+            helpMenu.show(context.sender(), HelpMenuController.View.PLAYER, context.argument(0));
         }
         return true;
     }
 
-    public List<String> helpSuggestions(final CommandContext context) {
-        return context.player().map(helpMenu::categories).orElse(List.of());
+    public List<String> helpSuggestions(CommandContext context) {
+        return context.arguments().length <= 1 ? helpMenu.categories(context.sender(), HelpMenuController.View.PLAYER) : List.of();
+    }
+
+    public boolean adminHelp(CommandContext context) {
+        if (context.arguments().length > 2 || context.arguments().length > 0 && !context.lowerArgument(0).equals("help")) {
+            messages.send(context.sender(), "error.invalid-arguments", Map.of("usage", "/admin help [topic]"));
+        } else {
+            helpMenu.show(context.sender(), HelpMenuController.View.ADMIN, context.argument(1));
+        }
+        return true;
+    }
+
+    public List<String> adminHelpSuggestions(CommandContext context) {
+        if (context.arguments().length <= 1) return List.of("help");
+        if (context.arguments().length == 2 && context.lowerArgument(0).equals("help")) {
+            return helpMenu.categories(context.sender(), HelpMenuController.View.ADMIN);
+        }
+        return List.of();
     }
 
     public boolean motd(final CommandContext context) {

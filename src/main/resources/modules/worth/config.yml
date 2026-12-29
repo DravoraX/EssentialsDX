@@ -1,0 +1,16 @@
+# Show the sale value of a stack in its client tooltip when PacketEvents is installed.
+# Worth works independently of EssentialsDX selling, even with another shop plugin.
+# Disabling tooltips leaves the configured sale prices in effect.
+enabled: true
+
+# <value> is the formatted whole-stack sale price. <amount> is the stack count.
+lore: "Worth: <value>"
+
+# Values price one item. These entries override the same material in
+# modules/economy/sell-prices.yml. A zero value makes that material unsellable.
+# Keep an empty mapping to use only the existing sale prices.
+prices: {}
+# To add prices here, replace "prices: {}" with a mapping such as:
+# prices:
+#   DIAMOND_PICKAXE: 30.00
+#   DIRT: 30.00

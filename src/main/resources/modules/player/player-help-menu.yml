@@ -1,0 +1,219 @@
+# +--------------------------------------------------------------------------+
+# |                  ESSENTIALSDX :: PLAYER GUIDE                            |
+# +--------------------------------------------------------------------------+
+# /help and /help <topic> use this guide. Add or reorder topics and entries below.
+# command displays an example. Players still type the command themselves.
+# Built-in examples are shown when the command is available and the viewer has
+# its permission. Use external: true for another plugin or a proxy command,
+# and set permission to that plugin's permission if its visibility is restricted.
+# See the disabled Shop example under economy. Entries can also be prose only.
+title: "<title><bold>Player Guide</bold></title>"
+category-title: "<title><category></title>"
+size: 54
+fill-unused-slots: false
+content-slots: [10, 12, 14, 16, 28, 30, 32, 34]
+header-material: BOOK
+header-name: "<aqua><instruction></aqua>"
+header-lore:
+  - "<muted><server> · Page <page> of <pages></muted>"
+close-name: "<muted>Close</muted>"
+back-name: "<aqua>Back to Topics</aqua>"
+previous-name: "<aqua>Previous Page</aqua>"
+next-name: "<aqua>Next Page</aqua>"
+
+categories:
+  getting-started:
+    slot: 10
+    material: BOOK
+    name: "<lime>Getting Started</lime>"
+    lore: ["<muted>Learn where to go and how to get help.</muted>"]
+    entries:
+      guide:
+        material: WRITABLE_BOOK
+        name: "<aqua>Find an Answer</aqua>"
+        lore:
+          - "<body>Each topic explains what its commands do.</body>"
+          - "<body>Read the steps and examples for the task you want to do.</body>"
+          - "<muted>Some features depend on your server and permissions.</muted>"
+      rules:
+        material: BOOK
+        name: "<aqua>Server Rules</aqua>"
+        command: /rules
+        lore: ["<body>Read the server rules before you start playing.</body>"]
+      spawn:
+        material: COMPASS
+        name: "<aqua>Find Spawn</aqua>"
+        command: /spawn
+        lore: ["<body>Return to the server's main spawn point.</body>"]
+      hub:
+        material: NETHER_STAR
+        name: "<aqua>Return to the Hub</aqua>"
+        command: /hub
+        lore: ["<body>Return to the configured network hub.</body>"]
+  travel:
+    slot: 12
+    material: ENDER_PEARL
+    name: "<lime>Travel</lime>"
+    lore: ["<muted>Random teleport, player requests, homes and warps.</muted>"]
+    entries:
+      random-teleport:
+        material: COMPASS
+        name: "<aqua>Random Teleport</aqua>"
+        command: /rtp
+        lore:
+          - "<body>Open the destination picker and choose a world or region.</body>"
+          - "<body>Follow the countdown to arrive at a random location.</body>"
+          - "<muted>Moving or other server rules can cancel a pending teleport.</muted>"
+      teleport-request:
+        material: ENDER_EYE
+        name: "<aqua>Visit a Friend</aqua>"
+        command: /tpa Alex
+        lore:
+          - "<body>Replace Alex with the player you want to visit.</body>"
+          - "<body>Wait for them to accept before the teleport begins.</body>"
+          - "<body>Use /tpahere Alex to invite them to your location.</body>"
+      answer-request:
+        material: LIME_DYE
+        name: "<aqua>Answer a Teleport Request</aqua>"
+        command: /tpaccept
+        lore:
+          - "<body>Accept an incoming request from the chat prompt or with the command above.</body>"
+          - "<body>Use /tpdeny to decline a request.</body>"
+          - "<body>Use /tpcancel to withdraw your outgoing request.</body>"
+      save-home:
+        material: RED_BED
+        name: "<aqua>Save Your Base</aqua>"
+        command: /sethome base
+        lore:
+          - "<body>Stand where you want to return, then name the home.</body>"
+          - "<body>Use /home base to return or /homes to browse your saves.</body>"
+          - "<body>Use /delhome base when you no longer need that home.</body>"
+      warps:
+        material: END_PORTAL_FRAME
+        name: "<aqua>Browse Public Warps</aqua>"
+        command: /warps
+        lore: ["<body>Open the warp list or run /warp followed by a destination name.</body>"]
+      return:
+        material: RECOVERY_COMPASS
+        name: "<aqua>Return to Your Last Location</aqua>"
+        command: /back
+        lore: ["<body>Return to a previous location when the server has recorded one.</body>"]
+      workers:
+        material: END_CRYSTAL
+        name: "<aqua>Switch Servers</aqua>"
+        command: /server
+        lore: ["<body>Use tab completion to choose from your network destinations.</body>"]
+  economy:
+    slot: 14
+    material: GOLD_INGOT
+    name: "<lime>Money and Items</lime>"
+    lore: ["<muted>Check your balance, sell items and pay other players.</muted>"]
+    entries:
+      balance:
+        material: GOLD_NUGGET
+        name: "<aqua>Check Your Balance</aqua>"
+        command: /balance
+        lore: ["<body>See how much money is available in your account.</body>"]
+      selling:
+        material: CHEST
+        name: "<aqua>Sell Items</aqua>"
+        command: /sell
+        lore:
+          - "<body>Click or shift-click inventory stacks to add them to the sell chest.</body>"
+          - "<body>Click a selected stack in the chest to remove it from the sale.</body>"
+          - "<body>Close the chest or click Sell in the bottom-right to complete it.</body>"
+          - "<muted>The button shows the current sale total.</muted>"
+      payments:
+        material: EMERALD
+        name: "<aqua>Pay Another Player</aqua>"
+        command: /pay Alex 30
+        lore:
+          - "<body>Replace Alex and 30 with the player and amount you want.</body>"
+          - "<body>Check the recipient and amount before confirming a large payment.</body>"
+      shop:
+        enabled: false
+        external: true
+        # Set your shop plugin's permission if it has one, or remove this line.
+        # permission: shop.use
+        material: GOLD_INGOT
+        name: "<aqua>Open the Shop</aqua>"
+        command: /shop
+        lore: ["<body>Browse the server shop to buy or sell items.</body>"]
+  kits:
+    slot: 16
+    material: CHEST
+    name: "<lime>Kits</lime>"
+    lore: ["<muted>Find and claim the kits you can use.</muted>"]
+    entries:
+      browse:
+        material: CHEST
+        name: "<aqua>Browse Kits</aqua>"
+        command: /kits
+        lore: ["<body>Choose a kit to see its items, price and claim requirements.</body>"]
+      claim:
+        permission: essentialsdx.kits.claim
+        material: ENDER_CHEST
+        name: "<aqua>Claim a Kit</aqua>"
+        command: /kit
+        lore:
+          - "<body>Use the kit browser to pick a kit and check the claim details.</body>"
+          - "<body>Make space in your inventory before confirming the claim.</body>"
+  social:
+    slot: 28
+    material: WRITABLE_BOOK
+    name: "<lime>Players and Chat</lime>"
+    lore: ["<muted>Message friends, report issues and find information.</muted>"]
+    entries:
+      messaging:
+        material: PAPER
+        name: "<aqua>Send a Private Message</aqua>"
+        command: /msg Alex Hello!
+        lore:
+          - "<body>Replace Alex with your friend's name and write your message.</body>"
+          - "<body>Use /reply followed by your message to continue the conversation.</body>"
+      ignore:
+        material: BARRIER
+        name: "<aqua>Ignore a Player</aqua>"
+        command: /ignore Alex
+        lore: ["<body>Replace Alex with the player to toggle your ignore setting.</body>"]
+      list:
+        material: PLAYER_HEAD
+        name: "<aqua>See Who's Online</aqua>"
+        command: /list
+        lore: ["<body>List the players visible to you.</body>"]
+      report:
+        material: BOOK
+        name: "<aqua>Report a Concern</aqua>"
+        command: /report Alex repeated chat spam
+        lore: ["<body>Give staff the player name and a clear description of the issue.</body>"]
+  tools:
+    slot: 30
+    material: CRAFTING_TABLE
+    name: "<lime>Settings and Utilities</lime>"
+    lore: ["<muted>Customize your experience and use portable tools.</muted>"]
+    entries:
+      preferences:
+        material: COMPARATOR
+        name: "<aqua>Set Your Preferences</aqua>"
+        command: /settings
+        lore: ["<body>Adjust chat, privacy, alerts and visual settings.</body>"]
+      stats:
+        material: COMPASS
+        name: "<aqua>See Your Stats</aqua>"
+        command: /stats
+        lore: ["<body>View your balance, kills, deaths and playtime.</body>"]
+      leaderboards:
+        material: GOLD_INGOT
+        name: "<aqua>Browse Leaderboards</aqua>"
+        command: /leaderboards
+        lore: ["<body>Choose a category to see the top players.</body>"]
+      craft:
+        material: CRAFTING_TABLE
+        name: "<aqua>Craft Anywhere</aqua>"
+        command: /craft
+        lore: ["<body>Open a normal 3×3 crafting grid from wherever you are.</body>"]
+      storage:
+        material: ENDER_CHEST
+        name: "<aqua>Open Your Ender Chest</aqua>"
+        command: /enderchest
+        lore: ["<body>Open your personal ender chest when this command is available.</body>"]

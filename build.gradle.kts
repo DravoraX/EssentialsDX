@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.dravorax"
-version = "0.4.33"
+version = "0.4.35"
 val essentialsDxVersion = version.toString()
 val obfuscator by configurations.creating {
     isCanBeConsumed = false
@@ -34,6 +34,10 @@ repositories {
         name = "vaultUnlocked"
         content { includeGroup("net.milkbowl.vault") }
     }
+    maven("https://repo.codemc.io/repository/maven-releases/") {
+        name = "packetEvents"
+        content { includeGroup("com.github.retrooper") }
+    }
 }
 
 dependencies {
@@ -43,6 +47,12 @@ dependencies {
     compileOnly("me.clip:placeholderapi:2.12.3")
     compileOnly("net.milkbowl.vault:VaultUnlockedAPI:2.20")
     compileOnly("net.luckperms:api:5.4")
+    val packetEventsJar = providers.gradleProperty("edxPacketEventsSpigotJar").orNull
+    if (packetEventsJar != null) {
+        compileOnly(files(packetEventsJar))
+    } else {
+        compileOnly("com.github.retrooper:packetevents-spigot:2.15.1")
+    }
     // Private development SDK only. Runtime classes belong to MultiRegionDX.
     compileOnly(files("libs/MultiRegionDX-API-1.5.jar"))
     testImplementation(files("libs/MultiRegionDX-API-1.5.jar"))
@@ -226,7 +236,8 @@ tasks.register("verifyRegionalJar") {
                 "Regional plugin.yml version $declaredVersion does not match $essentialsDxVersion."
             }
             check(descriptor.contains("depend: [MultiRegionDX]"))
-            check(descriptor.contains("softdepend: [LuckPerms, PlaceholderAPI]"))
+            check(descriptor.contains("softdepend: [LuckPerms, PlaceholderAPI, packetevents]"))
+            check(entries.none { it.startsWith("com/github/retrooper/") || it.startsWith("io/github/retrooper/") })
             check(descriptor.contains("main: com.dravorax.essentialsdx.regional.RegionalEssentialsDxPlugin"))
             check(jar.getEntry("com/dravorax/essentialsdx/regional/RegionalEssentialsDxPlugin.class") != null)
         }
@@ -275,6 +286,9 @@ tasks.register("verifyObfuscatedJar") {
                 }
                 check(result.getEntry("com/dravorax/essentialsdx/kits/KitService.class") == null) { "Kit implementation was not renamed." }
                 check(result.getEntry("com/dravorax/essentialsdx/internal/ProtectedStrings.class") != null) { "Missing string bootstrap." }
+                check(entries.none { it.name.startsWith("com/github/retrooper/") || it.name.startsWith("io/github/retrooper/") }) {
+                    "The optional PacketEvents dependency must not be bundled."
+                }
             }
         }
         logger.lifecycle("Obfuscation verified: $renamed renamed classes; resources/notices preserved; no sources or mapping packaged.")

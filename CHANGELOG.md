@@ -1,5 +1,14 @@
 # EssentialsDX changelog
 
+## 0.4.35
+
+- Show Worth tooltips when EssentialsDX selling, the Economy module or Regional shared sales are disabled. Worth keeps its own enable switch and uses the configured material prices.
+
+## 0.4.34
+
+- Open the configurable player guide with `/help` and the administrative command catalog with `/admin help`. Owners can add instructions for commands from other plugins.
+- Show client-side stack worth with PacketEvents. Material prices in the Worth module also apply to `/sell`, `/sell hand`, and `/sellall`.
+
 ## 0.4.33
 
 - Simplify the sell menu to a double chest with one confirmation button. Click or shift-click stacks to add them, then close the chest or click the button to sell.

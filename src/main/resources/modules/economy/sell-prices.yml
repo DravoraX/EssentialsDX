@@ -4,6 +4,8 @@
 # This file answers one question: how many economy units is ONE item worth?
 # The money itself is paid through the active built-in, Vault, or VaultUnlocked
 # provider. Set enabled to false to disable all EssentialsDX item-price sales.
+# The Worth tooltip reads the same prices. Per-material entries in
+# modules/worth/config.yml override the prices below for both features.
 enabled: true
 
 # Use exact Bukkit material names. Unlisted materials and prices <= 0 cannot be
