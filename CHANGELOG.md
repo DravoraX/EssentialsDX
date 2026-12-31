@@ -1,5 +1,10 @@
 # EssentialsDX changelog
 
+## 0.4.36
+
+- Add the Trade module with a nearby player picker, partial-stack offers, mirrored previews and a confirmation countdown.
+- Add Inventory Restore for staff with automatic and manual snapshots, separate inventory and ender chest restoration, and a safety backup before every replacement. Regional workers share history through PostgreSQL.
+
 ## 0.4.35
 
 - Show Worth tooltips when EssentialsDX selling, the Economy module or Regional shared sales are disabled. Worth keeps its own enable switch and uses the configured material prices.

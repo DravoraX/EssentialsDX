@@ -52,6 +52,7 @@ public final class ConfigurationManager {
             "modules/economy/config.yml",
             "modules/economy/sell-prices.yml",
             SellPricing.WORTH_FILE,
+            "modules/trade/config.yml", "modules/inventoryrestore/config.yml",
             "modules/economy/sell-menu.yml",
             "modules/economy/baltop-menu.yml",
             "modules/moderation/config.yml",
@@ -818,7 +819,7 @@ public final class ConfigurationManager {
         }
 
         for (final String module : List.of("homes", "warps", "spawn", "messaging", "utility", "items",
-                "economy", "moderation", "staff", "vanish", "player", "nicknames", "afk", "joinquit",
+                "economy", "trade", "inventoryrestore", "moderation", "staff", "vanish", "player", "nicknames", "afk", "joinquit",
                 "announcements", "countdown", "hub", "network", "antiabuse")) {
             final String path = "modules/" + module + "/config.yml";
             validateBoolean(files.get(path), "enabled", warnings, path);
@@ -875,6 +876,31 @@ public final class ConfigurationManager {
         validateBoolean(files.get("modules/economy/sell-prices.yml"), "enabled", warnings,
                 "modules/economy/sell-prices.yml");
         validatePrices(files.get(SellPricing.SELL_PRICES_FILE), SellPricing.SELL_PRICES_FILE, false, warnings);
+        String tradeFile = "modules/trade/config.yml";
+        var trade = files.get(tradeFile);
+        validateRange(trade,"confirmation-seconds",2,15,warnings,tradeFile);
+        validateRange(trade,"request-seconds",5,300,warnings,tradeFile);
+        validateRange(trade,"timeout-seconds",30,900,warnings,tradeFile);
+        validateRange(trade,"cooldown-seconds",1,60,warnings,tradeFile);
+        validateRange(trade,"distance",0,10000,warnings,tradeFile);
+        validateBoolean(trade,"sneak-right-click",warnings,tradeFile);
+        validateString(trade,"invitation",warnings,tradeFile);
+        for (String key : List.of("blocked-items","disabled-worlds")) {
+            if (!trade.isList(key) || trade.getList(key,List.of()).stream().anyMatch(value -> !(value instanceof String)))
+                warnings.add(tradeFile + " at " + key + ": expected a list of names.");
+        }
+        for (String name : trade.getStringList("blocked-items")) {
+            var material = org.bukkit.Material.matchMaterial(name);
+            if (!name.matches("[a-zA-Z0-9_]+") || material == null || material.isAir() || !material.isItem())
+                warnings.add(tradeFile + " at blocked-items: unknown item " + name);
+        }
+        String restoreFile = "modules/inventoryrestore/config.yml";
+        var restore = files.get(restoreFile);
+        validateRange(restore,"periodic-minutes",0,1440,warnings,restoreFile);
+        validateRange(restore,"max-per-player",5,500,warnings,restoreFile);
+        validateRange(restore,"retention-days",1,365,warnings,restoreFile);
+        for (String trigger : List.of("death","join","quit","ender_chest"))
+            validateBoolean(restore,"capture." + trigger,warnings,restoreFile);
         final var worth = files.get(SellPricing.WORTH_FILE);
         validateBoolean(worth, "enabled", warnings, SellPricing.WORTH_FILE);
         validatePrices(worth, SellPricing.WORTH_FILE, true, warnings);

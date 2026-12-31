@@ -2,6 +2,10 @@
 
 Download the Standalone, Regional and Velocity Vanish jars from the [latest GitHub release](https://github.com/DravoraX/EssentialsDX/releases/latest). The notes below cover earlier builds.
 
+## Trade and Inventory Restore · 0.4.36
+
+Use `/trade` to exchange items with nearby players. Staff can inspect historical inventories with `/invrestore <player>` and ender chests with `/ecrestore <player>`. Read the [configuration and recovery guide](docs/TRADE_AND_RESTORE.md).
+
 ## Release 0.4.30
 
 - EssentialsDX-0.4.30.jar for Standalone servers.

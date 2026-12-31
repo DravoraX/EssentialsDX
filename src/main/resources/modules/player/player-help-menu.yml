@@ -123,6 +123,15 @@ categories:
           - "<body>Click a selected stack in the chest to remove it from the sale.</body>"
           - "<body>Close the chest or click Sell in the bottom-right to complete it.</body>"
           - "<muted>The button shows the current sale total.</muted>"
+      trading:
+        material: EMERALD
+        name: "<aqua>Trade With a Player</aqua>"
+        command: /trade Alex
+        lore:
+          - "<body>Use /trade to choose a nearby player or accept an invite.</body>"
+          - "<body>Click a stack to offer it. Right click to add one item.</body>"
+          - "<body>Check both sides, then click Ready. Edits reset both approvals.</body>"
+          - "<muted>Close to cancel. Use /trade toggle to silence requests.</muted>"
       payments:
         material: EMERALD
         name: "<aqua>Pay Another Player</aqua>"

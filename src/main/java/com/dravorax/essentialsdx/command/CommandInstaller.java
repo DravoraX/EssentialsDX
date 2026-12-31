@@ -12,6 +12,16 @@ import org.bukkit.entity.Player;
 public final class CommandInstaller {
     private CommandInstaller() { }
 
+    public static void installInventoryModules(CommandRegistry registry,
+            com.dravorax.essentialsdx.inventory.TradeModule trade,
+            com.dravorax.essentialsdx.inventory.InventoryRestoreModule restore) {
+        registry.register("trade", "essentialsdx.command.trade", Module.TRADE, trade::command, trade::suggestions);
+        registry.register("invrestore", "essentialsdx.command.invrestore", Module.INVENTORY_RESTORE,
+                restore::inventory, restore::suggestions);
+        registry.register("ecrestore", "essentialsdx.command.ecrestore", Module.INVENTORY_RESTORE,
+                restore::enderChest, restore::suggestions);
+    }
+
     public static void installSettings(CommandRegistry registry, com.dravorax.essentialsdx.menu.SettingsMenuController menu) {
         registry.register("settings", com.dravorax.essentialsdx.menu.SettingsMenuController.PERMISSION, Module.SETTINGS, menu::command);
     }

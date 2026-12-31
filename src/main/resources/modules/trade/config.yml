@@ -1,0 +1,33 @@
+# EssentialsDX · Player trading
+# Item barter runs on one backend. On Folia the same tick region must own both players.
+enabled: true
+commands:
+  trade: true
+
+# Both players must stay in the same world. 0 removes the distance limit.
+distance: 32
+request-seconds: 45
+cooldown-seconds: 5
+timeout-seconds: 180
+# The last approval starts this visible countdown. Editing either offer resets it.
+confirmation-seconds: 4
+sneak-right-click: true
+disabled-worlds: []
+# Exact Bukkit material names. Players in creative and spectator cannot trade.
+blocked-items: [BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, STRUCTURE_BLOCK, JIGSAW]
+
+invitation: "<aqua><player></aqua> <body>wants to trade</body> <muted>· <seconds>s</muted>   <click:run_command:'/trade accept <player>'><lime><bold>[Accept]</bold></lime></click>  <click:run_command:'/trade deny <player>'><red>[Decline]</red></click>"
+
+# Standard EssentialsDX menu icons. Override <key>-material, <key>-name or <key>-lore.
+# Other keys include incoming, player, guide, unready, waiting, accepted and cancel.
+menu:
+  trim-material: GRAY_STAINED_GLASS_PANE
+  give-name: "<aqua>You give · <give></aqua>"
+  take-name: "<lime>You receive · <take></lime>"
+  ready-material: YELLOW_CONCRETE
+  ready-name: "<yellow>Ready to trade?</yellow>"
+  ready-lore:
+    - "<body>Give <give> items · Receive <take> items</body>"
+    - "<lime>Click when you have checked both sides.</lime>"
+  countdown-name: "<yellow>Trading in <seconds>s</yellow>"
+  cancel-name: "<red>Cancel trade</red>"

@@ -89,6 +89,7 @@ public final class EssentialsDxPlugin extends JavaPlugin {
     private RegionProviderRegistry regions;
     private Runnable placeholderCleanup = () -> { };
     private Runnable economyCleanup = () -> { };
+    private com.dravorax.essentialsdx.inventory.InventoryModules inventoryModules;
     private Runnable worthCleanup = () -> { };
     private Runnable featureCleanup = () -> { };
     private Runnable teleportCleanup = () -> { };
@@ -286,6 +287,12 @@ public final class EssentialsDxPlugin extends JavaPlugin {
             final var settingsMenu = new com.dravorax.essentialsdx.menu.SettingsMenuController(
                     configurations, scheduler, preferences, settingsEffects, messages);
             CommandInstaller.installSettings(commandRegistry, settingsMenu);
+            inventoryModules = new com.dravorax.essentialsdx.inventory.InventoryModules(this, configurations, messages,
+                    scheduler, commandRegistry, users,
+                    id -> users.captureConversation(id,id).map(UserStateService.Conversation::senderSession).orElse(null),
+                    p -> kitService.busy(p.getUniqueId()) || selling.busy(p.getUniqueId()),
+                    com.dravorax.essentialsdx.inventory.SnapshotStore.sqlite(getDataFolder().toPath()
+                            .resolve("modules/inventoryrestore/data/history.sqlite")), "standalone");
             Bukkit.getPluginManager().registerEvents(settingsEffects, this);
             Bukkit.getPluginManager().registerEvents(settingsMenu, this);
             CommandInstaller.installTime(commandRegistry, new com.dravorax.essentialsdx.command.TimeCommands(configurations, scheduler, messages));
@@ -357,6 +364,7 @@ public final class EssentialsDxPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (inventoryModules != null) cleanup("trades and inventory backups", inventoryModules::close);
         if (restarts != null) cleanup("restart countdown", restarts::close);
         if (kitService != null) cleanup("kit admission", kitService::stop);
         if (signs != null) cleanup("signs", signs::close);

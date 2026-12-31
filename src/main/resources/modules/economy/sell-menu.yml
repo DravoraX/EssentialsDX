@@ -1,3 +1,4 @@
+# EssentialsDX · Sell menu
 # /sell opens a double chest with a single confirmation button at the bottom-right.
 # Click or shift-click player inventory stacks to add them. Click a stack in the
 # chest to remove it. Closing the chest or using the button submits the sale.

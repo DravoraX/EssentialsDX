@@ -34,6 +34,8 @@ module-materials:
   signs: OAK_SIGN
   discord: AMETHYST_SHARD
   economy: GOLD_INGOT
+  trade: EMERALD
+  inventory_restore: TOTEM_OF_UNDYING
   moderation: IRON_BARS
   staff: SPYGLASS
   vanish: GLASS
@@ -86,6 +88,7 @@ module-labels:
   join_quit: Welcome & Goodbyes
   anti_abuse: Safety Checks
   ip_bans: IP Restrictions
+  inventory_restore: Inventory Restore
 module-descriptions:
   multiregion: Requires the regional JAR, shared SQL and a full restart.
   time: Set the local world clock to day, night or afternoon.
@@ -103,6 +106,8 @@ module-descriptions:
   signs: Safe clickable signs for useful actions.
   discord: Deliver configured Discord notifications.
   economy: Balances, payments, selling and rankings.
+  trade: Exchange items with nearby players after both approve.
+  inventory_restore: Save and restore inventories and ender chests.
   moderation: Punishments, evidence, reports and case records.
   staff: Inspection tools and staff-only channels.
   vanish: Hide authorised staff from ordinary players.

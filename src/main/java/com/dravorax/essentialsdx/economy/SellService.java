@@ -60,6 +60,8 @@ public final class SellService implements org.bukkit.event.Listener {
         else complete.accept(sell(player, items.get(), () -> player.hasPermission(permission) && enabled.getAsBoolean()));
     }
 
+    public boolean busy(java.util.UUID player) { return sqlSales != null && sqlSales.busy(player); }
+
     public boolean enabled() {
         return available.getAsBoolean() && pricePolicy().sellingEnabled();
     }

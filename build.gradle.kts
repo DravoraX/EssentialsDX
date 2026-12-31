@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.dravorax"
-version = "0.4.35"
+version = "0.4.36"
 val essentialsDxVersion = version.toString()
 val obfuscator by configurations.creating {
     isCanBeConsumed = false

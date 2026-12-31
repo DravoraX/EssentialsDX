@@ -58,6 +58,7 @@ public final class KitService implements Listener, KitActions {
         this.checkpoint = Objects.requireNonNull(checkpoint, "checkpoint");
     }
     public KitCommandRewards commandRewards() { return rewards; }
+    public boolean busy(UUID player) { return busy.containsKey(player); }
     public void stop() { closed.set(true); rewards.close(); busy.values().forEach(this::end); }
     public void tell(Player player, String key, Map<String, ?> values) {
         messages.sendRaw(player, configs.file(KitCatalog.MESSAGES).getString("prefix", "<orange>Kits</orange> <dark_gray>»</dark_gray> ")

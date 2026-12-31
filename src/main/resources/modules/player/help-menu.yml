@@ -428,6 +428,16 @@ categories:
         lore:
           - "<body>/vanish</body> <muted>·</muted> <body>/spectate</body> <muted>·</muted> <body>/near</body> <muted>·</muted> <body>/whois</body>"
           - "<body>/inspect</body> <muted>·</muted> <body>/invsee</body> <muted>·</muted> <body>/enderchest</body>"
+      inventory-restore:
+        enabled: true
+        permission: essentialsdx.command.invrestore
+        material: TOTEM_OF_UNDYING
+        name: "<aqua>Inventory History</aqua>"
+        lore:
+          - "<body>/invrestore (player) · /ecrestore (player)</body>"
+          - "<muted>Add save to back up both containers.</muted>"
+          - "<body>Preview a snapshot and confirm to replace one container.</body>"
+          - "<muted>Open Before restore to undo a change.</muted>"
       channels:
         enabled: true
         material: ECHO_SHARD

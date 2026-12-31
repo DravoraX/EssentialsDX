@@ -80,6 +80,8 @@ class CommandInstallationCoverageTest {
             }
             CommandInstaller.installSupplemental(registry, handler(com.dravorax.essentialsdx.access.AccessController.class),
                     handler(CaseCommands.class), handler(CountdownService.class), handler(com.dravorax.essentialsdx.announcement.AnnouncementManager.class));
+            CommandInstaller.installInventoryModules(registry, handler(com.dravorax.essentialsdx.inventory.TradeModule.class),
+                    handler(com.dravorax.essentialsdx.inventory.InventoryRestoreModule.class));
             CommandInstaller.installTime(registry, handler(TimeCommands.class));
             CommandInstaller.installSettings(registry, handler(com.dravorax.essentialsdx.menu.SettingsMenuController.class));
             CommandInstaller.installStats(registry, handler(com.dravorax.essentialsdx.menu.StatsMenuController.class));
@@ -104,7 +106,7 @@ class CommandInstallationCoverageTest {
                 assertEquals(expected[3], String.join(",", command.getAliases()), name + " reviewed aliases changed");
                 rows.add(new Row(name, permission, access.module(), command.getAliases(), command, expected[2]));
             }
-            assertEquals(124, rows.size(), "Update the versioned acceptance inventory deliberately when adding commands");
+            assertEquals(127, rows.size(), "Update the versioned acceptance inventory deliberately when adding commands");
             enable();
         }
         void enable() {

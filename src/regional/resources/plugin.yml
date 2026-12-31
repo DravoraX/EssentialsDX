@@ -167,6 +167,20 @@ commands:
     permission: essentialsdx.command.eco
     description: Administer economy balances.
     usage: /<command> <give|take|set> <player> <amount>
+  trade:
+    permission: essentialsdx.command.trade
+    description: Request, review and confirm an item trade with a nearby player.
+    usage: /<command> [player|accept [player]|deny [player]|cancel|toggle]
+  invrestore:
+    permission: essentialsdx.command.invrestore
+    aliases: [inventoryrestore]
+    description: Browse inventory history and review a restore or save a backup.
+    usage: /<command> <player|uuid> [save]
+  ecrestore:
+    permission: essentialsdx.command.ecrestore
+    aliases: [enderchestrestore]
+    description: Browse and restore ender chest snapshots independently of inventories.
+    usage: /<command> <player|uuid> [save]
   sell:
     permission: essentialsdx.command.sell
     description: Sell priced inventory items with the shared Regional economy.
@@ -540,6 +554,12 @@ permissions:
   essentialsdx.format.items: {default: op}
   essentialsdx.vanish.see: {default: op}
   essentialsdx.command.balance: {default: op}
+  essentialsdx.command.trade: {default: true}
+  essentialsdx.command.invrestore: {default: op}
+  essentialsdx.command.ecrestore: {default: op}
+  essentialsdx.restore.save: {default: op}
+  essentialsdx.restore.apply.inventory: {default: op}
+  essentialsdx.restore.apply.enderchest: {default: op}
   essentialsdx.command.sell: {default: op}
   essentialsdx.command.sellall: {default: op}
   essentialsdx.command.kit: {default: op}
@@ -635,6 +655,9 @@ permissions:
       essentialsdx.command.stats: true
       essentialsdx.command.settings: true
       essentialsdx.command.balance: true
+      essentialsdx.command.trade: true
+      essentialsdx.command.invrestore: true
+      essentialsdx.command.ecrestore: true
       essentialsdx.command.sell: true
       essentialsdx.command.sellall: true
       essentialsdx.command.kit: true

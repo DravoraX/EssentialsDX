@@ -75,7 +75,7 @@ class ResourceValidationTest {
                 "punish", "kick", "ban", "tempban", "unban", "mute", "tempmute", "unmute", "warn",
                 "warnings", "history", "clearhistory", "freeze", "unfreeze", "jail", "unjail", "socialspy", "commandspy",
                 "staffchat", "sudo", "spectate", "inspect", "seen", "lastseen", "firstjoin", "playtime", "stats", "settings", "leaderboards",
-                "list", "help", "motd", "nick", "realname", "namecolor", "glow", "afk", "hub", "top",
+                "list", "help", "admin", "trade", "invrestore", "ecrestore", "motd", "nick", "realname", "namecolor", "glow", "afk", "hub", "top",
                 "jump", "suicide", "gmc", "gms", "gma", "gmsp", "restart", "server",
                 "anvil", "grindstone", "smithingtable", "loom", "enchantingtable", "kit", "kits", "announcement", "countdown");
         assertEquals(expected, commands.keySet());
@@ -90,12 +90,16 @@ class ResourceValidationTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void noPermissionIsGrantedToNonOperatorsByDefault() throws IOException {
+    void onlyThePlayerGuideAndTradeAreGrantedToNonOperatorsByDefault() throws IOException {
         try (InputStream input = Files.newInputStream(Path.of("src", "main", "resources", "plugin.yml"))) {
             final Map<String, Object> plugin = new Yaml().load(input);
             final Map<String, Object> permissions = (Map<String, Object>) plugin.get("permissions");
             for (final var permission : permissions.entrySet()) {
                 final Map<String, Object> definition = (Map<String, Object>) permission.getValue();
+                if (Set.of("essentialsdx.command.help", "essentialsdx.command.trade").contains(permission.getKey())) {
+                    assertEquals(Boolean.TRUE, definition.get("default"));
+                    continue;
+                }
                 assertTrue("op".equals(definition.get("default")) || Boolean.FALSE.equals(definition.get("default")),
                         () -> "Non-operator default grant: " + permission.getKey());
             }

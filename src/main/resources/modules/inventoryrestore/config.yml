@@ -1,0 +1,32 @@
+# EssentialsDX · Inventory and ender chest history
+# Standalone stores snapshots in modules/inventoryrestore/data/history.sqlite.
+# Regional workers share PostgreSQL history. Use matching retention settings on every worker.
+enabled: true
+commands:
+  invrestore: true
+  ecrestore: true
+
+# Every entry captures both containers together. Each restore only changes the selected one.
+# De-duplicate unchanged timer and ender chest backups. Set periodic-minutes to 0 to stop the timer.
+periodic-minutes: 15
+retention-days: 14
+max-per-player: 60
+capture:
+  death: true
+  join: true
+  quit: true
+  ender_chest: true
+
+# Standard menu icon overrides. Other keys include history, snapshot, filter, switch,
+# refresh, details, diff, saving, locked, back, previous, next and abort.
+menu:
+  trim-material: GRAY_STAINED_GLASS_PANE
+  snapshot-name: "<aqua><reason></aqua> <muted>·</muted> <body><date> UTC</body>"
+  review-material: ORANGE_CONCRETE
+  review-name: "<yellow>Review restore</yellow>"
+  confirm-material: LIME_CONCRETE
+  confirm-name: "<lime>Restore <kind></lime>"
+  confirm-lore:
+    - "<yellow>Replaces <target>'s current contents.</yellow>"
+    - "<body>A safety backup is saved first.</body>"
+    - "<muted>To undo, open the Before restore entry.</muted>"

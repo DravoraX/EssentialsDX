@@ -49,6 +49,7 @@ final class RegionalWorkerServices implements AutoCloseable {
     private LeaderboardMenuController leaderboards;
     private EconomyCommands economyCommands;
     private SqlSaleCoordinator sales;
+    private com.dravorax.essentialsdx.inventory.InventoryModules inventoryModules;
     private Runnable worthCleanup = () -> { };
     private RegionalKitService kits;
     private PlayerInventoryCommands inventory;
@@ -123,6 +124,14 @@ final class RegionalWorkerServices implements AutoCloseable {
         var kitMenu = new KitMenuController(configs, kitCatalog, kits, messages, scheduler, kits::enabled,
                 false, kits::supportsUpgrade);
         CommandInstaller.installKits(commands, kitMenu);
+        inventoryModules = new com.dravorax.essentialsdx.inventory.InventoryModules(plugin, configs, messages,
+                scheduler, commands, users, this::activeSession,
+                p -> saleBusy(p.getUniqueId()) || kitBusy(p.getUniqueId()) || cameraActive(p.getUniqueId()) || !bans.allowsCommands(p),
+                new com.dravorax.essentialsdx.inventory.SnapshotStore.Database() {
+                    @Override public <T> T transaction(com.dravorax.essentialsdx.inventory.SnapshotStore.Sql<T> work) {
+                        return ledger.transaction(work::run);
+                    }
+                }, configs.file(RegionalSettings.FILE).getString("server-id","worker"));
         manager.registerEvents(kitMenu, plugin);
         var sellMenu = new SellMenuController(configs, messages, scheduler, selling);
         economyCommands = new EconomyCommands(economy, configs, scheduler, messages, selling, sellMenu, economy::change);
@@ -269,6 +278,7 @@ final class RegionalWorkerServices implements AutoCloseable {
     }
 
     @Override public void close() {
+        if (inventoryModules != null) inventoryModules.close();
         worthCleanup.run();
         if (vanish != null) vanish.close();
         if (kits != null) kits.close();

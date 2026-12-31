@@ -1,5 +1,18 @@
 # Permissions and LuckPerms setup
 
+## Trade and inventory history
+
+| Permission | Default | Access |
+| --- | --- | --- |
+| `essentialsdx.command.trade` | Everyone | Request and confirm item trades |
+| `essentialsdx.command.invrestore` | Operator | Browse inventory history with `/invrestore` |
+| `essentialsdx.command.ecrestore` | Operator | Browse ender chest history with `/ecrestore` |
+| `essentialsdx.restore.save` | Operator | Add `save` to an authorized history command to capture both containers |
+| `essentialsdx.restore.apply.inventory` | Operator | Confirm an inventory replacement with the inventory view permission |
+| `essentialsdx.restore.apply.enderchest` | Operator | Confirm an ender chest replacement with the ender chest view permission |
+
+See [Trade and inventory history](TRADE_AND_RESTORE.md) for recovery steps and safeguards.
+
 ## Regional workers
 
 The regional variant's `/edx` status command requires `essentialsdx.regional.status`
@@ -269,7 +282,7 @@ The live configuration GUI requires `essentialsdx.admin.admin` as well as the ro
 
 The six workstation permissions are listed in the [workstation table above](#portable-workstation-permissions). All other declared permissions are listed below, grouped by feature.
 
-**Defaults:** declared permissions default to **operators only (`op`)**, except `essentialsdx.joinquit.silent`, the four `essentialsdx.role.*` role nodes, `essentialsdx.kits.boost.vip`, `essentialsdx.discord.relay`, and `essentialsdx.teleport.combat.bypass`, which default to **nobody (`false`)**, including operators. No declared permission defaults to all players. A permission grant does not override disabled modules, command switches, safety checks, or Folia restrictions. Extra permissions usually require the relevant base command as well.
+**Defaults:** declared permissions default to **operators only (`op`)**, except `essentialsdx.joinquit.silent`, the four `essentialsdx.role.*` role nodes, `essentialsdx.kits.boost.vip`, `essentialsdx.discord.relay`, and `essentialsdx.teleport.combat.bypass`, which default to **nobody (`false`)**, including operators. The player guide and trade permissions default to all players. A permission grant does not override disabled modules, command switches, safety checks, or Folia restrictions. Extra permissions usually require the relevant base command as well.
 
 ### Core commands and administration
 
@@ -300,7 +313,7 @@ Recovery/cancellation recheck grants on the sender's owning scheduler before
 mutation. If a grant changes during I/O, restore the intended permissions and
 perform a fresh preview; an old confirmation cannot be reused.
 
-There is no separate `essentialsdx.admin.help` or `essentialsdx.admin.debug` node. Root help needs the root permission; `debug` uses `performance`.
+`essentialsdx.admin.help` opens `/admin help`. Root help needs the root permission and `debug` uses `performance`.
 
 ### Homes, warps, spawn, teleportation, and network
 

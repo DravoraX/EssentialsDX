@@ -172,6 +172,20 @@ commands:
     permission: essentialsdx.command.baltop
     description: Browse the configured balance leaderboard or its chat alternative.
     usage: /<command> [chat]
+  trade:
+    permission: essentialsdx.command.trade
+    description: Request, review and confirm an item trade with a nearby player.
+    usage: /<command> [player|accept [player]|deny [player]|cancel|toggle]
+  invrestore:
+    permission: essentialsdx.command.invrestore
+    aliases: [inventoryrestore]
+    description: Browse inventory history and review a restore or save a backup.
+    usage: /<command> <player|uuid> [save]
+  ecrestore:
+    permission: essentialsdx.command.ecrestore
+    aliases: [enderchestrestore]
+    description: Browse and restore ender chest snapshots independently of inventories.
+    usage: /<command> <player|uuid> [save]
   sell:
     permission: essentialsdx.command.sell
     description: Open the sell menu or sell the held item using configured prices.
@@ -521,6 +535,9 @@ permissions:
       essentialsdx.command.pay: true
       essentialsdx.command.eco: true
       essentialsdx.command.baltop: true
+      essentialsdx.command.trade: true
+      essentialsdx.command.invrestore: true
+      essentialsdx.command.ecrestore: true
       essentialsdx.command.sell: true
       essentialsdx.command.sellall: true
       essentialsdx.command.give: true
@@ -600,6 +617,11 @@ permissions:
     default: op
     children:
       essentialsdx.admin.help: true
+      essentialsdx.command.invrestore: true
+      essentialsdx.command.ecrestore: true
+      essentialsdx.restore.save: true
+      essentialsdx.restore.apply.inventory: true
+      essentialsdx.restore.apply.enderchest: true
       essentialsdx.command.essentialsdx: true
       essentialsdx.admin.info: true
       essentialsdx.admin.admin: true
@@ -718,6 +740,12 @@ permissions:
   essentialsdx.command.pay: {default: op}
   essentialsdx.command.eco: {default: op}
   essentialsdx.command.baltop: {default: op}
+  essentialsdx.command.trade: {default: true}
+  essentialsdx.command.invrestore: {default: op}
+  essentialsdx.command.ecrestore: {default: op}
+  essentialsdx.restore.save: {default: op}
+  essentialsdx.restore.apply.inventory: {default: op}
+  essentialsdx.restore.apply.enderchest: {default: op}
   essentialsdx.command.sell: {default: op}
   essentialsdx.command.sellall: {default: op}
   essentialsdx.command.give: {default: op}

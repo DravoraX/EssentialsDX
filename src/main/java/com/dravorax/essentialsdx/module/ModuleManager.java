@@ -22,6 +22,8 @@ public final class ModuleManager {
         DISCORD("modules/discord/config.yml"),
         ECONOMY("modules/economy/config.yml"),
         WORTH("modules/worth/config.yml"),
+        TRADE("modules/trade/config.yml"),
+        INVENTORY_RESTORE("modules/inventoryrestore/config.yml"),
         MODERATION("modules/moderation/config.yml"),
         STAFF("modules/staff/config.yml"),
         VANISH("modules/vanish/config.yml"),

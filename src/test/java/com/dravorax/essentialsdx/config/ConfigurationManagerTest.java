@@ -33,6 +33,18 @@ class ConfigurationManagerTest {
         assertThrows(ConfigurationException.class, manager::prepareReview);
         assertEquals(45, manager.file(file).getInt("report-rate-limit.window-seconds"));
     }
+    @Test void inventoryModuleSettingsRejectUnsafeEditsBeforePublication() {
+        String trade = "modules/trade/config.yml", restore = "modules/inventoryrestore/config.yml";
+        long revision = manager.revision();
+        assertThrows(ConfigurationException.class, () -> manager.setAndSave(trade,"confirmation-seconds",0));
+        assertThrows(ConfigurationException.class, () -> manager.setAndSave(trade,"blocked-items",java.util.List.of("unknown-material")));
+        assertThrows(ConfigurationException.class, () -> manager.setAndSave(restore,"max-per-player",1));
+        assertThrows(ConfigurationException.class, () -> manager.setAndSave(restore,"retention-days",0));
+        assertEquals(revision,manager.revision());
+        assertEquals(4,manager.file(trade).getInt("confirmation-seconds"));
+        assertEquals(60,manager.file(restore).getInt("max-per-player"));
+    }
+
     @Test void timeModuleRejectsMalformedPresetsWithoutReplacingTheWorkingSnapshot() {
         var live=manager.file("modules/time/config.yml");
         for(Object value:java.util.List.of(-1,24000,1.5,"noon")) {
